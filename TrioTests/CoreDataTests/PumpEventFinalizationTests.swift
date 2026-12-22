@@ -273,7 +273,10 @@ import Testing
         for payload in [health, tidepool] {
             let bolus = payload.first { $0.type == .bolus }
             let tempBasal = payload.first { $0.type == .tempBasal }
-            #expect(bolus?.insulinType == LoopKit.InsulinType.lyumjev.identifier, "Dose insulin type must reach the uploader")
+            #expect(
+                bolus?.insulinModel?.typeIdentifier == LoopKit.InsulinType.lyumjev.identifier,
+                "Dose insulin type must reach the uploader"
+            )
             #expect(tempBasal?.deliveredUnits == 0.35, "Pump-reported delivery must reach the uploader")
         }
         // programmed vs delivered is a Tidepool-only distinction today;
@@ -368,8 +371,8 @@ import Testing
         let tidepool = try await storage.getPumpHistoryNotYetUploadedToTidepool()
         let health = try await storage.getPumpHistoryNotYetUploadedToHealth()
         let nightscout = try await storage.getPumpHistoryNotYetUploadedToNightscout()
-        #expect(tidepool.first?.insulinType == "lyumjev")
-        #expect(health.first?.insulinType == "lyumjev")
+        #expect(tidepool.first?.insulinModel?.typeIdentifier == "lyumjev")
+        #expect(health.first?.insulinModel?.typeIdentifier == "lyumjev")
         #expect(nightscout.first?.insulinType == InsulinType.lyumjev.brandName)
     }
 
@@ -942,18 +945,18 @@ import Testing
         let novolog = events.first { $0.insulinType == LoopKit.InsulinType.novolog.identifier }
         let lyumjev = events.first { $0.insulinType == LoopKit.InsulinType.lyumjev.identifier }
         #expect(novolog?.peakTime as? Decimal == 75, "Rapid-acting curve peak")
-        #expect(lyumjev?.peakTime as? Decimal == 55, "Ultra-rapid curve peak, default because it is not the configured curve")
+        #expect(lyumjev?.peakTime as? Decimal == 55, "Ultra-rapid curve default peak")
         #expect(novolog?.actionDuration as? Decimal == settings.pumpSettings.insulinActionCurve)
         #expect(lyumjev?.actionDuration as? Decimal == settings.pumpSettings.insulinActionCurve)
 
         let history = try await testContext.perform { events.flatMap { $0.toPumpHistoryEvents() } }
-        let event = history.first { $0.insulinType == LoopKit.InsulinType.lyumjev.identifier }
+        let event = history.first { $0.insulinModel?.typeIdentifier == LoopKit.InsulinType.lyumjev.identifier }
         #expect(event?.isExternal == true)
-        #expect(event?.peakTime == 55)
-        #expect(event?.actionDuration == settings.pumpSettings.insulinActionCurve)
+        #expect(event?.insulinModel?.peakTime == 55)
+        #expect(event?.insulinModel?.actionDuration == settings.pumpSettings.insulinActionCurve)
     }
 
-    @Test("Custom peak applies only to the configured curve") func testExternalCustomPeakOnlyForConfiguredCurve() async throws {
+    @Test("Custom peak never applies to an external dose") func testExternalDoseIgnoresCustomPeak() async throws {
         // SettingsManager is not a singleton here; a fresh storage reads the saved preferences
         let fileStorage = resolver.resolve(FileStorage.self)!
         let original = resolver.resolve(SettingsManager.self)!.preferences
@@ -977,7 +980,7 @@ import Testing
         )
 
         let events = try await fetchAllEvents()
-        #expect(events.first { $0.insulinType == LoopKit.InsulinType.humalog.identifier }?.peakTime as? Decimal == 90)
+        #expect(events.first { $0.insulinType == LoopKit.InsulinType.humalog.identifier }?.peakTime as? Decimal == 75)
         #expect(events.first { $0.insulinType == LoopKit.InsulinType.fiasp.identifier }?.peakTime as? Decimal == 55)
     }
 
@@ -1005,11 +1008,11 @@ import Testing
         let rate = history.first { $0.type == .tempBasal }
         let duration = history.first { $0.type == .tempBasalDuration }
         for event in [bolus, rate] {
-            #expect(event?.insulinType == LoopKit.InsulinType.lyumjev.identifier)
-            #expect(event?.peakTime == 75)
-            #expect(event?.actionDuration == settings.pumpSettings.insulinActionCurve)
+            #expect(event?.insulinModel?.typeIdentifier == LoopKit.InsulinType.lyumjev.identifier)
+            #expect(event?.insulinModel?.peakTime == 75)
+            #expect(event?.insulinModel?.actionDuration == settings.pumpSettings.insulinActionCurve)
         }
-        #expect(duration?.peakTime == nil, "The duration entry only carries a number; the rate entry carries the model")
+        #expect(duration?.insulinModel == nil, "The duration entry only carries a number; the rate entry carries the model")
     }
 
     @Test("Suspends and resumes flow into pump history for TDD") func testSuspendResumeInPumpHistory() async throws {

@@ -177,7 +177,7 @@ final class OpenAPS {
             duration: 0,
             isSMB: true,
             isExternal: false,
-            insulinType: insulinType
+            insulinModel: insulinType.map { InsulinModelSnapshot(typeIdentifier: $0) }
         )
     }
 

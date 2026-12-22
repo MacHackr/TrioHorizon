@@ -158,7 +158,7 @@ enum IobCalculation {
     /// units; `amount` keeps the labelled dose so the curve resolver still sees it.
     static func subcutaneousEquivalent(of event: ComputedPumpHistoryEvent) -> Decimal? {
         guard let amount = event.amount else { return nil }
-        return event.insulinType == Afrezza.identifier ? amount * Afrezza.potency : amount
+        return event.insulinModel?.typeIdentifier == Afrezza.identifier ? amount * Afrezza.potency : amount
     }
 
     /// Same math as `iobCalc` with the loop-invariant constants substituted
@@ -236,14 +236,14 @@ enum IobCalculation {
             guard let insulin = event.insulin else { continue }
             // an inhaled dose takes its curve from the labelled dose: neither the profile's
             // model nor the 5 h floor below describes it
-            if event.insulinType == Afrezza.identifier, let dose = event.amount, dose > 0 {
+            if event.insulinModel?.typeIdentifier == Afrezza.identifier, let dose = event.amount, dose > 0 {
                 let constants = Afrezza.curveConstants(labelledDose: dose)
                 diaSeconds = max(diaSeconds, constants.end * 60)
                 entries.append((timestamp: event.timestamp, insulin: Double(insulin), constants: constants))
                 continue
             }
             var eventDia = dia
-            if let storedDia = event.actionDuration {
+            if let storedDia = event.insulinModel?.actionDuration {
                 if storedDia > 0 {
                     eventDia = storedDia
                 } else {
@@ -255,7 +255,7 @@ enum IobCalculation {
             }
             // the exponential constants are only defined for 0 < peak < end/2
             var peak = profilePeak
-            if let storedPeak = event.peakTime.map({ Double($0) }) {
+            if let storedPeak = (event.insulinModel?.peakTime).map({ Double($0) }) {
                 if storedPeak > 0, storedPeak < Double(eventDia) * 30 {
                     peak = storedPeak
                 } else {

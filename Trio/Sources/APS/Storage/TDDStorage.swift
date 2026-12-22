@@ -201,7 +201,10 @@ final class BaseTDDStorage: TDDStorage, Injectable {
         bolusEvents
             .reduce(Decimal(0)) { totalBolusInsulin, event in
 //                let newTotalBolusInsulin =
-                totalBolusInsulin + PumpEventStored.subcutaneousEquivalent(of: event.amount ?? 0, insulinType: event.insulinType)
+                totalBolusInsulin + PumpEventStored.subcutaneousEquivalent(
+                    of: event.amount ?? 0,
+                    insulinType: event.insulinModel?.typeIdentifier
+                )
 //                debug(
 //                    .apsManager,
 //                    "Bolus \(event.amount ?? 0) U dosed at \(event.timestamp.ISO8601Format()) added. New total bolus = \(newTotalBolusInsulin) U"

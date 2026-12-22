@@ -158,6 +158,20 @@ extension NSPredicate {
     }
 }
 
+// MARK: - Insulin accounting
+
+extension PumpEventStored {
+    /// The amount every insulin total counts for a stored dose. Labelled Afrezza units are not
+    /// subcutaneous units; an insulin type Trio cannot read counts in full.
+    /// - Parameters:
+    ///   - amount: The stored dose, in the units it was labelled with
+    ///   - insulinType: `PumpEventStored.insulinType`, nil when it was not recorded
+    /// - Returns: The dose in subcutaneous-equivalent units
+    static func subcutaneousEquivalent(of amount: Decimal, insulinType: String?) -> Decimal {
+        insulinType == IobCalculation.Afrezza.identifier ? amount * IobCalculation.Afrezza.potency : amount
+    }
+}
+
 // MARK: - Native mapping
 
 extension PumpEventStored {

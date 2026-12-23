@@ -23,3 +23,34 @@ Der erste Zwischenstand fügt nur diese beiden Markdown-Dateien hinzu. Der Vergl
 ### Referenztests unter Linux
 
 Vor der ersten Änderung liefen beide Swift-Pakete mit Swift 6.2.3 auf Debian 13 (x86_64). Alle 28 Tests von `GlucoseSmoothing` bestanden. In `AlgorithmPackage` bestanden 233 von 234 Tests. Der Vergleich mit den gespeicherten Referenzwerten schlug in vier Szenarien fehl. Kein Test wurde übersprungen.
+
+## 2026-12-23 · Vergleichslauf reproduzierbar dokumentiert
+
+Ergänzung zu `6fbaef3d3`. Die folgenden Befehle laufen im vorbereiteten Cloud-Checkout. Der Helfer `trio-swift` kommt aus dem Installationsskript der Cloud-Umgebung. Für `AlgorithmPackage` stellt er die unter Linux fehlenden CoreGraphics-Importe für `CGRect` und `CGFloat` über Foundation bereit und verwendet `NSLocalizedString` für die benötigte String-Initialisierung. Der Adapter liegt außerhalb des Repositorys.
+
+```bash
+cd /workspace/TrioHorizon
+export PATH="/workspace/.trio/bin:/workspace/.trio/swift-6.2.3/usr/bin:$PATH"
+swift --version
+PRINT_STEP_RAMP=1 trio-swift test GlucoseSmoothing
+TZ=Europe/Berlin TRIO_RUN_PERF=1 trio-swift test AlgorithmPackage
+```
+
+Die Zeitzone aktiviert den Referenzvergleich. Ohne sie kann Swift diesen Test überspringen. Die übrigen Variablen aktivieren die Tabellenausgabe und die Laufzeitmessungen. Die beiden Befehle lieferten auf der unveränderten Basis die Exitcodes 0 und 1.
+
+### Abweichungen in `pipeline output matches golden`
+
+10 von 14 Szenarien stimmten vollständig überein. In den übrigen vier unterschieden sich jeweils nur `rate` und die zugehörige Zahl im Begründungstext `reason` des Ergebnisses `determination`.
+
+| Synthetisches Testszenario | Referenzwert (U/h) | Testergebnis (U/h) |
+| --- | ---: | ---: |
+| `autosens-resistance` | 0,63 | 0,625 |
+| `dynamic-isf-sigmoid` | 0,03 | 0,025 |
+| `override-active` | 0,77 | 0,75 |
+| `post-meal-cob-active` | 0,33 | 0,325 |
+
+Die Werte entsprechen der Abrundung auf die im Test hinterlegte Pumpenratentabelle. Commit `b1361cea7` ergänzte diese Rundung in [DosingEngine.swift](Trio/Sources/APS/OpenAPSSwift/DetermineBasal/DosingEngine.swift) nach der Aktualisierung der Referenzdaten in `547abe44b`. Die Abweichungen bestanden bereits vor den eigenen Änderungen. Algorithmus und Referenzdaten blieben unverändert.
+
+Die Testausgaben `actual-determination.json` wurden nach dem Vergleich aus dem Checkout in den Cloud-Arbeitsbereich verschoben. Vor neuen Läufen vorhandene Ausgaben unter `TrioTests/OpenAPSSwiftTests/Parity/goldens/` sichern. Die Option `TRIO_RECORD_GOLDENS` darf beim Vergleich nicht gesetzt sein.
+
+**Offen** bleibt die Prüfung auf macOS mit Xcode. Dort den Referenzvergleich mit derselben Zeitzone wiederholen und die Abweichungen fachlich bewerten. Der iOS-Build und die Simulator-Tests wurden unter Linux nicht ausgeführt.

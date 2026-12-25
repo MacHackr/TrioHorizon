@@ -561,6 +561,32 @@ class Pages(unittest.TestCase):
                     [s["start"], s["view"]["label"], s["view"]["sheet"]["title"], s["view"]["color"]]
                     for s in path["intervals"]])
 
+    def test_error_sources_and_minute(self):
+        p = self.start("labor.html#fehlerzeit", width=375)
+        self.assertIn("09:01", p.locator("#error-before").inner_text())
+        self.assertTrue(p.locator('input[name="sender"][value="driver"]').is_checked())
+        p.locator('input[name="sender"][value="driver"]').press("ArrowRight")
+        self.assertIn("manuellen Vorgang", p.locator("#error-origin").inner_text())
+        results = DOCS.parent / "Horizon/Results"
+        original, revised = [json.loads((results / name).read_text())["locales"]["de_DE"]
+                             for name in ("H19-before.json", "H19.json")]
+        self.assertEqual(len(revised["times"]), 12)
+        for key, explanation in (("driver", "separat vom Gerät"), ("loop", "Überschrift passt"),
+                                 ("manual", "manuellen Vorgang")):
+            p.locator(f'input[name="sender"][value="{key}"]').check()
+            for old, new in zip(original["times"], revised["times"], strict=True):
+                with self.subTest(source=key, sent=old["sent"], delay=old["delay"]):
+                    p.select_option("#error-send", str(old["sent"]))
+                    p.select_option("#error-delay", str(old["delay"]))
+                    detail = original["examples"][key]
+                    self.assertEqual(p.locator(".error-pair p").all_text_contents(),
+                                     [old["heading"], detail, new["heading"], detail])
+                    self.assertIn(explanation, p.locator("#error-origin").inner_text())
+                    clue = ("zusammen" if old["delay"] == 0 else
+                            "bleibt gleich" if old["sameMinute"] else "geändert")
+                    self.assertIn(clue, p.locator("#error-minute").inner_text())
+                    self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 375)
+
     def test_mobile_menu_and_local_anchors(self):
         p = self.start(width=360)
         toggle = p.locator(".menu-button")

@@ -626,6 +626,16 @@ footer { border-top: 1px solid var(--rule); padding-block: 46px; }
 .time-values .log-witness p { margin-top: 4px; }
 #time-error { margin-top: 4px; }
 #status-words p { margin-top: .8em; }
+#error-example { container: errors / inline-size; }
+#error-example fieldset { margin-block: 0 18px; }
+#error-example .log-choices { grid-template-columns: minmax(0, 1fr); }
+@container errors (min-width: 35rem) {
+  #error-example .log-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+#error-example .log-choices label:has(input:checked) { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.error-pair p { margin-top: 4px; color: #983b2d; }
+.error-pair p:first-of-type { margin-top: 10px; font-size: 1.05rem; font-weight: 680; line-height: 1.35; }
+#error-minute { margin-top: 6px; }
 #log-received { font-weight: 700; color: var(--teal); }
 #log-bar { margin-bottom: 12px; }
 .loss-picker { margin-top: 20px; }

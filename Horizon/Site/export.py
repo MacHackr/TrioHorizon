@@ -309,6 +309,30 @@ def status_times(demo, rows):
     return paths
 
 
+def error_times():
+    original, updated = report("H19-before"), report("H19")
+    for key in ("clock", "timeZone", "loopkit", "kinds"):
+        if original[key] != updated[key]:
+            raise ValueError(f"review H19 {key}")
+    if original["clock"] != 1_800_000_000 or original["timeZone"] != "Europe/Berlin":
+        raise ValueError("review H19 clock")
+    old, new = (v["locales"]["de_DE"] for v in (original, updated))
+    if (new["changed"] != old["loopHeadings"] or old["loopHeadings"] != dict(loop=60, driver=60, manual=60)
+            or new["detailsPreserved"] != 180 or new["sourcesStillAmbiguous"] != 60
+            or old["differentMinute"] != 120 or old["changedAtOneSecond"] != 15
+            or old["examples"]["manual"] != old["examples"]["driver"]):
+        raise ValueError("review the H19 explanations")
+    times = []
+    for before, after in zip(old["times"], new["times"], strict=True):
+        if (before["sent"], before["delay"], before["samples"]) != (after["sent"], after["delay"], 15):
+            raise ValueError("review the H19 time pairs")
+        times.append(dict(sent=before["sent"], delay=before["delay"], same=before["sameMinute"],
+                          original=before["heading"], updated=after["heading"]))
+    if [(v["sent"], v["delay"]) for v in times] != [(s, d) for s in (0, 59) for d in (0, 1, 59, 60, 61, 300)]:
+        raise ValueError("review the H19 grid")
+    return dict(times=times, details=old["examples"])
+
+
 def payload():
     h1, h2, h3a, h3b, h4, h5 = (report(k) for k in ("H1", "H2", "H3a", "H3b", "H4", "H5"))
     h6, h7, h8 = (report(k) for k in ("H6", "H7", "H8"))
@@ -343,7 +367,7 @@ def payload():
     demo = exhibit(h1, h2, h6)
     times = status_times(demo, rows)
     return dict(
-        reference=REFERENCE, demo=demo, cases=rows, primary=primary, times=times,
+        reference=REFERENCE, demo=demo, cases=rows, primary=primary, times=times, errors=error_times(),
         waits=h6["counts"], alerts=h8["variants"]["details"],
         diagnostics=diagnostics(original, rows), omissions=omissions(rows), possibilities=possibilities(),
         callbacks=callbacks(), notifications=notifications(), loss=missing_evidence(demo, rows), rings=ring_pairs(),
@@ -374,4 +398,4 @@ if __name__ == "__main__":
         raise SystemExit("Exhibit data is stale. Review the lab reports and regenerate the site data.")
     print("Verified 10 Swift sequences, 7 compared endpoints, 2 delayed calls, 48 primary runs, "
           "384 H9 selections, 192 H11 patterns, 160 H13 pairs, H14/H15 comparisons, 4 H16 endings, "
-          "12 H17 pairs and 8 H18 time courses.")
+          "12 H17 pairs, 8 H18 time courses and 12 H19 time pairs.")

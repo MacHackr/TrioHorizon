@@ -404,6 +404,29 @@
   addEventListener("pageshow", showClocks);
   showClocks();
 
+  function showErrorSource() {
+    const source = byId("error-example").querySelector("input:checked").value;
+    const sent = Number(byId("error-send").value);
+    const delay = Number(byId("error-delay").value);
+    const pair = data.errors.times.find(t => t.sent === sent && t.delay === delay);
+    const description = data.errors.details[source];
+    write("error-before", pair.original);
+    write("error-after", pair.updated);
+    write("error-original", description);
+    write("error-revised", description);
+    write("error-origin", {
+      loop: "Hier ist der Loop fehlgeschlagen. Die bisherige Überschrift passt. Der neue Text benennt die Quelle nicht mehr.",
+      driver: "Hier kommt die Meldung separat vom Gerät. Der Text sieht genauso aus wie beim manuellen Aufruf.",
+      manual: "Hier stammt der Fehler aus dem manuellen Vorgang. Der Text sieht genauso aus wie bei der separaten Gerätemeldung."
+    }[source]);
+    write("error-minute", !delay ? "Senden und Eintragen fallen im Beispiel zusammen."
+      : pair.same ? "Der Status wird später aktualisiert. Die angezeigte Minute bleibt gleich."
+      : "Beim Eintragen in den Status hat sich die Minute schon geändert.");
+  }
+  byId("error-example").addEventListener("change", showErrorSource);
+  addEventListener("pageshow", showErrorSource);
+  showErrorSource();
+
   function revealExperiment() {
     const target = byId(location.hash.slice(1));
     if (target?.matches(".experiments details")) target.open = true;

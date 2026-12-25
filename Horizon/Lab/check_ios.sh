@@ -10,3 +10,4 @@ sdk="$(xcrun --sdk iphonesimulator --show-sdk-path)"
 xcrun --sdk iphonesimulator swiftc -target "$(uname -m)-apple-ios17.6-simulator" -sdk "$sdk" \
     -parse-as-library -typecheck -swift-version 5 -DTRIO_HORIZON \
     Trio/Sources/Horizon/Core/*.swift Trio/Sources/Horizon/HorizonLoopPanel.swift
+bash Horizon/Simulator/build.sh --check

@@ -220,3 +220,9 @@ Schnellprüfung erfolgreich, 37 Kernprüfungen. Gleiche lokale Uhrzeiten in Berl
 [Swift-Beispiele](Horizon/Simulator/Samples.swift) für die zwölf vorbereiteten Aufgaben mit fester Zeit und acht gesonderte Situationen. Die kurze Darstellung ist nur für die abgeschlossenen Einzelaufgaben vorgesehen. Das [Prüfprogramm](Horizon/Simulator/check.py) vergleicht Ergebnisse und Zuordnung mit dem Treiberdouble aus H1, H2 und den CSV-Schlüsseln. Mit `--show 48` ist etwa die deutsche Textfassung des Falls auch ohne Apple-SDK lesbar.
 
 Alle 20 Beispiele bestanden die Prüfungen im eigenständigen Swift-Programm. Schnellprüfung mit optimierten Pakettests erfolgreich, Xcode übersprungen. Die Simulatordarstellung und die unabhängige Prüfung der Informationsgleichheit bleiben offen. Keine Rekrutierung und keine Teilnehmendendaten.
+
+## 2026-12-25 · Isolierter SwiftUI-Betrachter für die Simulatorprüfung
+
+Der [Betrachter](Horizon/Simulator/Viewer.swift) stellt für die zwölf H1-Aufgaben die kompakte Ansicht und das echte Horizon-Panel mit demselben Kern gegenüber. Acht Zusatzbeispiele sind nur mit Kontext abrufbar. Ein eigenständiges [Buildskript](Horizon/Simulator/build.sh) benötigt weder die Trio-App noch deren Projekteinstellungen und installiert nichts. [Schritte und Grenzen](Horizon/IOS.md).
+
+Prüflauf unter Linux bestanden. Kontrolliert wurden das Plist-Manifest, die acht verwendeten Swift-Quelldateien, die Syntax für zwei Simulatorarchitekturen, sechs isolierte Fälle des Kompilierungsschutzes und die 20 Beispiele. Verifiziert wurden auch die deutschen Textausgaben der Fälle 15, 44 und 48. Der SDK-Schritt meldet Exitcode 77. Apple-Typprüfung, Paketbau, Simulatorstart, Layout und VoiceOver bleiben offen.

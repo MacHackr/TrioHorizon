@@ -12,7 +12,30 @@ Voraussetzungen sind ein Mac, ein passendes Xcode mit iOS-Simulator-SDK und der 
 Horizon/Lab/check_ios.sh
 ```
 
-Der Befehl überprüft die Typen von SwiftUI-Panel und Kern. Exitcode 77 kennzeichnet ein fehlendes Apple-SDK. Er ersetzt keinen App-Build.
+Der Befehl überprüft die Typen von SwiftUI-Panel und Kern sowie den isolierten Betrachter. Exitcode 77 kennzeichnet ein fehlendes Apple-SDK. Er ersetzt keinen App-Build.
+
+### Isolierter Betrachter für zwölf Aufgaben und acht Zusatzbeispiele
+
+Ein Einstieg ohne Trio-Projekt, Account oder Treiber ist mit dem [eigenständigen SwiftUI-Betrachter](Simulator/Viewer.swift) vorbereitet. Er lädt nur die [festen Beispiele](Simulator/Samples.swift). Der Build schließt den Beobachter an den App-Schnittstellen, die Algorithmusbibliothek, Geräte, Hintergrunddienste und den eigentlichen App-Einstieg aus. Er benutzt eine eigene Paketkennung und eine lokale Ad-hoc-Signatur. Das [Skript](Simulator/build.sh) installiert und startet nichts.
+
+Im Repository-Stamm mit eingerichtetem Xcode und einem **separaten iOS-Simulator ab 17.6** ausführen. `SIMULATOR_ID` bezeichnet die UUID des bereits gestarteten Testsimulators.
+
+```bash
+python3 Horizon/Simulator/check.py
+Horizon/Simulator/build.sh --check
+xcrun simctl list devices booted
+APP="$(Horizon/Simulator/build.sh)" &&
+  xcrun simctl install "${SIMULATOR_ID:?Simulator-ID fehlt}" "$APP" &&
+  xcrun simctl launch "$SIMULATOR_ID" org.triohorizon.research.viewer
+```
+
+In „Horizon Lab“ einen H1-Fall wählen. Der Schalter „Kurzansicht“ wechselt zwischen K und dem aufgeklappten Panel H. Vergleichen lassen sich dieselben zwei Antworten, der Zeitstempel, die Aussagegrenze zur Abgabe und der Zusatzhinweis bei allgemeinem Aufruffehler. Die Detailansicht enthält außerdem die Zuordnung und den Kontext. Bei einem Fallwechsel wird der Zustand der aufklappbaren Details verworfen. Die acht Zusatzbeispiele zeigen nur H. Die Begriffe gelten für simulierte Abläufe. Der Text des übernommenen Panels verweist teils auf den Kontext der vollständigen Trio-App, die hier nicht geladen ist.
+
+Aufgabe 48, die ausstehende Antwort, die Lücke, die separate Meldung und die beiden Rückblicke vergleichen. Beim elften Folgelauf muss die frühere Ungewissheit noch erkennbar sein. Beim zwölften verbleibt ein Hinweis auf den gekürzten Verlauf. Im Zeitbeispiel sind die beiden Einträge am 25. Oktober 2026 in Berlin mit verschiedenen GMT-Abständen gekennzeichnet. Die Anzeigezeitzone ist hier für die Vergleichbarkeit fest eingestellt. Der Sprachwechsel erfolgt über die Simulator-Einstellungen.
+
+Die [Vorprüfung](Simulator/check.py) untersucht Eingabedateien, Manifest und die isolierten Kompilierbedingungen und prüft zusätzlich die Ergebnisse des portablen Kerns. Sie läuft auch unter Linux mit Swift im Suchpfad. `--show 48` gibt den Text eines einzelnen Falls aus. Das ist keine Prüfung der dargestellten Pixel. Das echte Referenzblatt R, die unabhängige Prüfung der Texte und die [Untersuchung mit Menschen](Research/HUMAN_FACTORS.md) sind nicht enthalten. Es gibt keine Erfassung von Antworten und keine Zuweisung zu Versuchsgruppen.
+
+**Noch nicht auf einem Mac ausgeführt.** Vor einem Einsatz der Beispiele den Build, das Laden eines frischen Simulatorfensters, die Sprachauswahl und sämtliche Layouts kontrollieren.
 
 ## 2. App und Layouttest
 

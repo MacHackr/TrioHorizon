@@ -21,6 +21,12 @@ final class HorizonRecorder: @unchecked Sendable {
     }
 }
 
+/// Two facts, retained only until the run ends. Never infer a dose or a result from them.
+struct HorizonInvocations: Equatable, Sendable {
+    var basal = false
+    var bolus = false
+}
+
 final class HorizonRun: @unchecked Sendable {
     @TaskLocal static var current: HorizonRun?
     @TaskLocal static var reporting: HorizonRun?
@@ -29,6 +35,9 @@ final class HorizonRun: @unchecked Sendable {
     private let enqueue: HorizonRecorder.Sink
     private let lock = NSLock()
     private var next = 0
+    private var observed = HorizonInvocations()
+    private var branches: HorizonInvocations?
+    private var repeatedBranches = false
     private var createdID: UUID?
     private var sawCreation = false
     // App callers pass immutable NSManagedObjectID values, never managed objects or contexts.
@@ -47,12 +56,34 @@ final class HorizonRun: @unchecked Sendable {
     ) async rethrows -> Bool {
         do {
             let enacted = try await Self.$current.withValue(self, operation: operation)
-            note(.finished(enacted: enacted))
+            finish(.finished(enacted: enacted))
             return enacted
         } catch {
-            note(.failed(uncertain: uncertain(error)))
+            finish(.failed(uncertain: uncertain(error)))
             throw error
         }
+    }
+
+    /// Captured by the caller's defer on both normal and throwing exits.
+    func recordBranches(_ value: HorizonInvocations) {
+        lock.withLock {
+            if branches != nil { repeatedBranches = true }
+            branches = value
+        }
+    }
+
+    private func finish(_ terminal: HorizonEvent) {
+        let agrees = lock.withLock {
+            // A skipped or failed preparation may never reach the two branches. A
+            // successful enactment must positively account for even an empty path.
+            guard let branches else {
+                return terminal != .finished(enacted: true) && observed == HorizonInvocations()
+            }
+            return !repeatedBranches && branches == observed
+        }
+        if !agrees { note(.unconfirmedCalls) }
+        // Even after invalidation an uncertainty signal must survive without attribution.
+        note(terminal)
     }
 
     /// Finalization can overlap a newer loop. Do not recover this scope by asking for the latest run.
@@ -104,6 +135,12 @@ final class HorizonRun: @unchecked Sendable {
 
     func note(_ event: HorizonEvent) {
         let frame = lock.withLock {
+            if case let .calling(command) = event {
+                switch command {
+                case .basal: observed.basal = true
+                case .bolus: observed.bolus = true
+                }
+            }
             defer { next += 1 }
             return HorizonFrame(run: number, index: next, event: event)
         }

@@ -89,6 +89,7 @@ struct Exercise {
                 item.selected(id, objectID: run)
                 item.note(.calling(.bolus))
                 item.note(.returned(.bolus))
+                item.recordBranches(.init(bolus: true))
                 return true
             }
             await item.observeReport { item.saved(id, objectID: run) }

@@ -236,3 +236,11 @@ Prüflauf unter Linux bestanden. Kontrolliert wurden das Plist-Manifest, die ach
 Der am Commit `a721139ee` festgehaltene Beobachter gab in [der gezielten Störung](Horizon/Results/H10-before.json) bei 18 von 82 H1-Varianten und 90 von 408 H5-Varianten mindestens eine falsche Antwort. In 20 bzw. 106 einzelnen Antworten hieß es fälschlich „kein Aufruf“. In zwei bzw. acht Fällen wurde eine ausdrücklich ungewisse Antwort dem falschen Aufruf zugeordnet. Die ungestörten Kontrollen waren 48/48 und 70/70 vollständig richtig. Die gemessenen Ausführungsmerkmale stimmten mit der unveränderten Referenz überein.
 
 Die [Auslassungen](Horizon/Lab/omissions.py) betreffen nur die vier Stellen zur Beobachtung in temporär kompilierten Kopien. Dies ist ein konkreter Mangel des frühen Forschungsentwurfs unter dieser angenommenen Störung. Keine Aussage über die Häufigkeit und kein beobachteter Fehler des offiziellen Trio. Eine Gegenprüfung am aufrufenden Zweig ist erforderlich.
+
+## 2026-12-25 · H10 · Ausgeführte Zweige mit den Aufrufmeldungen abgleichen
+
+In der Simulatorfassung vergleicht der Beobachter die betretenen Verzweigungen mit den beobachteten Aufrufanfängen. Auch eine erfolgreiche Ausführung ohne Aufruf braucht eine explizite Rückmeldung. Keine erneute Auswertung der Dosierbedingungen. Beim Fehlen von Angaben werden die Antworten zurückgenommen. Ein ausdrücklicher Hinweis auf Ungewissheit bleibt unzugeordnet erhalten.
+
+[H10](Horizon/Results/H10.md) reproduzierte den früheren Befund und zeigte in den 82 bzw. 408 Varianten mit Auslassungen keine falschen Antworten mehr. Dafür bleiben alle 164 bzw. 816 Antworten offen, auch die zuvor 12 bzw. 58 richtigen. Alle ungestörten Korrektheitsprüfungen in diesen beiden Gruppen blieben erhalten. Bei alleiniger Unterbrechung der Gegenprüfung blieben 24 bzw. 68 Läufe ohne Zuordnung. **Grenze** bei gleichzeitig manipulierten Meldungen beider Beobachtungsebenen. In 12 von 28 bzw. 58 von 100 Varianten wurde weiterhin ein Aufruf fälschlich ausgeschlossen.
+
+39 Kernprüfungen und Schnelllauf erfolgreich. Beim vollständigen Lauf stoppte H4 in der Erzeugung des synthetischen Ausgangszustands. Das dort manuell erzeugte Bolusbeispiel enthielt noch keine Zweigmeldung. Eingabe ergänzt, H4 danach gegen unveränderte Ergebnisse bestanden. H1 bis H3b sowie H5 bis H9 bestanden. Apple-SDK weiterhin nicht verfügbar.

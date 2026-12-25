@@ -13,6 +13,7 @@ from replay import answers, normalized, score_pair, split
 
 BEFORE = "a721139eec8868e6824b45cb316d1b6c0b6ab644"
 INITIAL = LAB.parent / "Results/H10-before.json"
+REPORT = LAB.parent / "Results/H10.json"
 
 
 def replace_once(program, source, replacement):
@@ -49,6 +50,30 @@ def silence_sites(code):
 
 def previous(work, integrated):
     return silence_sites(assemble(False, integrated, revision=BEFORE)), previous_files(work)
+
+
+def current(work, integrated):
+    code = silence_sites(assemble(False, integrated))
+    for kind in ("basal", "bolus"):
+        site = f"entered.{kind} = true"
+        code = replace_once(code, site, f'if input.omit?.contains("{kind}.branch") != true {{ {site} }}')
+    check = "horizon?.recordBranches(entered)"
+    code = replace_once(code, check, f'if input.omit?.contains("branches") != true {{ {check} }}')
+    return code, [*sorted((APP / "Core").glob("*.swift")), APP / "HorizonMonitor.swift"]
+
+
+def extra_failures(cases, originals):
+    missing, common = [], []
+    for case, row in zip(cases, originals, strict=True):
+        if row.get("selected"):
+            missing.append(dict(case, omit=["branches"]))
+        for call in row["calls"]:
+            kind = call["kind"]
+            removed = [kind + ".branch", kind + ".calling"]
+            if call["result"] == "returned":
+                removed.append(kind + ".returned")
+            common.append(dict(case, omit=removed))
+    return missing, common
 
 
 def variants(cases, originals):
@@ -106,7 +131,7 @@ def partition(inputs, reference, output):
     return dict(complete=group(False), omissions=group(True))
 
 
-def series(cases, integrated):
+def series(cases, integrated, historic):
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
         work = Path(tmp)
         linked = build_algorithm(work) if integrated else None
@@ -119,23 +144,44 @@ def series(cases, integrated):
         if any(reference[c["name"]] != r for c, r in zip(inputs, control, strict=True)):
             raise ValueError("disabled build changed")
         old = run_cases(work, inputs, release=False, enabled=True, linked=linked, observer_variant=previous)
-    return partition(inputs, reference, old)
+        if partition(inputs, reference, old) != historic:
+            raise ValueError(f"prior counterexamples no longer reproducible from {BEFORE}")
+        missing, common = extra_failures(cases, originals)
+        combined = inputs + missing + common
+        output = run_cases(work, combined, release=False, enabled=True, linked=linked, observer_variant=current)
+    if any(int(r["trace"]["run"]) != i for i, r in enumerate(output, 1)):
+        raise ValueError("unexpected run index")
+    offset = len(inputs) + len(missing)
+    report = partition(inputs, reference, output[:len(inputs)])
+    if report["complete"] != historic["complete"]:
+        raise ValueError("originally intact attempt changed")
+    report["missingBranchReport"] = compare(missing, reference, output[len(inputs):offset])
+    report["sharedLoss"] = compare(common, reference, output[offset:])
+    for name in ("omissions", "missingBranchReport"):
+        metrics = report[name]["counts"]
+        if metrics["unknown"] != metrics["questions"] or metrics["incomingUncertainty"] != metrics["unverifiedWarnings"]:
+            raise ValueError("incomplete observations were attributed to a command")
+    return report
 
 
 def evaluate():
     BUILD.mkdir(parents=True, exist_ok=True)
-    return dict(reference=BASE, previous=BEFORE, executionDifferences=0, H1=series(primary(), False),
-                H5=series([c for c, _ in connected.cases()], True))
+    prior = json.loads(INITIAL.read_text())
+    if prior["previous"] != BEFORE or prior["reference"] != BASE:
+        raise ValueError("reference mismatch")
+    return dict(reference=BASE, previous=BEFORE, executionDifferences=0, H1=series(primary(), False, prior["H1"]),
+                H5=series([c for c, _ in connected.cases()], True, prior["H5"]))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="record the historical observer after review")
+    parser.add_argument("--write", action="store_true", help="record the current observer after review")
     args = parser.parse_args()
     measured = evaluate()
     if args.write:
-        INITIAL.write_text(json.dumps(measured, indent=2, sort_keys=True) + "\n")
-    elif measured != json.loads(INITIAL.read_text()):
-        raise RuntimeError(f"review differences from {INITIAL.name}")
+        REPORT.write_text(json.dumps(measured, indent=2, sort_keys=True) + "\n")
+    elif measured != json.loads(REPORT.read_text()):
+        raise RuntimeError(f"review differences from {REPORT.name}")
     for dataset in ("H1", "H5"):
-        print(dataset, "before", measured[dataset]["omissions"]["counts"])
+        for group, result in measured[dataset].items():
+            print(dataset, group, result["counts"])

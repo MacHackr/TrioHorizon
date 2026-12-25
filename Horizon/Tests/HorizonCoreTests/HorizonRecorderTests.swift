@@ -24,6 +24,7 @@ struct HorizonRecorderTests {
             HorizonRun.current?.note(.automatic)
             await Task.yield()
             HorizonRun.current?.selected(id)
+            HorizonRun.current?.recordBranches(.init())
             return true
         }
         #expect(value)
@@ -82,6 +83,7 @@ struct HorizonRecorderTests {
                         HorizonRun.current?.note(.calculationReady)
                         HorizonRun.current?.note(.automatic)
                         HorizonRun.current?.selected(index.isMultiple(of: 2) ? id : UUID())
+                        HorizonRun.current?.recordBranches(.init())
                         return true
                     }
                 }
@@ -105,6 +107,74 @@ struct HorizonRecorderTests {
         #expect(spy.frames.contains { $0.event == .selected(.missing) })
         #expect(spy.frames.last?.event == .finished(enacted: false))
     }
+
+    @Test func automaticSuccessRequiresAnExactCallerCheck() async {
+        let paths = [HorizonInvocations(), HorizonInvocations(basal: true),
+                     HorizonInvocations(bolus: true), HorizonInvocations(basal: true, bolus: true)]
+        for observed in paths {
+            for reported in paths.map(Optional.some) + [nil] {
+                for repeated in [false, true] {
+                    let spy = FrameSpy()
+                    let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
+                    let value = await run.observe(uncertain: { _ in false }) {
+                        let id = UUID()
+                        run.created(id)
+                        run.note(.calculationReady)
+                        run.note(.automatic)
+                        run.selected(id)
+                        if observed.basal {
+                            run.note(.calling(.basal))
+                            run.note(.returned(.basal))
+                        }
+                        if observed.bolus {
+                            run.note(.calling(.bolus))
+                            run.note(.returned(.bolus))
+                        }
+                        if let reported {
+                            run.recordBranches(reported)
+                            if repeated { run.recordBranches(reported) }
+                        }
+                        return true
+                    }
+                    #expect(value)
+                    let record = spy.frames.reduce(into: HorizonRecord(id: 1)) { $0.receive($1) }
+                    if observed == reported && !repeated {
+                        #expect(record.basal == (observed.basal ? .returned : .notCalled))
+                        #expect(record.bolus == (observed.bolus ? .returned : .notCalled))
+                    } else {
+                        #expect(record.outcome == .incomplete)
+                        #expect(record.basal == .unknown && record.bolus == .unknown)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func hiddenTransitionCannotMoveAnUncertainErrorToTheFirstCall() async {
+        let spy = FrameSpy()
+        let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
+        let failure = Failure()
+        do {
+            _ = try await run.observe(uncertain: { _ in true }) {
+                let id = UUID()
+                run.created(id)
+                run.note(.calculationReady)
+                run.note(.automatic)
+                run.selected(id)
+                run.note(.calling(.basal))
+                // Omit both the first return and the second entry, before frame numbers exist.
+                defer { run.recordBranches(.init(basal: true, bolus: true)) }
+                throw failure
+            }
+            Issue.record("The original error was not forwarded")
+        } catch {
+            #expect(error as? Failure === failure)
+        }
+        let record = spy.frames.reduce(into: HorizonRecord(id: 1)) { $0.receive($1) }
+        #expect(record.outcome == .incomplete && record.hasUnverifiedSignal)
+        #expect(record.basal == .unknown && record.bolus == .unknown)
+        #expect(!record.hasUncertainReply)
+    }
 }
 
 @Suite("Finalization scope")
@@ -120,6 +190,7 @@ struct HorizonFinalizationTests {
             retained = key
             HorizonRun.current?.created(id)
             HorizonRun.current?.selected(id, objectID: key)
+            HorizonRun.current?.recordBranches(.init())
             return true
         }
         #expect(retained != nil)
@@ -143,6 +214,7 @@ struct HorizonFinalizationTests {
         _ = await first.observe(uncertain: { _ in false }) {
             HorizonRun.current?.created(id)
             HorizonRun.current?.selected(id, objectID: 1)
+            HorizonRun.current?.recordBranches(.init())
             return true
         }
         await first.observeReport {

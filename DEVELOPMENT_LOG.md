@@ -62,3 +62,7 @@ Ziel ist eine Entwicklung mit prüfbarem Nutzen im Alltag. [Evidenznotiz](Horizo
 ## 2026-12-25 · Priorisierung und Analyse der Version 1.1.0
 
 [Quellenpfade und Gegenbeispiele](Horizon/Research/BASELINE.md) zeigen, wie Abschluss, Berechnung und Rückrufe auseinanderfallen können. Nach [Abwägung von sechs Richtungen](Horizon/Research/DECISIONS.md) wird ein begrenztes, nur lesendes Loop-Protokoll untersucht. Quellverweise wurden gegen den Git-Stand der Basis geprüft. Die Gegenbeispiele sind zunächst theoretisch. Nächster Schritt ist der vorab festgelegte technische Vergleich einschließlich negativer Kontrollen.
+
+## 2026-12-25 · Versuchsplan H1 vor Implementierung
+
+[Prüffragen, Vergleichsverfahren und Abbruchkriterien](Horizon/Research/PROTOCOL.md) für zwei Treiberaufrufe und getrennte Störfälle festgelegt. Die Basisauswertung bekommt bewusst zusätzliche Informationen als starke Vergleichsbedingung. Die Matrix zählt unterscheidbare Verläufe. Die Prüfung umfasst keine Personen und keine reale Pumpe. Es liegen noch keine H1-Messergebnisse vor.

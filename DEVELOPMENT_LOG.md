@@ -58,3 +58,7 @@ Die Testausgaben `actual-determination.json` wurden nach dem Vergleich aus dem C
 ## 2026-12-25 · Trio Horizon · Recherche zu Belastung, Vertrauen und Nachvollziehbarkeit
 
 Ziel ist eine Entwicklung mit prüfbarem Nutzen im Alltag. [Evidenznotiz](Horizon/Research/EVIDENCE.md) und [Suchprotokoll](Horizon/Research/SEARCH.md) unterscheiden publizierte Ergebnisse, technische Hypothesen und spätere Untersuchungen mit Menschen. 17 DOI- und PMC-Verweise wurden gegen abgerufene Metadaten geprüft. Die Suche ist eine gezielte Auswahl. Weder eine klinische Prüfung noch ein eigener Nutzertest wurde durchgeführt. Nächster Schritt ist der Abgleich der Nutzerfragen mit den tatsächlichen Informationswegen in der Version 1.1.0.
+
+## 2026-12-25 · Priorisierung und Analyse der Version 1.1.0
+
+[Quellenpfade und Gegenbeispiele](Horizon/Research/BASELINE.md) zeigen, wie Abschluss, Berechnung und Rückrufe auseinanderfallen können. Nach [Abwägung von sechs Richtungen](Horizon/Research/DECISIONS.md) wird ein begrenztes, nur lesendes Loop-Protokoll untersucht. Quellverweise wurden gegen den Git-Stand der Basis geprüft. Die Gegenbeispiele sind zunächst theoretisch. Nächster Schritt ist der vorab festgelegte technische Vergleich einschließlich negativer Kontrollen.

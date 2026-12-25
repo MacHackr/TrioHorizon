@@ -4,6 +4,7 @@ import SwiftUI
 /// The panel only receives a value snapshot. It has no reference to a manager, driver or context.
 struct HorizonLoopPanel: View {
     let journal: HorizonJournal
+    let signals: HorizonSignals
     @Environment(\.locale) private var locale
     @State private var expanded: Bool
     @State private var showHistory = false
@@ -11,8 +12,9 @@ struct HorizonLoopPanel: View {
 
     private var copy: HorizonText { HorizonText(locale: locale) }
 
-    init(journal: HorizonJournal, initiallyExpanded: Bool = false) {
+    init(journal: HorizonJournal, signals: HorizonSignals = HorizonSignals(), initiallyExpanded: Bool = false) {
         self.journal = journal
+        self.signals = signals
         _expanded = State(initialValue: initiallyExpanded)
     }
 
@@ -40,6 +42,10 @@ struct HorizonLoopPanel: View {
     private func content(_ view: HorizonOverview) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(verbatim: copy.boundary).font(.subheadline).bold()
+            if !signals.recent.isEmpty {
+                separateSignals
+                Divider()
+            }
             if let latest = view.latest {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(verbatim: copy.text("Zuletzt beobachtet", "Last observed")).font(.headline)
@@ -66,6 +72,20 @@ struct HorizonLoopPanel: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, 8)
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var separateSignals: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(verbatim: copy.signalHeading).font(.headline).accessibilityAddTraits(.isHeader)
+            Text(verbatim: copy.signalScope).font(.subheadline)
+            ForEach(signals.recent) { signal in
+                reply(copy.source(signal.source), value: signal.received.map(formattedDate)
+                    ?? copy.text("Empfangszeit unbekannt", "Receipt time unknown"))
+            }
+            if signals.clockMovedBackwards {
+                notice(copy.text("Uhrsprung zwischen den Meldungen.", "Clock moved backwards between reports."))
+            }
+        }
     }
 
     private func entry(_ item: HorizonRecord) -> some View {
@@ -160,8 +180,12 @@ struct HorizonLoopPanel: View {
     private func stamp(_ item: HorizonRecord) -> String {
         let label = copy.text("Lauf \(item.id)", "Run \(item.id)")
         guard let date = item.startedAt else { return label }
+        return label + " · " + formattedDate(date)
+    }
+
+    private func formattedDate(_ date: Date) -> String {
         let format = Date.FormatStyle.dateTime.year().month(.abbreviated).day().hour().minute().second().locale(locale)
-        return label + " · " + date.formatted(format)
+        return date.formatted(format)
     }
 }
 #endif

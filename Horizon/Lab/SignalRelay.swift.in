@@ -1,0 +1,146 @@
+// Compiled only by signals.py. No driver implementation, storage or delivery capability.
+import Foundation
+
+// LAB:loopkit
+
+private func LocalizedString(_ text: String, comment: String) -> String { text }
+#if os(Linux)
+extension String { init(localized value: String) { self = value } }
+#endif
+// LAB:apsError
+
+struct PumpManager {}
+enum BolusState { case noBolus }
+struct BasalDeliveryState { let isSuspended: Bool }
+struct PumpManagerStatus {
+    let deliveryIsUncertain: Bool
+    var basalDeliveryState: BasalDeliveryState? { nil }
+    var pumpBatteryChargeRemaining: Double? { nil }
+    var bolusState: BolusState { .noBolus }
+}
+enum Category { case pump }
+enum Spy {
+    static var effects: [String] = []
+    static var time = 0
+    static var date: Date { Date(timeIntervalSince1970: Double(time)) }
+}
+func info(_: Category, _: String) { Spy.effects.append("info") }
+func debug(_: Category, _: String) { Spy.effects.append("debug") }
+func warning(_: Category, _ message: String, description: String? = nil, error: Error? = nil) {
+    Spy.effects.append("warning/" + message)
+}
+
+struct Relay {
+    let processQueue = DispatchQueue(label: "Horizon.SyntheticSignals")
+    var pumpStatusStorage: Relay { self }
+    var errorSubject: Relay { self }
+    func send(_ error: PumpManagerError) { Spy.effects.append("sent/" + String(describing: error)) }
+    func storeBatteryStatus(_: PumpManagerStatus) { Spy.effects.append("battery") }
+    func storePumpStatus(_ status: PumpManagerStatus) { Spy.effects.append("status/\(status.deliveryIsUncertain)") }
+
+    // LAB:error
+
+    // LAB:status
+    }
+}
+
+struct Packet: Decodable {
+    let label: String
+    let time: Int
+}
+
+struct Scenario: Decodable {
+    let runs: Int
+    let inputs: [Packet]
+}
+
+struct Snapshot: Encodable {
+    let effects: [String]
+    var signals: [String]?
+    var reversed: Bool?
+    var classifier: [Bool]?
+    var recordsUnchanged: Bool?
+}
+
+func makeError(_ label: String) -> PumpManagerError? {
+    switch label {
+    case "configuration": return .configuration(nil)
+    case "connection": return .connection(nil)
+    case "communication": return .communication(nil)
+    case "deviceState": return .deviceState(nil)
+    case "uncertain": return .uncertainDelivery
+    case "wrapped": return .communication(PumpManagerError.uncertainDelivery)
+    default: return nil
+    }
+}
+
+@main
+struct Exercise {
+    #if TRIO_HORIZON
+    @MainActor static func initial(_ count: Int) async -> HorizonJournal {
+        for run in 0 ..< count {
+            let at = Date(timeIntervalSince1970: Double(1000 + 300 * run))
+            let item = HorizonMonitor.recorder.begin(at: at)
+            let id = UUID()
+            _ = await item.observe(uncertain: HorizonMonitor.uncertain) {
+                item.created(id)
+                item.note(.calculationReady)
+                item.note(.automatic)
+                item.selected(id, objectID: run)
+                item.note(.calling(.bolus))
+                item.note(.returned(.bolus))
+                return true
+            }
+            await item.observeReport { item.saved(id, objectID: run) }
+        }
+        await flush()
+        let journal = HorizonHistory.session.journal
+        precondition(journal.records.count == count && journal.records.allSatisfy { $0.bolus == .returned })
+        return journal
+    }
+
+    static func flush() async {
+        await withCheckedContinuation { continuation in
+            DispatchQueue.main.async { continuation.resume() }
+        }
+    }
+    #endif
+
+    @MainActor static func main() async throws {
+        let scenario = try JSONDecoder().decode(Scenario.self, from: FileHandle.standardInput.readDataToEndOfFile())
+        let fixture = Relay()
+        var snapshots: [Snapshot] = []
+        #if TRIO_HORIZON
+        let baseline = await initial(scenario.runs)
+        #endif
+        for input in scenario.inputs {
+            let error = makeError(input.label)
+            fixture.processQueue.sync {
+                Spy.time = input.time
+                Spy.effects = []
+                if let error {
+                    fixture.pumpManager(PumpManager(), didError: error)
+                } else {
+                    fixture.pumpManager(PumpManager(),
+                                        didUpdate: PumpManagerStatus(deliveryIsUncertain: input.label.last == "1"),
+                                        oldStatus: PumpManagerStatus(deliveryIsUncertain: input.label.first == "1"))
+                }
+            }
+            #if TRIO_HORIZON
+            await flush()
+            let history = HorizonHistory.session
+            let signatures = history.signals.recent.map {
+                $0.source.rawValue + "/" + String(Int($0.received!.timeIntervalSince1970))
+            }
+            snapshots.append(Snapshot(
+                effects: Spy.effects, signals: signatures, reversed: history.signals.clockMovedBackwards,
+                classifier: error.map { [HorizonMonitor.uncertain($0), HorizonMonitor.uncertain(APSError.pumpError($0))] },
+                recordsUnchanged: history.journal == baseline
+            ))
+            #else
+            snapshots.append(Snapshot(effects: Spy.effects))
+            #endif
+        }
+        FileHandle.standardOutput.write(try JSONEncoder().encode(snapshots))
+    }
+}

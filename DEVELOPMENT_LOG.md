@@ -110,3 +110,7 @@ Der eingeklappte [SwiftUI-Abschnitt](Trio/Sources/Horizon/HorizonLoopPanel.swift
 ## 2026-12-25 · Treiberanalyse · Lücke zwischen Rückruf und späterem Gerätezustand
 
 In fünf fixierten Implementierungen [konkrete Meldewege geprüft](Horizon/Research/DRIVERS.md). Unterschiedliche innere Zustände können denselben Kommunikationsfehler liefern. Ein späterer Delegate-Fehler und ein Statusflag können getrennt von der ursprünglichen Rückkehr auftreten. Debugzeilen sind eine zusätzliche vorhandene Informationsquelle. H4 vor der Umsetzung als getrennte Beobachtung geplant. Statische Quellcodelektüre und Prüfung der Submodul-Commits, keine Hardwaretests.
+
+## 2026-12-25 · H4 · Separate Meldungen ohne erfundene Loop-Zuordnung
+
+Neuer Sitzungsbereich für den letzten ausdrücklich ungewissen Treiberfehler und Gerätestatus, allgemeine Aufruffehler sprachlich präzisiert. [H4](Horizon/Results/H4.md) zweimal mit 86 Folgen und 175 Eingaben je Fassung. Keine Veränderung bestehender Journalzeilen oder verglichener Aufrufe. Erster Lauf zeigte unterschiedliche Testmodulnamen bei verschachteltem Fehler. Ursache im Versuchsaufbau behoben, Vergleich bleibt vollständig. 29 Swift-Tests, sechs Charakterisierungen sowie H1, H2 und H3a erneut bestanden. Syntaxprüfung der vier instrumentierten App-Dateien mit Schalter bestanden. Keine reale Pumpe oder Prüfung von Gerätezuständen außerhalb der modellierten Grenze.

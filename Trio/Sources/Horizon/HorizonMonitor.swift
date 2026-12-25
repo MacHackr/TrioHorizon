@@ -12,15 +12,25 @@ import LoopKit
 @MainActor @Observable final class HorizonHistory {
     static let session = HorizonHistory()
     private(set) var journal = HorizonJournal()
+    private(set) var signals = HorizonSignals()
 
     fileprivate func receive(_ frame: HorizonFrame) {
         journal.receive(frame)
+    }
+
+    fileprivate func receive(_ signal: HorizonSignal) {
+        signals.receive(signal)
     }
 }
 
 enum HorizonMonitor {
     static let recorder = HorizonRecorder { frame in
         DispatchQueue.main.async { HorizonHistory.session.receive(frame) }
+    }
+
+    static func observe(_ source: HorizonSignal.Source, at date: Date) {
+        let signal = HorizonSignal(source, at: date)
+        DispatchQueue.main.async { HorizonHistory.session.receive(signal) }
     }
 
     static func uncertain(_ error: Error) -> Bool {

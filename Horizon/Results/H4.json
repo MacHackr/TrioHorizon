@@ -1,0 +1,14 @@
+{
+  "alteredRunRecords": 0,
+  "changedObservedEffects": 0,
+  "comparison": {
+    "deviceStatus": 39,
+    "driverError": 24,
+    "errorClassifications": 196,
+    "inputs": 175,
+    "sequences": 86
+  },
+  "loopkit": "15324ca44037c1755e8ab6a0b1579774c0ddf757",
+  "primaryPairs": 81,
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

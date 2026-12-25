@@ -11,6 +11,7 @@ from matrix import KINDS, challenges, fixture_cases, oracle, primary, score, tru
 
 REPORT = LAB.parent / "Results" / "H1.json"
 STATUS_VIEW = "Trio/Sources/Modules/Home/View/Header/LoopStatusView.swift"
+DEVICE = "Trio/Sources/APS/DeviceDataManager.swift"
 
 
 def verify_disabled_source(rel):
@@ -93,7 +94,7 @@ def analyze(cases, results, observations):
 
 
 def paired(cases):
-    for path in (MANAGER, OPEN_APS, STATUS_VIEW):
+    for path in (MANAGER, OPEN_APS, STATUS_VIEW, DEVICE):
         verify_disabled_source(path)
     BUILD.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:

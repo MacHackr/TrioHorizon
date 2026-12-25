@@ -63,7 +63,7 @@ def run_cases(work: Path, cases, release=True, enabled=False):
     binary = work / label
     flags = ["-DTRIO_HORIZON"] if enabled else []
     files = [] if release else [*sorted((APP / "Core").glob("*.swift")), APP / "HorizonMonitor.swift"]
-    subprocess.run(["swiftc", "-swift-version", "5", "-parse-as-library", "-warnings-as-errors",
+    subprocess.run(["swiftc", "-module-name", "LoopBoundary", "-swift-version", "5", "-parse-as-library", "-warnings-as-errors",
                     *flags, *files, program, "-o", binary], check=True)
     data = subprocess.check_output([binary], input=json.dumps(cases), text=True)
     results = json.loads(data)

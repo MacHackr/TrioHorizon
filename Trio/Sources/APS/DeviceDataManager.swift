@@ -469,6 +469,11 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
         // Before any of the pump-specific branches below, which return early.
         storeBatteryStatus(status)
         pumpStatusStorage.storePumpStatus(status)
+        #if TRIO_HORIZON
+            if status.deliveryIsUncertain {
+                HorizonMonitor.observe(.deviceStatus, at: Date())
+            }
+        #endif
 
         switch status.bolusState {
         case .initiating:
@@ -572,6 +577,11 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
         dispatchPrecondition(condition: .onQueue(processQueue))
         warning(.pump, "Pump error", description: error.failureReason, error: error)
         errorSubject.send(error)
+        #if TRIO_HORIZON
+            if case .uncertainDelivery = error {
+                HorizonMonitor.observe(.driverError, at: Date())
+            }
+        #endif
     }
 
     func pumpManager(

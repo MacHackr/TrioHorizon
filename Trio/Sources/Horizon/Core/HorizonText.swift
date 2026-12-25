@@ -44,9 +44,27 @@ enum HorizonText: CaseIterable, Sendable {
 
     var empty: String {
         text(
-            "Für diese Sitzung liegt noch kein Eintrag vor. Frühere Sitzungen sind hier nicht sichtbar.",
-            "No entry in this session yet. Earlier sessions are not available here."
+            "Für diese Sitzung ist noch kein Loop erfasst. Frühere Sitzungen sind hier nicht sichtbar.",
+            "No loop recorded in this session yet. Earlier sessions are not available here."
         )
+    }
+
+    var signalHeading: String {
+        text("Separat gemeldete Ungewissheit", "Uncertainty reported separately")
+    }
+
+    var signalScope: String {
+        text(
+            "Letzter Empfang je Quelle in dieser Sitzung. Keine Zuordnung zu einem bestimmten Aufruf. Die Meldungen können denselben Vorgang betreffen.",
+            "Last received per source in this session. No link to a specific call. Reports may refer to the same event."
+        )
+    }
+
+    func source(_ source: HorizonSignal.Source) -> String {
+        switch source {
+        case .driverError: return text("Fehlermeldung des Treibers", "Driver error report")
+        case .deviceStatus: return text("Statusmeldung des Geräts", "Device status report")
+        }
     }
 
     var omissions: String {
@@ -81,7 +99,7 @@ enum HorizonText: CaseIterable, Sendable {
         case .pending: return text("Aufruf begonnen, Antwort offen", "Call started, no reply observed")
         case .notCalled: return text("Kein Aufruf", "No call")
         case .returned: return text("Rückkehr ohne Fehler", "Returned without error")
-        case .error: return text("Fehler beim Aufruf", "Call returned an error")
+        case .error: return text("Aufruffehler, Abgabe offen", "Call error, delivery unknown")
         case .uncertainDelivery: return text("Abgabe laut Treiber ungewiss", "Driver reported uncertain delivery")
         }
     }

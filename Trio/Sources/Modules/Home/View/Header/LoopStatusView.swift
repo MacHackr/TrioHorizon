@@ -64,7 +64,7 @@ struct LoopStatusView: View {
                     }.foregroundColor(.loopRed)
                 }
                 #if TRIO_HORIZON
-                    HorizonLoopPanel(journal: HorizonHistory.session.journal)
+                    HorizonLoopPanel(journal: HorizonHistory.session.journal, signals: HorizonHistory.session.signals)
                 #endif
 
                 if let determination = state.determinationsFromPersistence.first {

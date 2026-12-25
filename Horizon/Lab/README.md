@@ -83,3 +83,11 @@ python3 Horizon/Lab/stress.py
 ```
 
 [H3b](../Results/H3b.md) kompiliert den unveränderten Swift-Kern mit einem eigenen Testprogramm. Dieses enumeriert Teilfolgen sowie ausgewählte Fehlerklassen. Die vorgegebenen Erwartungen zu unerkannten Inhaltsänderungen sind negative Kontrollen. Das Programm vergleicht mit [H3b.json](../Results/H3b.json).
+
+## Separate Meldungen der Pumpensoftware
+
+```bash
+python3 Horizon/Lab/signals.py
+```
+
+[H4](../Results/H4.md) benötigt zusätzlich das im Release festgelegte LoopKit-Submodul. Das Programm liest dessen Fehlertyp aus dem referenzierten Git-Objekt, kompiliert die beiden [App-Ausschnitte](SignalRelay.swift.in) mit Doubles und startet je Sequenz einen neuen Prozess. Baseline, ausgeschalteter Schalter und Forschungsfassung durchlaufen dieselben 175 Eingaben. Nur die Forschungsfassung erhält vorgegebene synthetische Journalzustände zum Nachweis der Trennung. Verglichen wird mit [H4.json](../Results/H4.json). Die ursprünglichen vier App-Dateien müssen sich weiterhin ohne Schalter bytegenau rekonstruieren lassen.

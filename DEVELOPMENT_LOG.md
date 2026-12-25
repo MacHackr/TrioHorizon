@@ -436,3 +436,9 @@ Die 22 Websiteprüfungen einschließlich axe, vergrößerter Schrift und neuer K
 ## 2026-12-25 · H19 · Fehleranzeige und Herkunft getrennt untersuchen
 
 Die Quellprüfung nach H18 zeigt zwei weitere Eingänge für den im Statusblatt angezeigten Fehler, darunter eine eigenständige Meldung des Treibers. Der [Versuchsplan](Horizon/Research/ERROR_TIME.md) legt Eingänge, Zeitgrenzen, Gegenargument über den Detailtext und die Entscheidungskriterien fest. Alle neuen Quellenverweise geprüft. Die Überschrift wurde noch nicht verändert. Der durchgängige Linux-Prüflauf bis H18 läuft unabhängig davon.
+
+## 2026-12-25 · H19 · Gemeinsame Überschrift trotz verschiedener Herkunft
+
+[Prüfprogramm](Horizon/Lab/error_time.py) und [Messung vor der Änderung](Horizon/Results/H19-before.json) zweimal mit identischen Ergebnissen ausgeführt. Pro Fassung und Sprache 180 Fehler und zwei Kontrollen. Alle 120 synthetischen Eingänge außerhalb eines fehlgeschlagenen Loops erzeugen dieselbe Überschrift über einen Loopfehler. Bei allen 60 Wertepaaren aus Treibermeldung und manuellem Fehler ist auch der Detailtext identisch. Dagegen unterscheiden sich die automatischen Fehler in allen 60 Paaren von jeder der beiden anderen Quellen am Detailtext. Keine allgemeine Zuordnungsregel daraus ableiten.
+
+Bei 120 der 180 gezielt gewählten Abstände stand eine andere Minute als beim Senden, darunter 15 der 30 Fälle mit einer Sekunde Abstand. Dem Fehler wird die Zeit der Auswertung im Status zugewiesen. Das Labor prüft die Senderstellen und die Umwandlung mit Testtransport, ohne Auslösen der zugrunde liegenden Aktionen oder einer Alarmierung. Als Nächstes eine Überschrift prüfen, die den Fehler benennt und die Zeit auf die Statusübernahme bezieht.

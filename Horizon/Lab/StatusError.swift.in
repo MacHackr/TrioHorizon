@@ -1,0 +1,152 @@
+// H19. Swift code at the error publication and presentation boundaries, no pump or Combine.
+// The input selects an already available error. The lab chooses when the subscriber sees it.
+import Foundation
+
+// LAB:clockAndLookup
+// LAB:loopkit
+
+private func LocalizedString(_ key: String, comment: String) -> String {
+    TestClock.strings[key] ?? key
+}
+
+// LAB:apsError
+
+extension FormatStyle where Self == Date.FormatStyle {
+    // LAB:timeOfDay
+}
+
+// The two strings inside the red group are the only rendered values being compared.
+private struct Text {
+    let value: String
+    init(_ value: String) { self.value = value }
+    init(verbatim: String) { value = verbatim }
+    init(catalog: Lookup) { value = String(releaseText: catalog) }
+
+    enum Font { case headline, caption }
+    func font(_: Font) -> Text { self }
+    func fixedSize(horizontal: Bool, vertical: Bool) -> Text { self }
+}
+
+@resultBuilder private enum TwoLines {
+    static func buildBlock(_ heading: Text, _ detail: Text) -> [String] {
+        [heading.value, detail.value]
+    }
+}
+
+private struct Group {
+    enum Color { case loopRed }
+    let lines: [String]
+    init(@TwoLines _ content: () -> [String]) { lines = content() }
+    func foregroundColor(_: Color) -> [String] { lines }
+}
+
+private struct Relay<Value> {
+    let send: (Value) -> Void
+}
+
+private final class Fixture {
+    private var value: Error?
+    private var errorDate: Date?
+    private var errorMessage: String?
+    private var state: Fixture { self }
+    private var horizonLocale: Locale { TestClock.locale }
+    private(set) var emissions = 0
+
+    private var lastError: Relay<Error?> {
+        Relay { self.value = $0; self.emissions += 1 }
+    }
+
+    private func processError(_ error: Error) {
+        // LAB:publish
+    }
+
+    func loop(_ error: Error?) {
+        if let error {
+            // LAB:loopError
+        } else {
+            // LAB:loopClear
+        }
+    }
+
+    private var errorSubject: Relay<Error> {
+        let map: (Error) -> APSError = // LAB:wrap
+        let sink: (APSError) -> Void = // LAB:forward
+        return Relay { sink(map($0)) }
+    }
+
+    func driver(_ error: PumpManagerError) {
+        // LAB:separate
+    }
+
+    func manual(_ bolusError: Error) {
+        // LAB:bolus
+    }
+
+    func consume() -> Output {
+        let transform: (Error?) -> String? = // LAB:transform
+        errorMessage = transform(value)
+        return Output(emissions: emissions, stamp: errorDate.map { Int($0.timeIntervalSince(TestClock.end)) },
+                      description: errorMessage, lines: read())
+    }
+
+    private func read() -> [String] {
+        // LAB:group
+        return []
+    }
+}
+
+private struct Output: Encodable {
+    let emissions: Int
+    let stamp: Int?
+    let description: String?
+    let lines: [String]
+}
+
+private struct Case: Decodable {
+    let source: String
+    let kind: String
+    let sent: Int
+    let delay: Int
+
+    func run() -> Output {
+        let fixture = Fixture()
+        TestClock.now = TestClock.end.addingTimeInterval(Double(sent))
+        let error: PumpManagerError
+        switch kind {
+        case "configuration": error = .configuration(nil)
+        case "connection": error = .connection(nil)
+        case "communication": error = .communication(nil)
+        case "deviceState": error = .deviceState(nil)
+        case "uncertain": error = .uncertainDelivery
+        default: fatalError("unknown fixture")
+        }
+        switch source {
+        case "loop": fixture.loop(error)
+        case "driver": fixture.driver(error)
+        case "manual": fixture.manual(error)
+        case "empty": break
+        case "clear":
+            fixture.driver(error)
+            precondition(fixture.consume().lines.count == 2)
+            fixture.loop(nil)
+        default: fatalError("unknown sender")
+        }
+        TestClock.now = TestClock.now.addingTimeInterval(Double(delay))
+        return fixture.consume()
+    }
+}
+
+private struct Input: Decodable {
+    let locale: String
+    let strings: [String: String]
+    let cases: [Case]
+}
+
+@main private enum Main {
+    static func main() throws {
+        let input = try JSONDecoder().decode(Input.self, from: FileHandle.standardInput.readDataToEndOfFile())
+        TestClock.locale = Locale(identifier: input.locale)
+        TestClock.strings = input.strings
+        FileHandle.standardOutput.write(try JSONEncoder().encode(input.cases.map { $0.run() }))
+    }
+}

@@ -1,0 +1,251 @@
+{
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485",
+  "loopkit": "15324ca44037c1755e8ab6a0b1579774c0ddf757",
+  "clock": 1800000000,
+  "timeZone": "Europe/Berlin",
+  "kinds": [
+    "configuration",
+    "connection",
+    "communication",
+    "deviceState",
+    "uncertain"
+  ],
+  "locales": {
+    "de_DE": {
+      "loopHeadings": {
+        "loop": 60,
+        "driver": 60,
+        "manual": 60
+      },
+      "controls": 2,
+      "pairs": {
+        "loop/driver": {
+          "total": 60,
+          "sameHeading": 60,
+          "sameBoth": 0
+        },
+        "loop/manual": {
+          "total": 60,
+          "sameHeading": 60,
+          "sameBoth": 0
+        },
+        "driver/manual": {
+          "total": 60,
+          "sameHeading": 60,
+          "sameBoth": 60
+        }
+      },
+      "times": [
+        {
+          "sent": 0,
+          "delay": 0,
+          "samples": 15,
+          "heading": "Loop bei 09:00 fehlgeschlagen.",
+          "sameMinute": true
+        },
+        {
+          "sent": 0,
+          "delay": 1,
+          "samples": 15,
+          "heading": "Loop bei 09:00 fehlgeschlagen.",
+          "sameMinute": true
+        },
+        {
+          "sent": 0,
+          "delay": 59,
+          "samples": 15,
+          "heading": "Loop bei 09:00 fehlgeschlagen.",
+          "sameMinute": true
+        },
+        {
+          "sent": 0,
+          "delay": 60,
+          "samples": 15,
+          "heading": "Loop bei 09:01 fehlgeschlagen.",
+          "sameMinute": false
+        },
+        {
+          "sent": 0,
+          "delay": 61,
+          "samples": 15,
+          "heading": "Loop bei 09:01 fehlgeschlagen.",
+          "sameMinute": false
+        },
+        {
+          "sent": 0,
+          "delay": 300,
+          "samples": 15,
+          "heading": "Loop bei 09:05 fehlgeschlagen.",
+          "sameMinute": false
+        },
+        {
+          "sent": 59,
+          "delay": 0,
+          "samples": 15,
+          "heading": "Loop bei 09:00 fehlgeschlagen.",
+          "sameMinute": true
+        },
+        {
+          "sent": 59,
+          "delay": 1,
+          "samples": 15,
+          "heading": "Loop bei 09:01 fehlgeschlagen.",
+          "sameMinute": false
+        },
+        {
+          "sent": 59,
+          "delay": 59,
+          "samples": 15,
+          "heading": "Loop bei 09:01 fehlgeschlagen.",
+          "sameMinute": false
+        },
+        {
+          "sent": 59,
+          "delay": 60,
+          "samples": 15,
+          "heading": "Loop bei 09:01 fehlgeschlagen.",
+          "sameMinute": false
+        },
+        {
+          "sent": 59,
+          "delay": 61,
+          "samples": 15,
+          "heading": "Loop bei 09:02 fehlgeschlagen.",
+          "sameMinute": false
+        },
+        {
+          "sent": 59,
+          "delay": 300,
+          "samples": 15,
+          "heading": "Loop bei 09:05 fehlgeschlagen.",
+          "sameMinute": false
+        }
+      ],
+      "differentMinute": 120,
+      "changedAtOneSecond": 15,
+      "examples": {
+        "loop": "Kommunikationsfehler",
+        "driver": "Pumpenfehler (Kommunikationsfehler).",
+        "manual": "Pumpenfehler (Kommunikationsfehler)."
+      }
+    },
+    "en_US": {
+      "loopHeadings": {
+        "loop": 60,
+        "driver": 60,
+        "manual": 60
+      },
+      "controls": 2,
+      "pairs": {
+        "loop/driver": {
+          "total": 60,
+          "sameHeading": 60,
+          "sameBoth": 0
+        },
+        "loop/manual": {
+          "total": 60,
+          "sameHeading": 60,
+          "sameBoth": 0
+        },
+        "driver/manual": {
+          "total": 60,
+          "sameHeading": 60,
+          "sameBoth": 60
+        }
+      },
+      "times": [
+        {
+          "sent": 0,
+          "delay": 0,
+          "samples": 15,
+          "heading": "Loop at 9:00 AM failed.",
+          "sameMinute": true
+        },
+        {
+          "sent": 0,
+          "delay": 1,
+          "samples": 15,
+          "heading": "Loop at 9:00 AM failed.",
+          "sameMinute": true
+        },
+        {
+          "sent": 0,
+          "delay": 59,
+          "samples": 15,
+          "heading": "Loop at 9:00 AM failed.",
+          "sameMinute": true
+        },
+        {
+          "sent": 0,
+          "delay": 60,
+          "samples": 15,
+          "heading": "Loop at 9:01 AM failed.",
+          "sameMinute": false
+        },
+        {
+          "sent": 0,
+          "delay": 61,
+          "samples": 15,
+          "heading": "Loop at 9:01 AM failed.",
+          "sameMinute": false
+        },
+        {
+          "sent": 0,
+          "delay": 300,
+          "samples": 15,
+          "heading": "Loop at 9:05 AM failed.",
+          "sameMinute": false
+        },
+        {
+          "sent": 59,
+          "delay": 0,
+          "samples": 15,
+          "heading": "Loop at 9:00 AM failed.",
+          "sameMinute": true
+        },
+        {
+          "sent": 59,
+          "delay": 1,
+          "samples": 15,
+          "heading": "Loop at 9:01 AM failed.",
+          "sameMinute": false
+        },
+        {
+          "sent": 59,
+          "delay": 59,
+          "samples": 15,
+          "heading": "Loop at 9:01 AM failed.",
+          "sameMinute": false
+        },
+        {
+          "sent": 59,
+          "delay": 60,
+          "samples": 15,
+          "heading": "Loop at 9:01 AM failed.",
+          "sameMinute": false
+        },
+        {
+          "sent": 59,
+          "delay": 61,
+          "samples": 15,
+          "heading": "Loop at 9:02 AM failed.",
+          "sameMinute": false
+        },
+        {
+          "sent": 59,
+          "delay": 300,
+          "samples": 15,
+          "heading": "Loop at 9:05 AM failed.",
+          "sameMinute": false
+        }
+      ],
+      "differentMinute": 120,
+      "changedAtOneSecond": 15,
+      "examples": {
+        "loop": "Communication Failure",
+        "driver": "Pump Error (Communication Failure).",
+        "manual": "Pump Error (Communication Failure)."
+      }
+    }
+  }
+}

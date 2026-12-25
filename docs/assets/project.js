@@ -115,6 +115,7 @@
     selected = key;
     primaryButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.case === key)));
     otherCase.value = ["basal", "bolus"].includes(key) ? "" : key;
+    otherCase.dispatchEvent(new Event("input"));
     original();
     phase.max = demo.samples[key].length;
     phase.value = phase.max;

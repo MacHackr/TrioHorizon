@@ -1,4 +1,4 @@
-"""Exercise the static site at a project prefix with an isolated, local Chromium."""
+"""Exercise the static site at a project prefix with an isolated local browser."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -14,6 +14,7 @@ from playwright.sync_api import sync_playwright
 DOCS = Path(__file__).resolve().parents[2] / "docs"
 PREFIX = "/TrioHorizon/"
 AXE = os.environ.get("AXE_PATH")
+BROWSER = os.environ.get("HORIZON_BROWSER", "chromium")
 WIDTHS = (320, 360, 375, 390, 430, 510, 650, 740, 745, 768, 820, 940, 960, 1024, 1280, 1440, 1920)
 
 
@@ -38,8 +39,14 @@ class Pages(unittest.TestCase):
         cls.addClassCleanup(server.shutdown)
         engine = sync_playwright().start()
         cls.addClassCleanup(engine.stop)
-        chrome = os.environ.get("CHROMIUM") or shutil.which("chromium")
-        cls.browser = engine.chromium.launch(executable_path=chrome)
+        if BROWSER not in ("chromium", "firefox", "webkit"):
+            raise ValueError(f"Unknown browser: {BROWSER}")
+        browser_type = getattr(engine, BROWSER)
+        executable = os.environ.get(BROWSER.upper())
+        if BROWSER == "chromium" and not executable:
+            executable = shutil.which("chromium")
+        cls.browser = browser_type.launch(executable_path=executable)
+        print(f"Testing {BROWSER} {cls.browser.version}", flush=True)
         cls.addClassCleanup(cls.browser.close)
 
     def start(self, path="index.html", javascript=True, width=1280):
@@ -47,7 +54,7 @@ class Pages(unittest.TestCase):
         p = self.browser.new_page(viewport={"width": width, "height": 900}, java_script_enabled=javascript,
                                   reduced_motion="reduce", locale="de-DE")
         self.addCleanup(p.close)
-        p.set_default_timeout(4000)
+        p.set_default_timeout(8000)
         p.on("pageerror", lambda e: self.errors.append(str(e)))
         p.on("response", lambda r: self.errors.append((r.status, r.url)) if r.status >= 400 else None)
         p.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
@@ -62,7 +69,8 @@ class Pages(unittest.TestCase):
         if AXE and javascript:
             p.add_init_script(path=AXE)
         p.goto(self.base + path)
-        p.evaluate("document.fonts.ready")
+        if javascript:
+            p.evaluate("document.fonts.ready")
         self.assertEqual(p.evaluate("""() => [...document.querySelectorAll('[id]')].map(e=>e.id)
             .filter((name, i, all) => all.indexOf(name) !== i)"""), [], "duplicate HTML id")
         self.p = p
@@ -93,6 +101,44 @@ class Pages(unittest.TestCase):
         self.check_layout(p)
         p.locator("details").evaluate_all("ds => ds.forEach(d => d.open = true)")
         self.check_layout(p)
+
+    def test_large_text_reflow(self):
+        for path in ("index.html", "labor.html"):
+            p = self.start(path)
+            p.locator("details").evaluate_all("ds => ds.forEach(d => d.open = true)")
+            for width in (320, 375, 430, 700, 780, 960, 1024, 1280, 1440):
+                p.set_viewport_size({"width": width, "height": 840})
+                for size in (20, 24, 32):
+                    with self.subTest(path=path, width=width, size=size):
+                        p.evaluate("size => document.documentElement.style.fontSize = size+'px'", size)
+                        self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), width)
+                        self.assertEqual(p.evaluate("""() => [...document.querySelectorAll(
+                            'h1,h2,h3,button,.select,.selected-value,summary,p,.brand,dd,a,th,td,label,span')]
+                            .filter(n => n.getBoundingClientRect().right > innerWidth+1 ||
+                                         n.getBoundingClientRect().left < -1)
+                            .map(n => n.outerHTML.slice(0,100))"""), [])
+            p.set_viewport_size({"width": 320, "height": 520})
+            for field in p.locator("select").all():
+                for value in field.locator("option:enabled").evaluate_all("opts => opts.map(o => o.value)"):
+                    field.select_option(value)
+                    self.assertTrue(field.evaluate("""field => {
+                      const shown = field.nextElementSibling;
+                      return shown.textContent === field.selectedOptions[0].label &&
+                             shown.scrollWidth <= shown.clientWidth + 1 &&
+                             shown.scrollHeight <= shown.clientHeight + 1;
+                    }"""), (path, value))
+            if path == "labor.html":
+                p.locator("#prior [aria-pressed=true]").press("ArrowUp")
+                self.assertEqual(p.locator("#case-id").inner_text(), "Fall 44")
+            else:
+                p.locator('[data-case="basal"]').click()
+                self.assertEqual(p.locator(".case-picker .selected-value").inner_text(), "Weitere Beispiele")
+                p.locator(".menu-button").click()
+                self.assertTrue(p.locator("#nav").is_visible())
+                p.set_viewport_size({"width": 1280, "height": 900})
+                p.evaluate("document.documentElement.style.fontSize = '16px'")
+                p.locator('.menu-button[aria-expanded="false"]').wait_for(state="attached")
+            self.assertEqual(self.errors, [])
 
     def test_demo_projection_and_navigation(self):
         p = self.start()
@@ -204,6 +250,17 @@ class Pages(unittest.TestCase):
         self.assertFalse(p.locator(".case-picker").is_visible())
         self.assertEqual(p.locator("progress").count(), 4)
         self.assertIn("kein", p.locator("#bolus").inner_text().lower())
+
+    def test_lab_static_case_matches_default(self):
+        selector = "#case-name,#case-plan,#possible,#peer-numbers,#answers td"
+        p = self.start("labor.html", javascript=False, width=320)
+        self.assertTrue(p.locator("noscript p").is_visible())
+        self.assertFalse(p.locator(".board").is_visible())
+        static = p.locator(selector).all_text_contents()
+        self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
+        self.assertEqual(self.errors, [])
+        p = self.start("labor.html", width=320)
+        self.assertEqual(static, p.locator(selector).all_text_contents())
 
     def test_equivalence_classes_and_download(self):
         p = self.start("labor.html")

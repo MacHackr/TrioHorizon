@@ -178,3 +178,11 @@ Hinweis bei allgemeinem Aufruffehler im Simulatorentwurf und der Webdemo. [Daten
 ## 2026-12-25 · Gemeinsamer Prüfbefehl und isolierte Originaltests
 
 [Prüfbefehl](Horizon/verify.py) mit Kurzmodus, optimierten Swift-Tests, optionaler Browserprüfung und isoliertem Export der Originaltests. Der erste Kurzlauf zeigte ein Rennen im Browsertest beim Seitenwechsel. Auf Zieladresse und Ladeereignis synchronisiert. `python3 Horizon/verify.py --release --web` anschließend mit 18 bestandenen Schritten, darunter H1 bis H8 und elf Browserprüfungen, Apple-SDK übersprungen. [Originaltests im lokalen Release-Export](Horizon/Lab/legacy.py) separat ausgeführt. Exitcodes 0 und 1 mit denselben vier Felddifferenzen bei 28 und 234 Tests. Keine erzeugten Ausgaben in den Referenzverzeichnissen.
+
+## 2026-12-25 · Website mit großer Schrift und drei Browsern geprüft
+
+Bei vergrößerter Grundschrift konnten Navigation und lange deutsche Texte über den rechten Rand laufen. Das Menü richtet sich jetzt nach der verfügbaren Breite und Schriftgröße. Die aktive Auswahl kann umbrechen, das eigentliche Auswahlfeld bleibt nativ. Die Pfeiltasten im Datenlabor folgen der tatsächlichen Spaltenzahl. Die [Webanleitung](Horizon/Site/README.md) beschreibt lokalen Start, Prüfwerkzeuge und den vorbereiteten Pages-Pfad. Keine Veröffentlichung.
+
+Die erweiterte Prüfung entdeckte in WebKit zusätzlich einen Überlauf des impliziten Auswahltexts in zwei schmalen Laboransichten. Jetzt bleibt dieser Text innerhalb des Felds. Die Sicherheitsrichtlinie der Seite blieb aktiv. Ein unzulässiger dynamischer Ausdruck im WebKit-Test wurde durch eine Selektorabfrage ersetzt. Bei abgeschaltetem JavaScript wartet der Test unter Firefox nicht mehr auf ein blockiertes Schrift-Promise.
+
+Je 13 von 13 Prüfungen in Chromium 156, Firefox 153 und Playwright-WebKit 26.5 unter Linux bestanden, einschließlich axe-core 4.10.3, 54 Kombinationen mit 20, 24 oder 32 px Grundschrift, schmaler Tastatursteuerung und Vergleich des statischen Falls mit dem interaktiven. Keine Aussage zu echtem iOS, VoiceOver oder Verständlichkeit.

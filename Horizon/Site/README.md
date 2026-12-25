@@ -1,4 +1,40 @@
-# Daten der Projektdemonstration
+# Trio Horizon · Website und Datenlabor
+
+## Lokal ansehen
+
+Vom Stamm des Repositorys aus starten und im Browser [die Startseite](http://127.0.0.1:4193/) oder [das Datenlabor](http://127.0.0.1:4193/labor.html) öffnen. Mit Strg+C beenden.
+
+```bash
+python3 -m http.server 4193 --bind 127.0.0.1 --directory docs
+```
+
+Ein guter Einstieg ist der Wechsel zwischen „Fehler beim Basalaufruf“ und „Fehler beim Bolusaufruf“. Danach im Datenlabor Fall 48 und die Ansicht „Erweitert und mit Logzeile“ vergleichen. Die eingebetteten Daten sind synthetisch. Die Seiten speichern keine Eingaben. Nur ausdrücklich gewählte weiterführende Links verlassen die Website.
+
+## GitHub Pages vorbereiten
+
+Die komplette [Startseite](../../docs/index.html) und das [Datenlabor](../../docs/labor.html) verwenden relative Pfade. `docs/.nojekyll` erlaubt statische Auslieferung ohne Generator. Das Repository benötigt keinen zusätzlichen Workflow. Die Veröffentlichung ist eine separate Entscheidung. Vor einer Freigabe die Sichtbarkeit prüfen, auch bei einem privaten Repository kann eine Pages-Seite öffentlich werden.
+
+Für eine spätere Freigabe **ausschließlich in MacHackr/TrioHorizon** unter *Settings → Pages → Build and deployment* die Quelle *Deploy from a branch*, Branch `custom/development` und Ordner `/docs` wählen. Dann die von GitHub gemeldete Projektadresse, `labor.html#faelle` und den lokalen JSON-Download prüfen. Bei privater Codebasis können externe Besucher die weiterführenden GitHub-Links eventuell nicht öffnen. Die eingebetteten Beispiele und Diagramme funktionieren unabhängig davon.
+
+## Prüfen
+
+Die Browserprüfung verwendet Python mit Playwright und startet vorübergehend einen Server auf der lokalen Schnittstelle unter dem Projektpfad `/TrioHorizon/`. Sie bricht unerwartete Netzanforderungen ab. Die optionalen Testwerkzeuge sind keine Laufzeitabhängigkeiten. In einer eigenen Python-Umgebung mit den jeweiligen Systembibliotheken installieren, sofern noch nicht verfügbar.
+
+```bash
+python3 -m pip install playwright==1.62.0
+python3 -m playwright install chromium firefox webkit
+npm install --prefix build/horizon/a11y --no-save --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+export AXE_PATH="$PWD/build/horizon/a11y/node_modules/axe-core/axe.min.js"
+python3 Horizon/Site/test_pages.py
+HORIZON_BROWSER=firefox python3 Horizon/Site/test_pages.py
+HORIZON_BROWSER=webkit python3 Horizon/Site/test_pages.py
+```
+
+Standard ist Chromium aus dem Suchpfad oder der Playwright-Installation. `CHROMIUM`, `FIREFOX` bzw. `WEBKIT` können eine passende Programmdatei angeben. Ohne `AXE_PATH` werden die zwei axe-Prüfungen explizit übersprungen. Der [Gesamtlauf](../Lab/README.md) mit `--web` erkennt den obigen lokalen Pfad automatisch.
+
+Die Prüffälle umfassen Tastaturnavigation, alle 48 Fälle in drei Ansichten, die zehn Lehrbeispiele, Darstellung mit und ohne JavaScript sowie beide Seiten bei 17 Breiten und zusätzlich 54 Kombinationen aus Seite, Breite und vergrößerter Grundschrift. Dabei wird die CSS-Grundgröße verändert. Das entspricht keinem Test mit echter Bildschirmlupe, VoiceOver oder verschiedenen Betriebssystem-Einstellungen. Playwright-WebKit ist kein Test auf einem iPhone. Automatische Prüfungen belegen keine Barrierefreiheit oder Verständlichkeit.
+
+## Datenstand
 
 Die Website liegt unter [docs](../../docs/). Sie benötigt zur Laufzeit weder Swift noch Python oder einen Serverdienst. Das lokale Skript [export.py](export.py) verwendet Python 3, Swift 6 und die versionierten Ergebnisse. Ausschließlich synthetische Eingaben. Die Datei enthält weder Sitzungsdaten einer App noch Angaben zu Insulinmengen.
 

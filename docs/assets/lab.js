@@ -95,8 +95,9 @@
     button.addEventListener("keydown", event => {
       const start = row.prior ? 24 : 0;
       const end = start + 23;
+      const columns = getComputedStyle(button.parentElement).gridTemplateColumns.split(" ").length;
       const targets = {
-        ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - 6, ArrowDown: i + 6, Home: start, End: end
+        ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - columns, ArrowDown: i + columns, Home: start, End: end
       };
       if (!Object.hasOwn(targets, event.key)) return;
       event.preventDefault();

@@ -4,7 +4,6 @@
   const button = document.querySelector(".menu-button");
   const mast = document.querySelector(".masthead");
   const links = Array.from(document.querySelectorAll("#nav a"));
-  const small = window.matchMedia("(max-width: 940px)");
   document.documentElement.classList.add("js");
 
   const open = () => button.getAttribute("aria-expanded") === "true";
@@ -23,7 +22,24 @@
     if (!mast.contains(event.target) && open()) close();
   });
   mast.querySelectorAll("a").forEach(link => link.addEventListener("click", () => close()));
-  small.addEventListener("change", () => close());
+  new ResizeObserver(() => {
+    if (!button.getClientRects().length) close();
+  }).observe(button);
+
+  // Keep the native picker and its accessible value. Let long selections wrap
+  // visually, including when a reader doubles the default font size.
+  document.querySelectorAll(".select select").forEach(field => {
+    const value = document.createElement("span");
+    value.className = "selected-value";
+    value.setAttribute("aria-hidden", "true");
+    field.after(value);
+    field.classList.add("mirrored");
+    const reflect = () => { value.textContent = field.selectedOptions[0]?.label || ""; };
+    field.addEventListener("input", reflect);
+    field.addEventListener("change", reflect);
+    addEventListener("pageshow", reflect);
+    reflect();
+  });
 
   const targets = links.filter(link => link.getAttribute("href").startsWith("#"))
     .map(link => [link, document.getElementById(link.hash.slice(1))]);

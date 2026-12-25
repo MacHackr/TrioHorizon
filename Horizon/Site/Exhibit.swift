@@ -14,10 +14,16 @@ private struct Snapshot: Encodable {
     let separate: String?
 }
 
+// Names correspond to the messages omitted before numbering in H16.
+private enum Loss: String, CaseIterable {
+    case intact, exit, report, both
+}
+
 private enum Example: String, CaseIterable {
     case basal, bolus, regular, idle, paused, error, pending, gap, changed, separate
 
-    var snapshots: [Snapshot] {
+    func snapshots(removing loss: Loss = .intact) -> [Snapshot] {
+        precondition(loss == .intact || self == .bolus)
         let copy = HorizonText.german
         let date = Date(timeIntervalSince1970: 1_800_000_000)
         var record = HorizonRecord(id: 1)
@@ -65,7 +71,10 @@ private enum Example: String, CaseIterable {
         advance("Bolusaufruf begonnen", [.calling(.bolus)])
         switch self {
         case .bolus, .error:
-            advance("Abbruch beim Bolusaufruf", [.failed(uncertain: self == .bolus), marked])
+            var events: [HorizonEvent] = []
+            if loss != .exit && loss != .both { events.append(.failed(uncertain: self == .bolus)) }
+            if loss != .report && loss != .both { events.append(marked) }
+            advance("Abbruch beim Bolusaufruf", events)
         case .pending:
             break
         case .changed:
@@ -84,6 +93,7 @@ private enum Example: String, CaseIterable {
 struct Exhibit {
     private struct Output: Encodable {
         let samples: [String: [Snapshot]]
+        let endings: [String: Snapshot]
         let boundary: String
         let signalHeading: String
         let signalScope: String
@@ -92,10 +102,13 @@ struct Exhibit {
 
     static func main() throws {
         let copy = HorizonText.german
-        let entries = Dictionary(uniqueKeysWithValues: Example.allCases.map { ($0.rawValue, $0.snapshots) })
+        let entries = Dictionary(uniqueKeysWithValues: Example.allCases.map { ($0.rawValue, $0.snapshots()) })
+        let endings = Dictionary(uniqueKeysWithValues: Loss.allCases.map { loss in
+            (loss.rawValue, Example.bolus.snapshots(removing: loss).last!)
+        })
         let replies: [HorizonReply] = [.unknown, .pending, .returned, .error, .notCalled, .uncertainDelivery]
         let phrases = Dictionary(uniqueKeysWithValues: replies.map { ($0.rawValue, copy.reply($0)) })
-        let value = Output(samples: entries, boundary: copy.boundary, signalHeading: copy.signalHeading,
+        let value = Output(samples: entries, endings: endings, boundary: copy.boundary, signalHeading: copy.signalHeading,
                            signalScope: copy.signalScope, phrases: phrases)
         FileHandle.standardOutput.write(try JSONEncoder().encode(value))
     }

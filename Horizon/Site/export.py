@@ -196,6 +196,52 @@ def notifications():
     return pairs
 
 
+def missing_evidence(demo, rows):
+    """Keep earlier false exclusions, deliberate corruption and dropped endings distinct."""
+    h14, before, h15, h16 = map(report, ("H14", "H15-before", "H15", "H16"))
+    if (rows[47]["name"] != demo["reference"]["bolus"]["name"]
+            or demo["endings"]["intact"] != demo["samples"]["bolus"][-1]):
+        raise ValueError("the illustration is based on H1 case 48")
+    expected = {"intact": ("driverFailed", rows[47]["truth"]),
+                "report": ("driverFailed", rows[47]["truth"]),
+                "exit": ("incomplete", ["unknown", "unknown"]),
+                "both": ("inProgress", ["returned", "pending"])}
+    for key, (outcome, states) in expected.items():
+        frame = demo["endings"][key]
+        if (frame["outcome"] != outcome or frame["states"] != states
+                or frame["mark"] != ("same" if key == "intact" else "pending")
+                or bool(frame.get("caveat")) != (key != "both")):
+            raise ValueError("unexpected Swift ending in " + key)
+
+    branches = {}
+    for label, size, hints in (("H1", 48, 8), ("H5", 70, 21)):
+        groups = h14[label]["groups"]
+        hidden = groups["hiddenCall"]
+        if (hidden["runs"] != report("H12")[label]["groups"]["hiddenCall"]["runs"]
+                or hidden["unknown"] != hidden["questions"] or hidden["wrong"]
+                or groups["falseSkip"]["wrong"] != groups["falseSkip"]["falseNotCalled"]):
+            raise ValueError("review the H14 comparison")
+        branches[label] = dict(hidden=hidden, corrupt=groups["falseSkip"])
+        initial, previous, current = [version[label]["groups"]["first"]
+                                      for version in (before, h15, h16["repeated"])]
+        if (initial["runs"] != previous["runs"] or current["runs"] != previous["runs"]
+                or current["unknown"] != current["questions"] or previous["unknown"] != previous["questions"]
+                or not initial["wrongRuns"] or not previous["uncertainty"]["lost"]
+                or previous["uncertainty"]["lost"] != current["uncertainty"]["unassigned"]):
+            raise ValueError("review the H15 comparison")
+        for key in expected:
+            entry = h16["controls"][label][key]
+            if (entry["runs"] != size or entry["questions"] != size * 2 or entry["wrong"]
+                    or entry["correct"] + entry["unknown"] != entry["questions"]):
+                raise ValueError("review the H16 trial counts")
+            for name in ("previousUncertainty", "uncertainty"):
+                kind = "right" if key in ("intact", "report") else (
+                    "unassigned" if key == "exit" and name == "uncertainty" else "lost")
+                if sum(entry[name].values()) != hints or entry[name][kind] != hints:
+                    raise ValueError("review the H16 uncertainty categories")
+    return dict(branches=branches, controls=h16["controls"])
+
+
 def payload():
     h1, h2, h3a, h3b, h4, h5 = (report(k) for k in ("H1", "H2", "H3a", "H3b", "H4", "H5"))
     h6, h7, h8 = (report(k) for k in ("H6", "H7", "H8"))
@@ -227,11 +273,12 @@ def payload():
             if inferred != row.get(key, row["truth"]):
                 raise ValueError(f"equivalence class disagrees with {key} for {row['name']}")
             row[key] = inferred
+    demo = exhibit(h1, h2, h6)
     return dict(
-        reference=REFERENCE, demo=exhibit(h1, h2, h6), cases=rows, primary=primary,
+        reference=REFERENCE, demo=demo, cases=rows, primary=primary,
         waits=h6["counts"], alerts=h8["variants"]["details"],
         diagnostics=diagnostics(original, rows), omissions=omissions(rows), possibilities=possibilities(),
-        callbacks=callbacks(), notifications=notifications(),
+        callbacks=callbacks(), notifications=notifications(), loss=missing_evidence(demo, rows),
         backlog=[row for row in h7["bursts"] if row["workload"] == "mixed"],
         connected=h5["noPriorScores"], recovery=h3a["recovery"], damaged=h3b,
         storage=dict(original=h2["h1"]["rows"], additional=h2["extra"]["rows"]),
@@ -258,4 +305,4 @@ if __name__ == "__main__":
     if not OUT.exists() or OUT.read_text() != rendered:
         raise SystemExit("Exhibit data is stale. Review the lab reports and regenerate the site data.")
     print("Verified 10 Swift sequences, 7 compared endpoints, 2 delayed calls, 48 primary runs, "
-          "384 H9 selections, 192 H11 patterns and 160 H13 pairs.")
+          "384 H9 selections, 192 H11 patterns, 160 H13 pairs, H14/H15 comparisons and 4 H16 endings.")

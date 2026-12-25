@@ -17,7 +17,7 @@ python3 Horizon/verify.py
 python3 Horizon/verify.py --release --web --links
 ```
 
-- `--quick` prüft die Trennung von App und Forschungscode, den Swift-Kern, die Aufgabenzuordnung und den Webexport einschließlich der 48 Vergleichsfälle. Der vollständige Lauf prüft zusätzlich die Release-Szenarien, die Charakterisierung und H1 bis H17. Die Zeitwerte in H7 werden aus den hinterlegten Blöcken nachgerechnet.
+- `--quick` prüft die Trennung von App und Forschungscode, den Swift-Kern, die Aufgabenzuordnung und den Webexport einschließlich der 48 Vergleichsfälle. Der vollständige Lauf prüft zusätzlich die Release-Szenarien, die Charakterisierung und H1 bis H18. Die Zeitwerte in H7 werden aus den hinterlegten Blöcken nachgerechnet.
 - `--release` aktiviert die Optimierung für die Swift-Pakettests. `--web` ergänzt die [Browsertests](../Site/README.md). Die Prüfung für das Apple-SDK ist bei fehlendem Xcode ausdrücklich als übersprungen markiert. Details stehen in `build/horizon/verify/`.
 - `--links` prüft die statischen Verweise und Codezitate offline. Dazu werden zusätzlich die fünf in der [Treiberanalyse](../Research/DRIVERS.md) zitierten Pumpen-Submodule benötigt.
 - `--reference` startet zusätzlich die **beiden ursprünglichen Testsuiten**. Der [separate Läufer](legacy.py) entpackt hierzu die benötigten Pfade aus dem exakt fixierten Git-Objekt mit `git archive` und `tar` in ein temporäres Verzeichnis unter `build/horizon/`. Er setzt die Testoptionen aus dem [Referenzprotokoll](../../DEVELOPMENT_LOG.md#referenztests-unter-linux), deaktiviert die Aufzeichnung neuer Referenzwerte und stellt unter Linux den lokalen Kompatibilitätsadapter bereit. Ein fehlgeschlagener Test bleibt ein Fehler mit Exitcode 1, auch bei den vier bekannten Abweichungen. Die Zusammenfassung liegt in `build/horizon/reference-status.json`.
@@ -228,3 +228,12 @@ python3 Horizon/Lab/indicator.py
 ```
 
 [H17](../Results/H17.md) entnimmt die Berechnung des Gerätekennzeichens, Ringfarbe und zugänglichen Text der jeweiligen Fassung. [Indicator.swift.in](Indicator.swift.in) stellt die Werte, die Uhr und den begrenzten Adapter für die 16 Katalogschlüssel bereit. Das Programm verwendet eine feste Sprachregion, Swift Foundation und den Release-Katalog. Die Sprachumgebung der tatsächlichen SwiftUI-Ansicht wird durch die vorgegebene Region ersetzt. Eine SwiftUI-Hierarchie wird nicht aufgebaut. Die Versuchsreihen in Deutsch und Englisch werden gegen die Ausgangsmessung und die Ausgabe des aktiven Prototyps geprüft. Ein Lauf mit `--write` aktualisiert nur die Ausgabe der aktiven Fassung.
+
+## H18 · Letzter Erfolg, ausgewählte Berechnung und neuerer Versuch
+
+```bash
+python3 Horizon/Lab/test_status_time.py
+python3 Horizon/Lab/status_time.py
+```
+
+[H18](../Results/H18.md) führt zuerst alle drei Programme aus H1 mit der Hauptmatrix aus und prüft das Ergebnis gegen H1. [Indicator.swift.in](Indicator.swift.in) erhält anschließend die Zeit seit dem letzten Erfolg und die Zeit der markierten Berechnung getrennt. Das Labor entnimmt auch die Entscheidungsfunktionen des Statusblatts der jeweiligen Swift-Quelle. Vier weitere Funktionen bzw. Eingaben betreffen Zeitformat, Titel, Titelauswahl und Farbe im Blatt. Geprüft wird die jeweils neu geöffnete Ansicht ohne zuvor gespeicherte Auswahl. Die Zeitrechnung verwendet `Europe/Berlin`. Der Kontrollvergleich braucht die Zeitzonendaten für Python. Das ist keine Messung der tatsächlichen SwiftUI-Aktualisierung.

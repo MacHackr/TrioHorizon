@@ -58,6 +58,7 @@ Gezählt sind eindeutige richtige Antworten. In diesen Vergleichen blieben die �
 | [H15 · Abschluss](Results/H15.md) | Ein gemeinsam mit der Gültigkeit übermittelter Abschluss verhindert im Versuch falsche Antworten. Bei seinem Entzug geht auch die Ungewissheit verloren. |
 | [H16 · Hinweis erhalten](Results/H16.md) | Bei fehlendem Abschluss und intakter Nachbearbeitung blieben in einer H1-Störgruppe 384 von 384 Hinweisen ohne Zuordnung erhalten. Bei Verlust beider Nachrichten fehlen die Hinweise. |
 | [H17 · Gerätehinweis im Ringtext](Results/H17.md) | In sechs gezielten Paaren je Sprache wechselte die Ringfarbe im offenen Modus bei zuvor identischem Text. Ein Zusatz für Deutsch und Englisch trennte alle sechs Paare. Die tatsächliche Sprachausgabe ist ungeprüft. |
+| [H18 · Zeitpunkt der Statusmeldung](Results/H18.md) | Bei acht simulierten Aufruffehlern mit vorherigem Erfolg enthielt der Ringtext nach 60 Sekunden noch „Loop läuft normal“. Die Fehlerangabe im Statusblatt ist davon getrennt. |
 
 Die Messreihen überschneiden sich. Fallzahlen nicht addieren und keine Häufigkeiten im Alltag ableiten. Die Berichte verlinken Daten und Programme. Ältere negative Befunde bleiben in der Entwicklungshistorie nachvollziehbar.
 

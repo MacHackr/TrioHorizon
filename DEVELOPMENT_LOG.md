@@ -414,3 +414,9 @@ Erneuter Export, Verweisprüfung und jeweils 21 Tests in Chromium 156, WebKit 26
 ## 2026-12-25 · H18 · Zeitbezug vorab festlegen
 
 Der [Vergleich](Horizon/Research/STATUS_TIME.md) verbindet die 48 Hauptfälle mit den tatsächlichen Funktionen für Ringtext und Titel des Statusblatts. Zu untersuchen sind die Zeit seit dem vorigen Erfolg, die Zeit der im Blatt angezeigten Berechnung und der neuere Start. Die geplanten Abfragen umfassen einen festen Zeitpunkt und acht Zeitverläufe mit und ohne vorige Zeile. Verweise erfolgreich geprüft. Die übrigen Elemente des Bildschirms und tatsächliche Wahrnehmung bleiben gesonderte Fragen.
+
+## 2026-12-25 · H18 · Zeitpunkt und Text der Referenz
+
+[Zeitvergleich](Horizon/Results/H18.md). In acht von acht Fällen mit vorherigem Erfolg und einem neueren Aufruffehler enthielt die Ringbeschriftung nach 60 Sekunden noch „Loop läuft normal“. Ohne vorherigen Erfolg galt dies für keinen von acht. Am Messpunkt im Labor war der Fehler jeweils separat erfasst. Eine Aussage über die gesamte Ansicht, die Benachrichtigung einer Person oder die tatsächliche Abgabe wäre unzulässig.
+
+Die drei Programmausschnitte und die Zeitreihenprüfung lieferten zweimal identische Daten. 5.336 Abfragen pro Fassung und Sprache, dabei blieb für die beiden Fehlerorte in allen 661 Abfragen der Ringtext und Titel gleich. Der H17-Versuch mit erweiterter Laborumgebung war unverändert, vier zusätzliche Auswertungstests und die Verweisprüfung bestanden. Im nächsten Schritt soll die Anzeige die Startzeit nahe beim Ergebnis kennzeichnen. Der bisherige vollständige Lauf enthält H17, H18 wurde separat ausgeführt.

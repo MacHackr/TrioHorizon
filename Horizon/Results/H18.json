@@ -1,0 +1,5008 @@
+{
+  "cases": [
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/idle/ok/first/60",
+      "number": 1,
+      "outcome": "noCommand",
+      "prior": false,
+      "ring": "loopGreen",
+      "selectedAge": 61,
+      "visible": "new"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/idle/suspended/first/60",
+      "number": 2,
+      "outcome": "suspended",
+      "prior": false,
+      "ring": "secondary",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": true,
+      "last": null,
+      "name": "closed/idle/manual/first/60",
+      "number": 3,
+      "outcome": "manual",
+      "prior": false,
+      "ring": "loopManualTemp",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "open/idle/ok/first/60",
+      "number": 4,
+      "outcome": "calculationOnly",
+      "prior": false,
+      "ring": "loopGreen",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "returned",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/basal/ok/first/60",
+      "number": 5,
+      "outcome": "returned",
+      "prior": false,
+      "ring": "loopGreen",
+      "selectedAge": 61,
+      "visible": "new"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/basal/suspended/first/60",
+      "number": 6,
+      "outcome": "suspended",
+      "prior": false,
+      "ring": "secondary",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": true,
+      "last": null,
+      "name": "closed/basal/manual/first/60",
+      "number": 7,
+      "outcome": "manual",
+      "prior": false,
+      "ring": "loopManualTemp",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "open/basal/ok/first/60",
+      "number": 8,
+      "outcome": "calculationOnly",
+      "prior": false,
+      "ring": "loopGreen",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "error",
+        "notCalled"
+      ],
+      "error": true,
+      "last": null,
+      "name": "closed/basal/basal-error/first/60",
+      "number": 9,
+      "outcome": "driverFailed",
+      "prior": false,
+      "ring": "secondary",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "error": true,
+      "last": null,
+      "name": "closed/basal/basal-uncertain/first/60",
+      "number": 10,
+      "outcome": "driverFailed",
+      "prior": false,
+      "ring": "secondary",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "notCalled",
+        "returned"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/bolus/ok/first/60",
+      "number": 11,
+      "outcome": "returned",
+      "prior": false,
+      "ring": "loopGreen",
+      "selectedAge": 61,
+      "visible": "new"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/bolus/suspended/first/60",
+      "number": 12,
+      "outcome": "suspended",
+      "prior": false,
+      "ring": "secondary",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": true,
+      "last": null,
+      "name": "closed/bolus/manual/first/60",
+      "number": 13,
+      "outcome": "manual",
+      "prior": false,
+      "ring": "loopManualTemp",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "open/bolus/ok/first/60",
+      "number": 14,
+      "outcome": "calculationOnly",
+      "prior": false,
+      "ring": "loopGreen",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "notCalled",
+        "error"
+      ],
+      "error": true,
+      "last": null,
+      "name": "closed/bolus/bolus-error/first/60",
+      "number": 15,
+      "outcome": "driverFailed",
+      "prior": false,
+      "ring": "secondary",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "notCalled",
+        "uncertainDelivery"
+      ],
+      "error": true,
+      "last": null,
+      "name": "closed/bolus/bolus-uncertain/first/60",
+      "number": 16,
+      "outcome": "driverFailed",
+      "prior": false,
+      "ring": "secondary",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "returned",
+        "returned"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/both/ok/first/60",
+      "number": 17,
+      "outcome": "returned",
+      "prior": false,
+      "ring": "loopGreen",
+      "selectedAge": 61,
+      "visible": "new"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/both/suspended/first/60",
+      "number": 18,
+      "outcome": "suspended",
+      "prior": false,
+      "ring": "secondary",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": true,
+      "last": null,
+      "name": "closed/both/manual/first/60",
+      "number": 19,
+      "outcome": "manual",
+      "prior": false,
+      "ring": "loopManualTemp",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "open/both/ok/first/60",
+      "number": 20,
+      "outcome": "calculationOnly",
+      "prior": false,
+      "ring": "loopGreen",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "error",
+        "notCalled"
+      ],
+      "error": true,
+      "last": null,
+      "name": "closed/both/basal-error/first/60",
+      "number": 21,
+      "outcome": "driverFailed",
+      "prior": false,
+      "ring": "secondary",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "error": true,
+      "last": null,
+      "name": "closed/both/basal-uncertain/first/60",
+      "number": 22,
+      "outcome": "driverFailed",
+      "prior": false,
+      "ring": "secondary",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "returned",
+        "error"
+      ],
+      "error": true,
+      "last": null,
+      "name": "closed/both/bolus-error/first/60",
+      "number": 23,
+      "outcome": "driverFailed",
+      "prior": false,
+      "ring": "secondary",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "returned",
+        "uncertainDelivery"
+      ],
+      "error": true,
+      "last": null,
+      "name": "closed/both/bolus-uncertain/first/60",
+      "number": 24,
+      "outcome": "driverFailed",
+      "prior": false,
+      "ring": "secondary",
+      "selectedAge": null,
+      "visible": null
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/idle/ok/prior/60",
+      "number": 25,
+      "outcome": "noCommand",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 61,
+      "visible": "new"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/idle/suspended/prior/60",
+      "number": 26,
+      "outcome": "suspended",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": true,
+      "last": 300,
+      "name": "closed/idle/manual/prior/60",
+      "number": 27,
+      "outcome": "manual",
+      "prior": true,
+      "ring": "loopManualTemp",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "open/idle/ok/prior/60",
+      "number": 28,
+      "outcome": "calculationOnly",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "returned",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/basal/ok/prior/60",
+      "number": 29,
+      "outcome": "returned",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 61,
+      "visible": "new"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/basal/suspended/prior/60",
+      "number": 30,
+      "outcome": "suspended",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": true,
+      "last": 300,
+      "name": "closed/basal/manual/prior/60",
+      "number": 31,
+      "outcome": "manual",
+      "prior": true,
+      "ring": "loopManualTemp",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "open/basal/ok/prior/60",
+      "number": 32,
+      "outcome": "calculationOnly",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "error",
+        "notCalled"
+      ],
+      "error": true,
+      "last": 300,
+      "name": "closed/basal/basal-error/prior/60",
+      "number": 33,
+      "outcome": "driverFailed",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "error": true,
+      "last": 300,
+      "name": "closed/basal/basal-uncertain/prior/60",
+      "number": 34,
+      "outcome": "driverFailed",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "returned"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/bolus/ok/prior/60",
+      "number": 35,
+      "outcome": "returned",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 61,
+      "visible": "new"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/bolus/suspended/prior/60",
+      "number": 36,
+      "outcome": "suspended",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": true,
+      "last": 300,
+      "name": "closed/bolus/manual/prior/60",
+      "number": 37,
+      "outcome": "manual",
+      "prior": true,
+      "ring": "loopManualTemp",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "open/bolus/ok/prior/60",
+      "number": 38,
+      "outcome": "calculationOnly",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "error"
+      ],
+      "error": true,
+      "last": 300,
+      "name": "closed/bolus/bolus-error/prior/60",
+      "number": 39,
+      "outcome": "driverFailed",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "uncertainDelivery"
+      ],
+      "error": true,
+      "last": 300,
+      "name": "closed/bolus/bolus-uncertain/prior/60",
+      "number": 40,
+      "outcome": "driverFailed",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "returned",
+        "returned"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/both/ok/prior/60",
+      "number": 41,
+      "outcome": "returned",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 61,
+      "visible": "new"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "closed/both/suspended/prior/60",
+      "number": 42,
+      "outcome": "suspended",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": true,
+      "last": 300,
+      "name": "closed/both/manual/prior/60",
+      "number": 43,
+      "outcome": "manual",
+      "prior": true,
+      "ring": "loopManualTemp",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "notCalled",
+        "notCalled"
+      ],
+      "error": false,
+      "last": 60,
+      "name": "open/both/ok/prior/60",
+      "number": 44,
+      "outcome": "calculationOnly",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "error",
+        "notCalled"
+      ],
+      "error": true,
+      "last": 300,
+      "name": "closed/both/basal-error/prior/60",
+      "number": 45,
+      "outcome": "driverFailed",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "error": true,
+      "last": 300,
+      "name": "closed/both/basal-uncertain/prior/60",
+      "number": 46,
+      "outcome": "driverFailed",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "returned",
+        "error"
+      ],
+      "error": true,
+      "last": 300,
+      "name": "closed/both/bolus-error/prior/60",
+      "number": 47,
+      "outcome": "driverFailed",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    },
+    {
+      "calls": [
+        "returned",
+        "uncertainDelivery"
+      ],
+      "error": true,
+      "last": 300,
+      "name": "closed/both/bolus-uncertain/prior/60",
+      "number": 48,
+      "outcome": "driverFailed",
+      "prior": true,
+      "ring": "loopGreen",
+      "selectedAge": 300,
+      "visible": "old"
+    }
+  ],
+  "clock": 1800000000,
+  "inclusiveEnd": 660,
+  "locales": {
+    "de_DE": {
+      "driverErrors": {
+        "withPrior": {
+          "errors": 8,
+          "normal": 8,
+          "normalUncertain": 4,
+          "olderRow": 8,
+          "uncertain": 4
+        },
+        "withoutPrior": {
+          "errors": 8,
+          "normal": 0,
+          "normalUncertain": 0,
+          "olderRow": 0,
+          "uncertain": 4
+        }
+      },
+      "paths": {
+        "17": {
+          "intervals": [
+            {
+              "end": 0,
+              "start": 0,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 0 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:59"
+                }
+              }
+            },
+            {
+              "end": 59,
+              "start": 1,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor weniger als einer Minute",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:59"
+                }
+              }
+            },
+            {
+              "end": 119,
+              "start": 60,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:59"
+                }
+              }
+            },
+            {
+              "end": 179,
+              "start": 120,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 2 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:59"
+                }
+              }
+            },
+            {
+              "end": 239,
+              "start": 180,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 3 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:59"
+                }
+              }
+            },
+            {
+              "end": 299,
+              "start": 240,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 4 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:59"
+                }
+              }
+            },
+            {
+              "end": 328,
+              "start": 300,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 5 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 330,
+              "start": 329,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 359,
+              "start": 331,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 388,
+              "start": 360,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 6 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 419,
+              "start": 389,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 6 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 7 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 448,
+              "start": 420,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 7 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 7 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 479,
+              "start": 449,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 7 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 8 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 508,
+              "start": 480,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 8 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 8 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 539,
+              "start": 509,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 8 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 9 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 568,
+              "start": 540,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 9 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 9 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 599,
+              "start": 569,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 9 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 10 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 628,
+              "start": 600,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 10 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 630,
+              "start": 629,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 659,
+              "start": 631,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 660,
+              "start": 660,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 11 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            }
+          ],
+          "overlap": [
+            300,
+            330
+          ],
+          "overlapSamples": 31
+        },
+        "18": {
+          "intervals": [
+            {
+              "end": 660,
+              "start": 0,
+              "view": {
+                "color": "secondary",
+                "issue": false,
+                "label": "Closed Loop, kein Loop",
+                "sheet": {
+                  "badge": "secondary",
+                  "title": "Kein Loop."
+                }
+              }
+            }
+          ],
+          "overlap": [],
+          "overlapSamples": 0
+        },
+        "22": {
+          "intervals": [
+            {
+              "end": 660,
+              "start": 0,
+              "view": {
+                "color": "secondary",
+                "issue": false,
+                "label": "Closed Loop, kein Loop",
+                "sheet": {
+                  "badge": "secondary",
+                  "title": "Kein Loop."
+                }
+              }
+            }
+          ],
+          "overlap": [],
+          "overlapSamples": 0
+        },
+        "24": {
+          "intervals": [
+            {
+              "end": 660,
+              "start": 0,
+              "view": {
+                "color": "secondary",
+                "issue": false,
+                "label": "Closed Loop, kein Loop",
+                "sheet": {
+                  "badge": "secondary",
+                  "title": "Kein Loop."
+                }
+              }
+            }
+          ],
+          "overlap": [],
+          "overlapSamples": 0
+        },
+        "41": {
+          "intervals": [
+            {
+              "end": 0,
+              "start": 0,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 0 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:59"
+                }
+              }
+            },
+            {
+              "end": 59,
+              "start": 1,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor weniger als einer Minute",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:59"
+                }
+              }
+            },
+            {
+              "end": 119,
+              "start": 60,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:59"
+                }
+              }
+            },
+            {
+              "end": 179,
+              "start": 120,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 2 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:59"
+                }
+              }
+            },
+            {
+              "end": 239,
+              "start": 180,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 3 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:59"
+                }
+              }
+            },
+            {
+              "end": 299,
+              "start": 240,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 4 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:59"
+                }
+              }
+            },
+            {
+              "end": 328,
+              "start": 300,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 5 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 330,
+              "start": 329,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 359,
+              "start": 331,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 388,
+              "start": 360,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 6 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 419,
+              "start": 389,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 6 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 7 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 448,
+              "start": 420,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 7 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 7 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 479,
+              "start": 449,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 7 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 8 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 508,
+              "start": 480,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 8 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 8 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 539,
+              "start": 509,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 8 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 9 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 568,
+              "start": 540,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 9 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 9 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 599,
+              "start": 569,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 9 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 10 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 628,
+              "start": 600,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 10 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 630,
+              "start": 629,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 659,
+              "start": 631,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 660,
+              "start": 660,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 11 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            }
+          ],
+          "overlap": [
+            300,
+            330
+          ],
+          "overlapSamples": 31
+        },
+        "42": {
+          "intervals": [
+            {
+              "end": 0,
+              "start": 0,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 0 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:56"
+                }
+              }
+            },
+            {
+              "end": 59,
+              "start": 1,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor weniger als einer Minute",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:56"
+                }
+              }
+            },
+            {
+              "end": 60,
+              "start": 60,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:56"
+                }
+              }
+            },
+            {
+              "end": 89,
+              "start": 61,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 5 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 119,
+              "start": 90,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 149,
+              "start": 120,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 2 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 179,
+              "start": 150,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 2 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 7 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 209,
+              "start": 180,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 3 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 7 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 239,
+              "start": 210,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 3 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 8 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 269,
+              "start": 240,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 4 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 8 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 299,
+              "start": 270,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 4 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 9 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 329,
+              "start": 300,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 9 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 330,
+              "start": 330,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 10 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 359,
+              "start": 331,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 10 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 389,
+              "start": 360,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 6 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 10 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 419,
+              "start": 390,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 6 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 449,
+              "start": 420,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 7 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 479,
+              "start": 450,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 7 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 12 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 509,
+              "start": 480,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 8 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 12 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 539,
+              "start": 510,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 8 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 13 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 569,
+              "start": 540,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 9 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 13 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 599,
+              "start": 570,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 9 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 14 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 629,
+              "start": 600,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 14 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 630,
+              "start": 630,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 15 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 659,
+              "start": 631,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 15 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 660,
+              "start": 660,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 11 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 15 Minuten nicht mehr geloopt."
+                }
+              }
+            }
+          ],
+          "overlap": [
+            61,
+            330
+          ],
+          "overlapSamples": 270
+        },
+        "46": {
+          "intervals": [
+            {
+              "end": 59,
+              "start": 0,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 4 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:56"
+                }
+              }
+            },
+            {
+              "end": 60,
+              "start": 60,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:56"
+                }
+              }
+            },
+            {
+              "end": 89,
+              "start": 61,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 5 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 90,
+              "start": 90,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 119,
+              "start": 91,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 149,
+              "start": 120,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 6 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 179,
+              "start": 150,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 6 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 7 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 209,
+              "start": 180,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 7 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 7 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 239,
+              "start": 210,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 7 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 8 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 269,
+              "start": 240,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 8 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 8 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 299,
+              "start": 270,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 8 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 9 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 329,
+              "start": 300,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 9 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 9 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 359,
+              "start": 330,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 9 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 10 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 389,
+              "start": 360,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 10 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 390,
+              "start": 390,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 419,
+              "start": 391,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 449,
+              "start": 420,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 11 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 479,
+              "start": 450,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 11 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 12 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 509,
+              "start": 480,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 12 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 12 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 539,
+              "start": 510,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 12 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 13 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 569,
+              "start": 540,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 13 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 13 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 599,
+              "start": 570,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 13 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 14 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 629,
+              "start": 600,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 14 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 14 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 659,
+              "start": 630,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 14 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 15 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 660,
+              "start": 660,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 15 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 15 Minuten nicht mehr geloopt."
+                }
+              }
+            }
+          ],
+          "overlap": [
+            61,
+            90
+          ],
+          "overlapSamples": 30
+        },
+        "48": {
+          "intervals": [
+            {
+              "end": 59,
+              "start": 0,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 4 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:56"
+                }
+              }
+            },
+            {
+              "end": 60,
+              "start": 60,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Zuletzt durchgeführt um 08:56"
+                }
+              }
+            },
+            {
+              "end": 89,
+              "start": 61,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 5 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 90,
+              "start": 90,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 119,
+              "start": 91,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 5 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 149,
+              "start": 120,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 6 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 6 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 179,
+              "start": 150,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 6 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 7 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 209,
+              "start": 180,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 7 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 7 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 239,
+              "start": 210,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 7 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 8 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 269,
+              "start": 240,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 8 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 8 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 299,
+              "start": 270,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 8 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 9 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 329,
+              "start": 300,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 9 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 9 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 359,
+              "start": 330,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 9 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 10 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 389,
+              "start": 360,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 10 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 390,
+              "start": 390,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, letzter Loop verzögert, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 419,
+              "start": 391,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 10 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 449,
+              "start": 420,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 11 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 11 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 479,
+              "start": 450,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 11 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 12 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 509,
+              "start": 480,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 12 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 12 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 539,
+              "start": 510,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 12 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 13 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 569,
+              "start": 540,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 13 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 13 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 599,
+              "start": 570,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 13 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 14 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 629,
+              "start": 600,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 14 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 14 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 659,
+              "start": 630,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 14 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 15 Minuten nicht mehr geloopt."
+                }
+              }
+            },
+            {
+              "end": 660,
+              "start": 660,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, Loop überfällig, letzter Loop vor 15 Minuten",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio hat seit 15 Minuten nicht mehr geloopt."
+                }
+              }
+            }
+          ],
+          "overlap": [
+            61,
+            90
+          ],
+          "overlapSamples": 30
+        }
+      },
+      "primary": [
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:59"
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, kein Loop",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manuelle temporäre Basalrate aktiv",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Offener Loop, keine Dosierung, letzte Gerätekommunikation vor weniger als einer Minute",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Keine aktuelle Berechnung."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:59"
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, kein Loop",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manuelle temporäre Basalrate aktiv",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Offener Loop, keine Dosierung, letzte Gerätekommunikation vor weniger als einer Minute",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Keine aktuelle Berechnung."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, kein Loop",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, kein Loop",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:59"
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, kein Loop",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manuelle temporäre Basalrate aktiv",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Offener Loop, keine Dosierung, letzte Gerätekommunikation vor weniger als einer Minute",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Keine aktuelle Berechnung."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, kein Loop",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, kein Loop",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:59"
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, kein Loop",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manuelle temporäre Basalrate aktiv",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Offener Loop, keine Dosierung, letzte Gerätekommunikation vor weniger als einer Minute",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Keine aktuelle Berechnung."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, kein Loop",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, kein Loop",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, kein Loop",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, kein Loop",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Kein Loop."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:59"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manuelle temporäre Basalrate aktiv, letzter Loop vor 5 Minuten",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Offener Loop, keine Dosierung, letzte Gerätekommunikation vor weniger als einer Minute",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Ermittelt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:59"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manuelle temporäre Basalrate aktiv, letzter Loop vor 5 Minuten",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Offener Loop, keine Dosierung, letzte Gerätekommunikation vor weniger als einer Minute",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Ermittelt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:59"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manuelle temporäre Basalrate aktiv, letzter Loop vor 5 Minuten",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Offener Loop, keine Dosierung, letzte Gerätekommunikation vor weniger als einer Minute",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Ermittelt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:59"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 1 Minute",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manuelle temporäre Basalrate aktiv, letzter Loop vor 5 Minuten",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Offener Loop, keine Dosierung, letzte Gerätekommunikation vor weniger als einer Minute",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Ermittelt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Zuletzt durchgeführt um 08:56"
+          }
+        }
+      ]
+    },
+    "en_US": {
+      "driverErrors": {
+        "withPrior": {
+          "errors": 8,
+          "normal": 8,
+          "normalUncertain": 4,
+          "olderRow": 8,
+          "uncertain": 4
+        },
+        "withoutPrior": {
+          "errors": 8,
+          "normal": 0,
+          "normalUncertain": 0,
+          "olderRow": 0,
+          "uncertain": 4
+        }
+      },
+      "paths": {
+        "17": {
+          "intervals": [
+            {
+              "end": 0,
+              "start": 0,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 0 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:59 AM"
+                }
+              }
+            },
+            {
+              "end": 59,
+              "start": 1,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop less than a minute ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:59 AM"
+                }
+              }
+            },
+            {
+              "end": 119,
+              "start": 60,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 1 minute ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:59 AM"
+                }
+              }
+            },
+            {
+              "end": 179,
+              "start": 120,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 2 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:59 AM"
+                }
+              }
+            },
+            {
+              "end": 239,
+              "start": 180,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 3 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:59 AM"
+                }
+              }
+            },
+            {
+              "end": 299,
+              "start": 240,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 4 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:59 AM"
+                }
+              }
+            },
+            {
+              "end": 328,
+              "start": 300,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 5 minutes."
+                }
+              }
+            },
+            {
+              "end": 330,
+              "start": 329,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 359,
+              "start": 331,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 388,
+              "start": 360,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 6 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 419,
+              "start": 389,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 6 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 7 minutes."
+                }
+              }
+            },
+            {
+              "end": 448,
+              "start": 420,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 7 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 7 minutes."
+                }
+              }
+            },
+            {
+              "end": 479,
+              "start": 449,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 7 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 8 minutes."
+                }
+              }
+            },
+            {
+              "end": 508,
+              "start": 480,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 8 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 8 minutes."
+                }
+              }
+            },
+            {
+              "end": 539,
+              "start": 509,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 8 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 9 minutes."
+                }
+              }
+            },
+            {
+              "end": 568,
+              "start": 540,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 9 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 9 minutes."
+                }
+              }
+            },
+            {
+              "end": 599,
+              "start": 569,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 9 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 10 minutes."
+                }
+              }
+            },
+            {
+              "end": 628,
+              "start": 600,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 10 minutes."
+                }
+              }
+            },
+            {
+              "end": 630,
+              "start": 629,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            },
+            {
+              "end": 659,
+              "start": 631,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            },
+            {
+              "end": 660,
+              "start": 660,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 11 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            }
+          ],
+          "overlap": [
+            300,
+            330
+          ],
+          "overlapSamples": 31
+        },
+        "18": {
+          "intervals": [
+            {
+              "end": 660,
+              "start": 0,
+              "view": {
+                "color": "secondary",
+                "issue": false,
+                "label": "Closed Loop, not looping",
+                "sheet": {
+                  "badge": "secondary",
+                  "title": "Not looping."
+                }
+              }
+            }
+          ],
+          "overlap": [],
+          "overlapSamples": 0
+        },
+        "22": {
+          "intervals": [
+            {
+              "end": 660,
+              "start": 0,
+              "view": {
+                "color": "secondary",
+                "issue": false,
+                "label": "Closed Loop, not looping",
+                "sheet": {
+                  "badge": "secondary",
+                  "title": "Not looping."
+                }
+              }
+            }
+          ],
+          "overlap": [],
+          "overlapSamples": 0
+        },
+        "24": {
+          "intervals": [
+            {
+              "end": 660,
+              "start": 0,
+              "view": {
+                "color": "secondary",
+                "issue": false,
+                "label": "Closed Loop, not looping",
+                "sheet": {
+                  "badge": "secondary",
+                  "title": "Not looping."
+                }
+              }
+            }
+          ],
+          "overlap": [],
+          "overlapSamples": 0
+        },
+        "41": {
+          "intervals": [
+            {
+              "end": 0,
+              "start": 0,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 0 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:59 AM"
+                }
+              }
+            },
+            {
+              "end": 59,
+              "start": 1,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop less than a minute ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:59 AM"
+                }
+              }
+            },
+            {
+              "end": 119,
+              "start": 60,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 1 minute ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:59 AM"
+                }
+              }
+            },
+            {
+              "end": 179,
+              "start": 120,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 2 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:59 AM"
+                }
+              }
+            },
+            {
+              "end": 239,
+              "start": 180,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 3 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:59 AM"
+                }
+              }
+            },
+            {
+              "end": 299,
+              "start": 240,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 4 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:59 AM"
+                }
+              }
+            },
+            {
+              "end": 328,
+              "start": 300,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 5 minutes."
+                }
+              }
+            },
+            {
+              "end": 330,
+              "start": 329,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 359,
+              "start": 331,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 388,
+              "start": 360,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 6 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 419,
+              "start": 389,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 6 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 7 minutes."
+                }
+              }
+            },
+            {
+              "end": 448,
+              "start": 420,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 7 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 7 minutes."
+                }
+              }
+            },
+            {
+              "end": 479,
+              "start": 449,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 7 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 8 minutes."
+                }
+              }
+            },
+            {
+              "end": 508,
+              "start": 480,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 8 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 8 minutes."
+                }
+              }
+            },
+            {
+              "end": 539,
+              "start": 509,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 8 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 9 minutes."
+                }
+              }
+            },
+            {
+              "end": 568,
+              "start": 540,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 9 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 9 minutes."
+                }
+              }
+            },
+            {
+              "end": 599,
+              "start": 569,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 9 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 10 minutes."
+                }
+              }
+            },
+            {
+              "end": 628,
+              "start": 600,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 10 minutes."
+                }
+              }
+            },
+            {
+              "end": 630,
+              "start": 629,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            },
+            {
+              "end": 659,
+              "start": 631,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            },
+            {
+              "end": 660,
+              "start": 660,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 11 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            }
+          ],
+          "overlap": [
+            300,
+            330
+          ],
+          "overlapSamples": 31
+        },
+        "42": {
+          "intervals": [
+            {
+              "end": 0,
+              "start": 0,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 0 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:56 AM"
+                }
+              }
+            },
+            {
+              "end": 59,
+              "start": 1,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop less than a minute ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:56 AM"
+                }
+              }
+            },
+            {
+              "end": 60,
+              "start": 60,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 1 minute ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:56 AM"
+                }
+              }
+            },
+            {
+              "end": 89,
+              "start": 61,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 1 minute ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 5 minutes."
+                }
+              }
+            },
+            {
+              "end": 119,
+              "start": 90,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 1 minute ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 149,
+              "start": 120,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 2 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 179,
+              "start": 150,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 2 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 7 minutes."
+                }
+              }
+            },
+            {
+              "end": 209,
+              "start": 180,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 3 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 7 minutes."
+                }
+              }
+            },
+            {
+              "end": 239,
+              "start": 210,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 3 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 8 minutes."
+                }
+              }
+            },
+            {
+              "end": 269,
+              "start": 240,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 4 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 8 minutes."
+                }
+              }
+            },
+            {
+              "end": 299,
+              "start": 270,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 4 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 9 minutes."
+                }
+              }
+            },
+            {
+              "end": 329,
+              "start": 300,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 9 minutes."
+                }
+              }
+            },
+            {
+              "end": 330,
+              "start": 330,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 10 minutes."
+                }
+              }
+            },
+            {
+              "end": 359,
+              "start": 331,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 10 minutes."
+                }
+              }
+            },
+            {
+              "end": 389,
+              "start": 360,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 6 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 10 minutes."
+                }
+              }
+            },
+            {
+              "end": 419,
+              "start": 390,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 6 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            },
+            {
+              "end": 449,
+              "start": 420,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 7 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            },
+            {
+              "end": 479,
+              "start": 450,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 7 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 12 minutes."
+                }
+              }
+            },
+            {
+              "end": 509,
+              "start": 480,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 8 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 12 minutes."
+                }
+              }
+            },
+            {
+              "end": 539,
+              "start": 510,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 8 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 13 minutes."
+                }
+              }
+            },
+            {
+              "end": 569,
+              "start": 540,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 9 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 13 minutes."
+                }
+              }
+            },
+            {
+              "end": 599,
+              "start": 570,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 9 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 14 minutes."
+                }
+              }
+            },
+            {
+              "end": 629,
+              "start": 600,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 14 minutes."
+                }
+              }
+            },
+            {
+              "end": 630,
+              "start": 630,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 15 minutes."
+                }
+              }
+            },
+            {
+              "end": 659,
+              "start": 631,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 15 minutes."
+                }
+              }
+            },
+            {
+              "end": 660,
+              "start": 660,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 11 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 15 minutes."
+                }
+              }
+            }
+          ],
+          "overlap": [
+            61,
+            330
+          ],
+          "overlapSamples": 270
+        },
+        "46": {
+          "intervals": [
+            {
+              "end": 59,
+              "start": 0,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 4 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:56 AM"
+                }
+              }
+            },
+            {
+              "end": 60,
+              "start": 60,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:56 AM"
+                }
+              }
+            },
+            {
+              "end": 89,
+              "start": 61,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 5 minutes."
+                }
+              }
+            },
+            {
+              "end": 90,
+              "start": 90,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 119,
+              "start": 91,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 149,
+              "start": 120,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 6 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 179,
+              "start": 150,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 6 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 7 minutes."
+                }
+              }
+            },
+            {
+              "end": 209,
+              "start": 180,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 7 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 7 minutes."
+                }
+              }
+            },
+            {
+              "end": 239,
+              "start": 210,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 7 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 8 minutes."
+                }
+              }
+            },
+            {
+              "end": 269,
+              "start": 240,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 8 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 8 minutes."
+                }
+              }
+            },
+            {
+              "end": 299,
+              "start": 270,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 8 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 9 minutes."
+                }
+              }
+            },
+            {
+              "end": 329,
+              "start": 300,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 9 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 9 minutes."
+                }
+              }
+            },
+            {
+              "end": 359,
+              "start": 330,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 9 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 10 minutes."
+                }
+              }
+            },
+            {
+              "end": 389,
+              "start": 360,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 10 minutes."
+                }
+              }
+            },
+            {
+              "end": 390,
+              "start": 390,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            },
+            {
+              "end": 419,
+              "start": 391,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            },
+            {
+              "end": 449,
+              "start": 420,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 11 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            },
+            {
+              "end": 479,
+              "start": 450,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 11 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 12 minutes."
+                }
+              }
+            },
+            {
+              "end": 509,
+              "start": 480,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 12 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 12 minutes."
+                }
+              }
+            },
+            {
+              "end": 539,
+              "start": 510,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 12 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 13 minutes."
+                }
+              }
+            },
+            {
+              "end": 569,
+              "start": 540,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 13 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 13 minutes."
+                }
+              }
+            },
+            {
+              "end": 599,
+              "start": 570,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 13 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 14 minutes."
+                }
+              }
+            },
+            {
+              "end": 629,
+              "start": 600,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 14 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 14 minutes."
+                }
+              }
+            },
+            {
+              "end": 659,
+              "start": 630,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 14 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 15 minutes."
+                }
+              }
+            },
+            {
+              "end": 660,
+              "start": 660,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 15 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 15 minutes."
+                }
+              }
+            }
+          ],
+          "overlap": [
+            61,
+            90
+          ],
+          "overlapSamples": 30
+        },
+        "48": {
+          "intervals": [
+            {
+              "end": 59,
+              "start": 0,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 4 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:56 AM"
+                }
+              }
+            },
+            {
+              "end": 60,
+              "start": 60,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Enacted at 8:56 AM"
+                }
+              }
+            },
+            {
+              "end": 89,
+              "start": 61,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 5 minutes."
+                }
+              }
+            },
+            {
+              "end": 90,
+              "start": 90,
+              "view": {
+                "color": "loopGreen",
+                "issue": false,
+                "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopGreen",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 119,
+              "start": 91,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 5 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 149,
+              "start": 120,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 6 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 6 minutes."
+                }
+              }
+            },
+            {
+              "end": 179,
+              "start": 150,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 6 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 7 minutes."
+                }
+              }
+            },
+            {
+              "end": 209,
+              "start": 180,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 7 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 7 minutes."
+                }
+              }
+            },
+            {
+              "end": 239,
+              "start": 210,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 7 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 8 minutes."
+                }
+              }
+            },
+            {
+              "end": 269,
+              "start": 240,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 8 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 8 minutes."
+                }
+              }
+            },
+            {
+              "end": 299,
+              "start": 270,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 8 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 9 minutes."
+                }
+              }
+            },
+            {
+              "end": 329,
+              "start": 300,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 9 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 9 minutes."
+                }
+              }
+            },
+            {
+              "end": 359,
+              "start": 330,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 9 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 10 minutes."
+                }
+              }
+            },
+            {
+              "end": 389,
+              "start": 360,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 10 minutes."
+                }
+              }
+            },
+            {
+              "end": 390,
+              "start": 390,
+              "view": {
+                "color": "loopYellow",
+                "issue": false,
+                "label": "Closed Loop, last loop delayed, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopYellow",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            },
+            {
+              "end": 419,
+              "start": 391,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 10 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            },
+            {
+              "end": 449,
+              "start": 420,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 11 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 11 minutes."
+                }
+              }
+            },
+            {
+              "end": 479,
+              "start": 450,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 11 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 12 minutes."
+                }
+              }
+            },
+            {
+              "end": 509,
+              "start": 480,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 12 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 12 minutes."
+                }
+              }
+            },
+            {
+              "end": 539,
+              "start": 510,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 12 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 13 minutes."
+                }
+              }
+            },
+            {
+              "end": 569,
+              "start": 540,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 13 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 13 minutes."
+                }
+              }
+            },
+            {
+              "end": 599,
+              "start": 570,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 13 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 14 minutes."
+                }
+              }
+            },
+            {
+              "end": 629,
+              "start": 600,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 14 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 14 minutes."
+                }
+              }
+            },
+            {
+              "end": 659,
+              "start": 630,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 14 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 15 minutes."
+                }
+              }
+            },
+            {
+              "end": 660,
+              "start": 660,
+              "view": {
+                "color": "loopRed",
+                "issue": false,
+                "label": "Closed Loop, loop overdue, last loop 15 minutes ago",
+                "sheet": {
+                  "badge": "loopRed",
+                  "title": "Trio has not looped in 15 minutes."
+                }
+              }
+            }
+          ],
+          "overlap": [
+            61,
+            90
+          ],
+          "overlapSamples": 30
+        }
+      },
+      "primary": [
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 1 minute ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:59 AM"
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, not looping",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manual temporary basal running",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Open Loop, not dosing, last device communication less than a minute ago",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "No recent determination."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 1 minute ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:59 AM"
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, not looping",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manual temporary basal running",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Open Loop, not dosing, last device communication less than a minute ago",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "No recent determination."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, not looping",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, not looping",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 1 minute ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:59 AM"
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, not looping",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manual temporary basal running",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Open Loop, not dosing, last device communication less than a minute ago",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "No recent determination."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, not looping",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, not looping",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 1 minute ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:59 AM"
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, not looping",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manual temporary basal running",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Open Loop, not dosing, last device communication less than a minute ago",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "No recent determination."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, not looping",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, not looping",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, not looping",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "secondary",
+          "issue": false,
+          "label": "Closed Loop, not looping",
+          "normal": false,
+          "sheet": {
+            "badge": "secondary",
+            "title": "Not looping."
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 1 minute ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:59 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 1 minute ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manual temporary basal running, last loop 5 minutes ago",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Open Loop, not dosing, last device communication less than a minute ago",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Determined at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 1 minute ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:59 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 1 minute ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manual temporary basal running, last loop 5 minutes ago",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Open Loop, not dosing, last device communication less than a minute ago",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Determined at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 1 minute ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:59 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 1 minute ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manual temporary basal running, last loop 5 minutes ago",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Open Loop, not dosing, last device communication less than a minute ago",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Determined at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 1 minute ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:59 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 1 minute ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopManualTemp",
+          "issue": false,
+          "label": "Closed Loop, manual temporary basal running, last loop 5 minutes ago",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Open Loop, not dosing, last device communication less than a minute ago",
+          "normal": false,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Determined at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        },
+        {
+          "color": "loopGreen",
+          "issue": false,
+          "label": "Closed Loop, looping normally, last loop 5 minutes ago",
+          "normal": true,
+          "sheet": {
+            "badge": "loopGreen",
+            "title": "Enacted at 8:56 AM"
+          }
+        }
+      ]
+    }
+  },
+  "perProgramPerLanguage": 5336,
+  "primaryElapsed": 60,
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485",
+  "timeZone": "Europe/Berlin"
+}

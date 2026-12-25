@@ -1,24 +1,27 @@
-// H17. Synthetic values and a catalog adapter for the released decision functions.
+// H17 and H18. Synthetic inputs and a catalog adapter for the released decision functions.
 // No SwiftUI tree, accessibility services or live device input.
 import Foundation
 
 private enum TestClock {
-    static let now = Date(timeIntervalSince1970: 1_800_000_000)
+    static let end = Date(timeIntervalSince1970: 1_800_000_000)
+    static var now = end
     static var locale = Locale(identifier: "de_DE")
     static var strings: [String: String] = [:]
     static func stamp(_ age: Int?) -> Date? { age.map { now.addingTimeInterval(-Double($0)) } }
 }
 
-// The extracted functions use plain keys and one string interpolation (the elapsed time).
+// The extracted keys have at most one interpolation, a time description or a count of minutes.
 private struct Lookup: ExpressibleByStringInterpolation, StringInterpolationProtocol {
     var key = ""
     var argument: String?
+    var count: Int?
 
     init(stringLiteral value: String) { key = value }
     init(literalCapacity: Int, interpolationCount: Int) { precondition(interpolationCount <= 1) }
     init(stringInterpolation: Lookup) { self = stringInterpolation }
     mutating func appendLiteral(_ text: String) { key += text }
     mutating func appendInterpolation(_ text: String) { key += "%@"; argument = text }
+    mutating func appendInterpolation(_ value: Int) { key += "%lld"; count = value }
 }
 
 private extension String {
@@ -26,6 +29,8 @@ private extension String {
         guard let format = TestClock.strings[lookup.key] else { fatalError("Missing catalog key: " + lookup.key) }
         if let value = lookup.argument {
             self = String(format: format, value)
+        } else if let value = lookup.count {
+            self = String(format: format, Int64(value))
         } else {
             self = format
         }
@@ -46,6 +51,10 @@ extension Duration {
 extension Date {
     // LAB:elapsed
     // LAB:spoken
+}
+
+extension FormatStyle where Self == Date.FormatStyle {
+    // LAB:timeOfDay
 }
 
 struct OrefDetermination {
@@ -75,9 +84,31 @@ struct Indicator {
     // LAB:caption
     // LAB:color
     // LAB:label
+    var determinationsFromPersistence: [OrefDetermination] { determination }
 
     func read() -> Output {
         Output(issue: hasDeviceIssue, color: color, label: loopAccessibilityLabel)
+    }
+}
+
+// A newly presented sheet. No updates of a previously cached @State value are modeled.
+struct SheetText: Encodable {
+    let title: String
+    let badge: Color
+}
+
+final class Sheet {
+    let state: Indicator
+    private let lastDetermination: OrefDetermination? = nil
+    private var statusTitle = ""
+    init(_ state: Indicator) { self.state = state }
+    // LAB:badge
+    // LAB:title
+    // LAB:update
+
+    func read() -> SheetText {
+        setStatusTitle()
+        return SheetText(title: statusTitle, badge: statusBadgeColor)
     }
 }
 
@@ -89,22 +120,29 @@ struct Input: Decodable {
     let glucose: Int?
     let pump: Int?
     let last: Int?
+    let elapsed: Int?
+    let selectedAge: Int?
 
     func run() -> Output {
+        TestClock.now = TestClock.end.addingTimeInterval(Double(elapsed ?? 0))
         let home = Home(
             glucoseFromPersistence: TestClock.stamp(glucose).map { [Stamp(date: $0)] } ?? [],
             batteryFromPersistence: TestClock.stamp(pump).map { [Stamp(date: $0)] } ?? [],
             pumpStatusHighlightMessage: highlight ? "synthetic" : nil
         )
         let previous = TestClock.stamp(last)
+        // H17 varies the ring inputs. H18 preserves success and row time as separate inputs.
+        let visible = elapsed == nil ? previous : TestClock.stamp(selectedAge)
         let indicator = Indicator(
             dosingMode: mode, timerDate: home.timerDate, isLooping: running,
             lastLoopDate: previous ?? .distantPast, manualTempBasal: manual,
             lastGlucoseDate: home.lastGlucoseDate, lastPumpCommsDate: home.lastPumpCommsDate,
             hasDeviceIssue: home.hasDeviceIssue,
-            determination: previous.map { [OrefDetermination(deliverAt: $0, timestamp: $0)] } ?? []
+            determination: visible.map { [OrefDetermination(deliverAt: $0, timestamp: $0)] } ?? []
         )
-        return indicator.read()
+        var result = indicator.read()
+        if elapsed != nil { result.sheet = Sheet(indicator).read() }
+        return result
     }
 }
 
@@ -112,6 +150,7 @@ struct Output: Encodable {
     let issue: Bool
     let color: Color
     let label: String
+    var sheet: SheetText?
 }
 
 @main

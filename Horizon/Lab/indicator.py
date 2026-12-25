@@ -3,6 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 from itertools import product
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -10,7 +11,7 @@ import tempfile
 
 from extract import APP, RING, between, member
 from frosty import BASE, BUILD, LAB, ROOT, source
-from replay import verify_disabled_source
+from replay import STATUS_VIEW, verify_disabled_source
 
 HOME = "Trio/Sources/Modules/Home/HomeStateModel.swift"
 PANEL = "Trio/Sources/Modules/Home/View/MultiUsePanelState.swift"
@@ -31,6 +32,7 @@ def assemble(release):
         return source(rel) if release else (ROOT / rel).read_text()
 
     view, home, panel, fmt, mode = map(read, (RING, HOME, PANEL, FORMAT, MODE))
+    sheet = read(STATUS_VIEW)
     if view.count(".accessibilityLabel(Text(loopAccessibilityLabel))") != 2:
         raise ValueError("review the two accessibility label sites")
     fields = {
@@ -48,6 +50,10 @@ def assemble(release):
         "duration": between(fmt, "    enum SpanStyle", "\n}\n\nextension Date"),
         "elapsed": member(fmt, "func formattedTimeAgo("),
         "spoken": member(fmt, "func formattedSpokenTimeAgo("),
+        "timeOfDay": between(fmt, "static var timeOfDay: Self", "\n"),
+        "badge": member(sheet, "private var statusBadgeColor:"),
+        "title": member(sheet, "private func title(forDeliverAt"),
+        "update": member(sheet, "private func setStatusTitle()"),
     }
     template = (LAB / "Indicator.swift.in").read_text()
     for name, body in fields.items():
@@ -56,6 +62,8 @@ def assemble(release):
             raise ValueError("missing insertion point " + name)
         body = re.sub(r"\blocalized:", "releaseText:", body)
         body = body.replace("timeIntervalSinceNow", "timeIntervalSince(TestClock.now)")
+        body = body.replace("Date()", "TestClock.now")
+        body = body.replace("formatted(.timeOfDay)", "formatted(.timeOfDay.locale(TestClock.locale))")
         body = body.replace("Locale = .autoupdatingCurrent", "Locale = TestClock.locale")
         template = template.replace(marker, body)
     if "// LAB:" in template:
@@ -74,12 +82,13 @@ def compile_program(directory, release, enabled):
     return binary
 
 
-def translations():
+def translations(extra=()):
     strings = json.loads(source(STRINGS))["strings"]
     result = {"de_DE": {}, "en_US": {}}
-    for key in KEYS:
+    for key in (*KEYS, *extra):
         unit = strings[key]["localizations"]["de"]["stringUnit"]
-        if unit["state"] != "translated" or unit["value"].count("%@") != key.count("%@"):
+        if unit["state"] != "translated" or any(unit["value"].count(token) != key.count(token)
+                                                 for token in ("%@", "%lld")):
             raise ValueError("review catalog entry " + key)
         result["de_DE"][key] = unit["value"]
         result["en_US"][key] = key
@@ -88,7 +97,8 @@ def translations():
 
 def compare(binary, locale, strings, cases):
     batch = {"cases": cases, "locale": locale, "strings": strings}
-    rows = json.loads(subprocess.check_output([binary], input=json.dumps(batch).encode(), timeout=120))
+    rows = json.loads(subprocess.check_output([binary], input=json.dumps(batch).encode(), timeout=120,
+                                              env={**os.environ, "TZ": "Europe/Berlin"}))
     if len(cases) != len(rows):
         raise ValueError("incomplete indicator comparison")
     return rows
@@ -191,7 +201,7 @@ def verify_change(cases, original, current, strings, locale):
 
 
 def evaluate():
-    for path in (RING, HOME, MODE, PANEL, FORMAT, STRINGS):
+    for path in (RING, HOME, MODE, PANEL, FORMAT, STRINGS, STATUS_VIEW):
         verify_disabled_source(path)
     cases = grid()
     strings = translations()

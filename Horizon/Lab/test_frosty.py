@@ -51,8 +51,21 @@ class FrostyTests(unittest.TestCase):
                     self.assertEqual(view(a, r, extended), view(b, s, extended))
                 self.assertFalse(r["basalLog"])
                 self.assertTrue(s["basalLog"])
-                self.assertEqual({k: v for k, v in r.items() if k not in ("calls", "basalLog")},
-                                 {k: v for k, v in s.items() if k not in ("calls", "basalLog")})
+                self.assertEqual(r["markers"], ["basalFailed"])
+                self.assertEqual(s["markers"], ["basalReturned", "bolusFailed"])
+                different = {"calls", "basalLog", "markers"}
+                self.assertEqual({k: v for k, v in r.items() if k not in different},
+                                 {k: v for k, v in s.items() if k not in different})
+
+    def test_log_calls_at_the_driver_boundary(self):
+        for name, row in self.rows.items():
+            with self.subTest(case=name):
+                expected = [call["kind"] + ("Returned" if call["result"] == "returned" else "Failed")
+                            for call in row["calls"]]
+                self.assertEqual(row["markers"], expected)
+                self.assertEqual(row["basalLog"], "basalReturned" in expected)
+        self.assertEqual(self.get("both")["markers"], ["basalReturned", "bolusReturned"])
+        self.assertEqual(self.get("both", "suspended")["markers"], [])
 
     def test_success_without_new_call(self):
         normal = self.get("idle")

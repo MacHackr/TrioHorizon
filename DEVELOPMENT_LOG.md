@@ -190,3 +190,9 @@ Je 13 von 13 Prüfungen in Chromium 156, Firefox 153 und Playwright-WebKit 26.5 
 ## 2026-12-25 · H9 vorab beschrieben
 
 Die erste Logalternative aus H3a war auf eine Infozeile beschränkt. Die Release-Quellen enthalten zwei weitere Debug-Pfade mit explizitem Fehlerort und eine zweite Erfolgszeile. [H9](Horizon/Research/LOG_EVIDENCE.md) legt die Prüfung aller 16 Auswahlen, sechs Annahmen zu Verfügbarkeit und Zuordnung sowie eine unabhängige Abstandskontrolle vor der Ausführung fest. Quellcode und Logger-Voreinstellungen gelesen, noch keine neuen Messwerte. Keine echten Protokolle.
+
+## 2026-12-25 · Die vier Meldungsarten des Releases getrennt beobachtet
+
+Das Logger-Double in [Boundary.swift.in](Horizon/Lab/Boundary.swift.in) hält zusätzlich die geordnete Art der beiden möglichen Erfolgs- und Fehlermeldungen fest. Die Inhalte der Zeilen werden verworfen. Unveränderte App-Quellen. Der bisherige Vergleich der übrigen Beobachtungen prüft die neuen Unterschiede explizit.
+
+Alle sieben Charakterisierungstests bestanden. In den 102 H1-Eingaben stimmt die Reihenfolge der Marker mit den Rückmeldungen des unabhängigen Treiberdoubles überein. H3a und H6 reproduziert. Die Robustheitsanalyse folgt separat.

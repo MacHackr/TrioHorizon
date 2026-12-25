@@ -36,11 +36,22 @@ struct Call: Encodable {
 }
 
 enum Category { case loop, pump, storage, alerts }
-func debug(_: Category, _: String) {}
+// H9 records just the site of each diagnostic call in order. Never retain the message.
+func debug(_ category: Category, _ message: String) {
+    guard category == .pump else { return }
+    if message.hasPrefix("Temp basal command failed:") {
+        CoreDataStack.shared.store.markers.append("basalFailed")
+    } else if message.hasPrefix("Bolus command failed:") {
+        CoreDataStack.shared.store.markers.append("bolusFailed")
+    }
+}
 func info(_ category: Category, _ message: String) {
-    // Observe the existing log call, without capturing any values from the message.
-    if category == .loop, message.hasPrefix("Temp basal enacted:") {
+    guard category == .loop else { return }
+    if message.hasPrefix("Temp basal enacted:") {
         CoreDataStack.shared.store.basalLog = true
+        CoreDataStack.shared.store.markers.append("basalReturned")
+    } else if message.hasPrefix("SMB enacted:") {
+        CoreDataStack.shared.store.markers.append("bolusReturned")
     }
 }
 func warning(_: Category, _: String, error _: Error) {}
@@ -240,6 +251,7 @@ final class Store {
     var selected, reported: String?
     var markResult = "notObserved"
     var basalLog = false
+    var markers: [String] = []
     var sawCreation = false
     var missingAtWrite = false
     var rows: [OrefDetermination] = []
@@ -301,6 +313,7 @@ struct LabResult: Encodable {
     var calls: [Call]
     var hiddenOutcome: Bool?
     var basalLog: Bool
+    var markers: [String]
     var rows: [Row]
     var selected: String?
     var reported: String?
@@ -432,7 +445,7 @@ final class Fixture {
                                         hasEnactedDetermination: shown?.timestamp != nil,
                                         secondsSinceLastLoop: Double(loopAge ?? 100_000))
         let measured = LabResult(calls: pump.calls, hiddenOutcome: pump.hiddenOutcome, basalLog: store.basalLog,
-                               rows: store.rows.map(Row.init),
+                               markers: store.markers, rows: store.rows.map(Row.init),
                                selected: store.selected, reported: store.reported, markResult: store.markResult,
                                sawCreation: store.sawCreation, missingAtWrite: store.missingAtWrite, ring: color,
                                shown: shown.map(Row.init), loopAge: loopAge, error: lastErrorText,

@@ -158,7 +158,7 @@ python3 Horizon/Lab/diagnostics.py
 python3 Horizon/Lab/omissions.py
 ```
 
-[H10](../Results/H10.md) benötigt das frühere Git-Objekt `a721139eec8868e6824b45cb316d1b6c0b6ab644`. Der Versuch kompiliert für H1 und H5 je eine Referenz, eine deaktivierte und zwei aktive Fassungen. Nur in den temporären aktiven Fassungen gibt es die gezielten Auslassungen. Der [Vorhervergleich](../Results/H10-before.json) bleibt als Negativkontrolle eingefroren und muss vor jeder Auswertung der [aktuell geprüften Fassung](../Results/H10.json) reproduziert werden. Keine Änderung der Referenz mit `--write`.
+[H10](../Results/H10.md) verwendet die archivierten Beobachter `a721139eec8868e6824b45cb316d1b6c0b6ab644` und `7eb820f645f304b120668dec174e2dc4227f5e19` vor und nach der ersten Zweigprüfung. Der Versuch kompiliert für H1 und H5 je eine Referenz, eine deaktivierte und zwei aktive Fassungen. Nur in den temporären aktiven Fassungen gibt es die gezielten Auslassungen. Der [Vorhervergleich](../Results/H10-before.json) bleibt als Negativkontrolle eingefroren und muss vor jeder Auswertung der [damaligen Fassung mit Zweigprüfung](../Results/H10.json) reproduziert werden. Keine Änderung der Referenz mit `--write`.
 
 ## H11 · Gegenprobe mit unvollständigen Belegen
 
@@ -176,7 +176,7 @@ Für den verbundenen Teil wird die Szenarioberechnung bei jeder Variante tatsäc
 python3 Horizon/Lab/failure_site.py
 ```
 
-Zur Erhaltung des Gegenbeispiels bezieht H11 die alte Beobachtung aus dem Commit `4e437bb8e8ae32f79e571920247b124130a9bc9b`. [H12](../Results/H12.md) verwendet dieselben Auslassungen mit dem aktuellen Prototyp. Anschließend wird die zusätzliche Information zum Fehlerort unterdrückt oder inhaltlich vertauscht. Die Laborschalter befinden sich ausschließlich in temporären Kopien. Die Vergleichsgruppe besteht aus dem ungestörten Release-Ausschnitt und dem Kontrollbuild pro Grundfall. Die zusätzlichen Varianten stören allein die Beobachtung.
+Zur Erhaltung des Gegenbeispiels bezieht H11 die alte Beobachtung aus dem Commit `4e437bb8e8ae32f79e571920247b124130a9bc9b`. [H12](../Results/H12.md) verwendet dieselben Auslassungen mit dem damaligen Prototyp `509db83cbc0070f1ceeefd0ad91116f79609c2f5`. Anschließend wird die zusätzliche Information zum Fehlerort unterdrückt oder inhaltlich vertauscht. Die Laborschalter befinden sich ausschließlich in temporären Kopien. Die Vergleichsgruppe besteht aus dem ungestörten Release-Ausschnitt und dem Kontrollbuild pro Grundfall. Die zusätzlichen Varianten stören allein die Beobachtung.
 
 ## Trennung von App und Experiment
 

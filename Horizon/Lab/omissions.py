@@ -12,6 +12,7 @@ from matrix import primary, truth
 from replay import answers, normalized, score_pair, split
 
 BEFORE = "a721139eec8868e6824b45cb316d1b6c0b6ab644"
+H10 = "7eb820f645f304b120668dec174e2dc4227f5e19"
 INITIAL = LAB.parent / "Results/H10-before.json"
 REPORT = LAB.parent / "Results/H10.json"
 
@@ -26,7 +27,7 @@ def previous_files(work, revision=BEFORE):
     relative = APP.relative_to(ROOT)
     names = git("ls-tree", "-r", "--name-only", revision, "--", str(relative / "Core"),
                 str(relative / "HorizonMonitor.swift")).splitlines()
-    folder = work / "previous"
+    folder = work / ("previous-" + revision)
     folder.mkdir()
     files = []
     for path in names:
@@ -52,7 +53,7 @@ def previous(work, integrated):
     return silence_sites(assemble(False, integrated, revision=BEFORE)), previous_files(work)
 
 
-def current(work, integrated, revision=None):
+def with_branches(work, integrated, revision):
     code = silence_sites(assemble(False, integrated, revision=revision))
     for kind in ("basal", "bolus"):
         site = f"entered.{kind} = true"
@@ -62,6 +63,10 @@ def current(work, integrated, revision=None):
     if revision:
         return code, previous_files(work, revision)
     return code, [*sorted((APP / "Core").glob("*.swift")), APP / "HorizonMonitor.swift"]
+
+
+def h10(work, integrated):
+    return with_branches(work, integrated, revision=H10)
 
 
 def extra_failures(cases, originals):
@@ -150,7 +155,7 @@ def series(cases, integrated, historic):
             raise ValueError(f"prior counterexamples no longer reproducible from {BEFORE}")
         missing, common = extra_failures(cases, originals)
         combined = inputs + missing + common
-        output = run_cases(work, combined, release=False, enabled=True, linked=linked, observer_variant=current)
+        output = run_cases(work, combined, release=False, enabled=True, linked=linked, observer_variant=h10)
     if any(int(r["trace"]["run"]) != i for i, r in enumerate(output, 1)):
         raise ValueError("unexpected run index")
     offset = len(inputs) + len(missing)
@@ -177,7 +182,7 @@ def evaluate():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="record the current observer after review")
+    parser.add_argument("--write", action="store_true", help="record the H10 observer after review")
     args = parser.parse_args()
     measured = evaluate()
     if args.write:

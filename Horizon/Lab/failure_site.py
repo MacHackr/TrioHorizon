@@ -14,12 +14,13 @@ from partial import FAILURES, OBSERVER, REPORT as H11, group_for, places, subset
 from replay import answers, normalized, score_pair, split
 
 REPORT = LAB.parent / "Results/H12.json"
+H12_OBSERVER = "509db83cbc0070f1ceeefd0ad91116f79609c2f5"
 
 
-def inject(work, integrated):
+def inject(work, integrated, revision=H12_OBSERVER):
     # The switches live in the temporary replay. Capture them before the
     # asynchronous boundary just as we capture the observation's identity.
-    code, files = omissions.current(work, integrated)
+    code, files = omissions.with_branches(work, integrated, revision=revision)
     code += "\nenum SiteProbe { @TaskLocal static var defects: [String] = [] }\n"
     code = omissions.replace_once(code, "results.append(await fixture.run())",
                                   "results.append(await SiteProbe.$defects.withValue(input.omit ?? []) { await fixture.run() })")

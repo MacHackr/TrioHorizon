@@ -126,7 +126,7 @@ def run_rules(work):
 
 def capture(work, integrated):
     """Tap only delivered observations, in a temporary instrumented copy of Horizon."""
-    code, files = omissions.current(work, integrated, revision=OBSERVER)
+    code, files = omissions.with_branches(work, integrated, revision=OBSERVER)
     code = omissions.replace_once(code, '"run": String(record.id),',
                                   '"run": String(record.id), "evidence": PartialCapture.shared.observation,')
     recorder = next(path for path in files if path.name == "HorizonRecorder.swift")

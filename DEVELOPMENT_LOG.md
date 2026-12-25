@@ -332,3 +332,7 @@ Alle 18 Tests einschließlich der automatisierten axe-Prüfungen in Chromium 156
 ## 2026-12-25 · H14 · Negativen Befund vorab prüfbar machen
 
 Der [Versuchsplan](Horizon/Research/NEGATIVE_EVIDENCE.md) präzisiert die Grenze des H12-Gegenbeispiels. Aufruf und Überspringen sollen jeweils eine eigene Meldung liefern. Ein isolierter Swift-Versuch, nur einen `else`-Teil mit einem Schalter einzufügen, scheiterte am Parser. Eine erneute Auswertung der Dosierbedingungen und eine Aufweichung des Vergleichs ohne Schalter bleiben ausgeschlossen. Für den alternativen Abschnitt wird ein zusätzlicher exakter Vergleich zur Bedingung. Die bisherigen Fehlerberichte bleiben erhalten. Verweise erfolgreich geprüft. Die neue Messung ist noch offen.
+
+## 2026-12-25 · Historische Kontrollen für H10 bis H12 eingefroren
+
+Die erste Zweigkontrolle und die zusätzliche Kontrolle im Fehlerrückruf werden wie die früheren Varianten aus den archivierten Git-Objekten aufgebaut. Die Arbeitsfassung lässt sich dadurch verbessern, ohne die Kontrollversuche umzudeuten. Die [Laboranleitung](Horizon/Lab/README.md) nennt die jeweiligen Commits. Die Python-Aufrufe für H10, H11 und H12 bestanden erneut, einschließlich H5 mit der echten Szenarioberechnung. Sämtliche Ergebnisdateien blieben unverändert. Die unvollständigen H14-Labordateien gehören zum nächsten Schritt.

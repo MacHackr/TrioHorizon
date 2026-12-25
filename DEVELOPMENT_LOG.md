@@ -256,3 +256,7 @@ Die zweite H10-Ausführung stimmte mit den Ergebnisdateien überein. Während de
 Die [Analyse der Referenz](Horizon/Research/BASELINE.md) führt zu den Dateien und Zeilen des eingefrorenen Releases. [Neue lokale Prüfung](Horizon/Site/links.py) für Webseiten, Projekttexte und Zitate einschließlich der sechs benutzten Submodule über `python3 Horizon/verify.py --quick --links`. Im ersten Entwurf wurde der Schrägstrich im Namen der Referenz als Pfadtrenner interpretiert. Der Zweig ist nun dem festen Commit zugeordnet. 408 lokale und 62 versionsgebundene Verweise geprüft. Fünf manuell eingespeiste Gegenbeispiele wurden korrekt abgewiesen. Keine externen Literaturseiten dafür abgerufen. Inhalt und Reichweite der Belege bleiben gesondert zu beurteilen.
 
 Der vollständige optimierte Lauf mit Webtests nach der letzten Textänderung endete mit 22 erfolgreichen Gruppen. Die Schnellprüfung einschließlich Verweisen bestand mit sieben Gruppen. Xcode war in beiden Läufen nicht verfügbar.
+
+## 2026-12-25 · H11 · Grenze der Zuordnung vorab festgelegt
+
+[Versuchsplan](Horizon/Research/PARTIAL.md) für alle Kombinationen fehlender Aufruf- und Zweigmeldungen. Nur bei gleicher Antwort aller noch möglichen Verläufe soll eine Aussage zulässig sein. Eine zweite Auswertung lockert die Annahme, dass jeder Fehler nach dem Lesen vom Treiber kommt. Keine Änderung am App-Code oder bisherigen Messwerten. Vor dem Versuch die sechs erreichbaren Beobachtungsstellen und den Fehlerpfad im Quellcode abgeglichen.

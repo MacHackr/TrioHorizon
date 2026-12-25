@@ -214,3 +214,9 @@ Sechs Kontrolltests bestanden, direkte Enumeration und getrennte Abstandskontrol
 Der bisherige Formatierer zeigte am 25.10.2026 um 00:30 und 01:30 UTC in Berlin zweimal 02:30 an. [HorizonTimestamp](Trio/Sources/Horizon/Core/HorizonText.swift) zeigt jetzt für Start und getrennt empfangene Meldungen den GMT-Abstand der Anzeigezeitzone. Der Verlauf folgt weiter der Laufnummer. Ein regulärer Wechsel der Sommerzeit ist kein rückwärts laufender Zeitstempel.
 
 Schnellprüfung erfolgreich, 37 Kernprüfungen. Gleiche lokale Uhrzeiten in Berlin, New York und auf Lord Howe Island für Deutsch und Englisch reproduziert, einschließlich einer Verschiebung um 30 Minuten. Die neuen Datumsangaben sind bei jedem dieser Paare verschieden. Das tatsächliche Layout unter iOS ist noch zu prüfen.
+
+## 2026-12-25 · Getrennte Beispiele für den Darstellungsvergleich
+
+[Swift-Beispiele](Horizon/Simulator/Samples.swift) für die zwölf vorbereiteten Aufgaben mit fester Zeit und acht gesonderte Situationen. Die kurze Darstellung ist nur für die abgeschlossenen Einzelaufgaben vorgesehen. Das [Prüfprogramm](Horizon/Simulator/check.py) vergleicht Ergebnisse und Zuordnung mit dem Treiberdouble aus H1, H2 und den CSV-Schlüsseln. Mit `--show 48` ist etwa die deutsche Textfassung des Falls auch ohne Apple-SDK lesbar.
+
+Alle 20 Beispiele bestanden die Prüfungen im eigenständigen Swift-Programm. Schnellprüfung mit optimierten Pakettests erfolgreich, Xcode übersprungen. Die Simulatordarstellung und die unabhängige Prüfung der Informationsgleichheit bleiben offen. Keine Rekrutierung und keine Teilnehmendendaten.

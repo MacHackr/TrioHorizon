@@ -77,6 +77,7 @@ def main():
         steps.extend((label, [sys.executable, f"Horizon/Lab/{file}.py"]) for label, file in EXPERIMENTS)
     steps.extend([
         ("study-design", [sys.executable, "Horizon/Study/design.py"]),
+        ("viewer-samples", [sys.executable, "Horizon/Simulator/check.py"]),
         ("site-data", [sys.executable, "Horizon/Site/export.py"]),
     ])
     if args.web:

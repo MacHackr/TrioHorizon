@@ -310,3 +310,9 @@ Aus einem reinen Git-Export der benötigten Projektdateien funktionierten der fr
 ## 2026-12-25 · H13 · Prüfgrenze vor dem Benachrichtigungsdienst
 
 Nach H8 ist die Weitergabe einer Alarmanforderung offen. Der [Prüfplan](Horizon/Research/NOTIFICATIONS.md) trennt die Startprüfung des Loops von der Weitergabe einer Meldung. Zwei unterschiedliche fehlgeschlagene Aufrufe können dieselbe Kennung liefern. Gegenproben zu Zeitgrenzen, Quittierung, Rückzug, Fehler der Systemplanung, Konfiguration und Instanzwechsel festgelegt. Bisher nur Quelltextanalyse, keine Ausführung von H13. Keine Änderungen an der App.
+
+## 2026-12-25 · H13 · Aufruf, Alarmanforderung und Weitergabe getrennt geprüft
+
+[H13](Horizon/Results/H13.md) führt die tatsächlich erzeugten APS-Anforderungen bis an stille Benachrichtigungsdoubles. 807 Läufe und 24 getrennte Prüfungen des LoopGuard pro Programm. Je 585 Eintritte im Alarmmanager, 541 Aufrufe zur Benachrichtigungsplanung. In 36 von 160 gezielt konstruierten Paaren blieb die zweite Planung aus. 24 dieser 36 enthalten einen positiven Zeitabstand. Bei gleicher Kennung lag die Grenze auch nach Quittierung oder simulierter Fehlerrückmeldung bei 300 Sekunden. Die Steuerung der App blieb unverändert. Kein Test tatsächlicher Zustellung oder Wahrnehmung.
+
+Die Messung bestand gegen die unabhängigen Fallkontrollen, die H8-Kontrollen und im Vergleich aller drei Programme. Pilot, Ergebnisexport und Wiederholung ohne Schreiboption stimmten überein. Alle 160 Paare und Summen nach Bedingung gesondert geprüft. Der vollständige Prüflauf enthält H13. Verweisprüfung mit 574 lokalen und 78 fixierten Git-Verweisen erfolgreich. [Entscheidungen](Horizon/Research/DECISIONS.md) und [Risikoübersicht](Horizon/Research/SAFETY.md) ergänzt. Als Nächstes sollen die Erklärung der Ansicht und die interaktive Darstellung der Zeitgrenze folgen.

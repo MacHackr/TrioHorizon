@@ -17,7 +17,7 @@ python3 Horizon/verify.py
 python3 Horizon/verify.py --release --web --links
 ```
 
-- `--quick` prüft die Trennung von App und Forschungscode, den Swift-Kern, die Aufgabenzuordnung und den Webexport einschließlich der 48 Vergleichsfälle. Der vollständige Lauf prüft zusätzlich die Release-Szenarien, die Charakterisierung und H1 bis H12. Die Zeitwerte in H7 werden aus den hinterlegten Blöcken nachgerechnet.
+- `--quick` prüft die Trennung von App und Forschungscode, den Swift-Kern, die Aufgabenzuordnung und den Webexport einschließlich der 48 Vergleichsfälle. Der vollständige Lauf prüft zusätzlich die Release-Szenarien, die Charakterisierung und H1 bis H13. Die Zeitwerte in H7 werden aus den hinterlegten Blöcken nachgerechnet.
 - `--release` aktiviert die Optimierung für die Swift-Pakettests. `--web` ergänzt die [Browsertests](../Site/README.md). Die Prüfung für das Apple-SDK ist bei fehlendem Xcode ausdrücklich als übersprungen markiert. Details stehen in `build/horizon/verify/`.
 - `--links` prüft die statischen Verweise und Codezitate offline. Dazu werden zusätzlich die fünf in der [Treiberanalyse](../Research/DRIVERS.md) zitierten Pumpen-Submodule benötigt.
 - `--reference` startet zusätzlich die **beiden ursprünglichen Testsuiten**. Der [separate Läufer](legacy.py) entpackt hierzu die benötigten Pfade aus dem exakt fixierten Git-Objekt mit `git archive` und `tar` in ein temporäres Verzeichnis unter `build/horizon/`. Er setzt die Testoptionen aus dem [Referenzprotokoll](../../DEVELOPMENT_LOG.md#referenztests-unter-linux), deaktiviert die Aufzeichnung neuer Referenzwerte und stellt unter Linux den lokalen Kompatibilitätsadapter bereit. Ein fehlgeschlagener Test bleibt ein Fehler mit Exitcode 1, auch bei den vier bekannten Abweichungen. Die Zusammenfassung liegt in `build/horizon/reference-status.json`.
@@ -186,3 +186,11 @@ python3 Horizon/Lab/guards.py
 ```
 
 [Die Prüfung](guards.py) kontrolliert die Abstammung vom Release und vorhandene lokale Referenznamen, den Link des Swift-Pakets sowie Änderungen an den im Release enthaltenen Produkt-, Projekt- und Abhängigkeitspfaden. Nach Entfernen der vier flachen `TRIO_HORIZON`-Ergänzungen auf Dateiebene muss jede betroffene Datei bytegleich zum Git-Objekt sein. Auch Zeilenenden zählen. Verschachtelte Schalter innerhalb eines solchen Blocks unterstützt die Rekonstruktion nicht. Sie ist kein allgemeiner Swift-Präprozessor. [Gegenproben](test_guards.py) prüfen Veränderungen und fehlerhafte Blöcke. Der Test umfasst auch den isolierten [Simulatorschutz](../IOS.md). Er prüft keine lokalen Signier- oder Build-Einstellungen außerhalb der Versionsverwaltung und keine Binärgleichheit.
+
+## H13 · Vom Alarmmanager bis zur Systemplanung
+
+```bash
+python3 Horizon/Lab/notifications.py
+```
+
+[H13](../Results/H13.md) benötigt das fixierte LoopKit-Submodul. Das Programm führt zunächst die H8-Abschnitte für die drei Varianten aus. Es übergibt die tatsächlichen Anforderungen jeweils einem zweiten Swift-Programm mit den [stillen Ersatzempfängern](NotificationBoundary.swift.in). Die Ergebnisse enthalten die 160 Paare und die 32 Einstellungskontrollen. Die 24 Prüfungen der Loop-Zulassung laufen getrennt. Es wird kein Dienst für Benachrichtigungen oder Audio importiert. Das Labor prüft Aufrufe bis zur Systemgrenze, keine Zustellung.

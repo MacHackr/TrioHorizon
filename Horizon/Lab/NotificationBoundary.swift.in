@@ -1,0 +1,285 @@
+// H13, separate program. No UserNotifications, AlarmKit, audio, disk or device connections.
+import Foundation
+
+enum LabClock {
+    static let start = Date(timeIntervalSince1970: 1_800_000_000)
+    static var now = start
+}
+
+#if os(Linux)
+extension String { init(localized key: String) { self = key } }
+#endif
+
+// No metadata in H8. Alert's real decoder handles both the trigger and the old action label.
+public typealias AnyCodableEquatable = String
+// LAB:loopkit
+// LAB:category
+// LAB:vendor
+// LAB:settings
+// LAB:filters
+// LAB:scheduler
+// LAB:guard
+
+struct Minutes {
+    let count: Int
+    var timeInterval: TimeInterval { Double(count * 60) }
+}
+
+extension Int { var minutes: Minutes { Minutes(count: self) } }
+
+enum AlarmSoundCatalog {
+    enum Group { case deviceTier(DeviceAlertSeverity) }
+    static func defaultFilename(for _: Group) -> String? { "test.caf" }
+}
+
+enum AlertCatalogRegistry {
+    // All H8 identifiers must be exact and unique in the APS entries.
+    static func lookup(_ identifier: Alert.Identifier) -> Alert.CatalogEntry? {
+        let matches = trioPumpEntries.filter { $0.identifier == identifier }
+        precondition(matches.count == 1)
+        return matches.first
+    }
+    // LAB:entries
+}
+
+final class DeviceAlertsStore {
+    static let shared = DeviceAlertsStore()
+    var configs: [DeviceAlertSeverityConfig] = []
+    var tierSnoozes: [String: Date] = [:]
+    // LAB:lookup
+}
+
+final class GlucoseAlertsStore {
+    static let shared = GlucoseAlertsStore()
+    var configuration: GlucoseAlertsStore { self }
+    var night = false
+    func isNight(at _: Date) -> Bool { night }
+}
+
+// Observe the handoffs, including a deliberate scheduling error in one arm.
+enum Spy {
+    static var entries: [String] = []
+    static var expected: Alert?
+    static var reject = false
+    static func record(_ key: String) { entries.append(key) }
+}
+
+enum Channel { case alerts }
+func info(_: Channel, _: String) { Spy.record("issue") }
+func warning(_: Channel, _: String, error _: Error) { Spy.record("warning") }
+func debug(_: Channel, _ line: String) {
+    switch line {
+    case let s where s.hasSuffix("throttled"): Spy.record("throttled")
+    case let s where s.hasSuffix("snoozed"): Spy.record("tierSnoozed")
+    case let s where s.hasSuffix("disabled"): Spy.record("disabled")
+    case let s where s.hasSuffix("window active"): Spy.record("muted")
+    default: preconditionFailure("unexpected diagnostic")
+    }
+}
+
+enum UNNotificationInterruptionLevel: String { case active, timeSensitive, critical }
+struct UNNotificationSoundName {
+    let rawValue: String
+    init(_ value: String) { rawValue = value }
+    init(rawValue: String) { self.rawValue = rawValue }
+}
+
+struct UNNotificationSound {
+    let kind: String
+    private init(_ kind: String) { self.kind = kind }
+    init(named name: UNNotificationSoundName) { self.init("named/" + name.rawValue) }
+    static func criticalSoundNamed(_ name: UNNotificationSoundName) -> Self {
+        Self("critical/" + name.rawValue)
+    }
+
+    static func defaultCriticalSound(withAudioVolume volume: Double) -> Self {
+        precondition(volume == 0)
+        return Self("criticalZero")
+    }
+}
+
+final class UNMutableNotificationContent {
+    var title = "", body = "", threadIdentifier = "", categoryIdentifier = ""
+    var userInfo: [String: String] = [:]
+    var interruptionLevel: UNNotificationInterruptionLevel?
+    var sound: UNNotificationSound?
+}
+
+protocol UNNotificationTrigger {}
+struct UNTimeIntervalNotificationTrigger: UNNotificationTrigger {
+    let timeInterval: TimeInterval
+    let repeats: Bool
+}
+
+struct UNNotificationRequest {
+    let identifier: String
+    let content: UNMutableNotificationContent
+    let trigger: UNNotificationTrigger?
+}
+
+struct UNUserNotificationCenter {
+    enum Simulated: Error { case refused }
+
+    func add(_ request: UNNotificationRequest, completion: (Error?) -> Void) {
+        let expected = Spy.expected!, id = expected.identifier, content = request.content
+        precondition(request.identifier == id.value && request.trigger == nil)
+        precondition(content.title == expected.backgroundContent.title && content.body == expected.backgroundContent.body)
+        precondition(content.threadIdentifier == id.managerIdentifier && content.categoryIdentifier == "Trio.alert")
+        precondition(content.userInfo == ["trio.alert.managerIdentifier": id.managerIdentifier,
+                                          "trio.alert.alertIdentifier": id.alertIdentifier])
+        Spy.record("add")
+        Spy.record(content.interruptionLevel!.rawValue)
+        Spy.record(content.sound?.kind ?? "none")
+        completion(Spy.reject ? Simulated.refused : nil)
+    }
+
+    func removePendingNotificationRequests(withIdentifiers ids: [String]) {
+        precondition(ids == [Spy.expected!.identifier.value])
+        Spy.record("removePending")
+    }
+
+    func removeDeliveredNotifications(withIdentifiers ids: [String]) {
+        precondition(ids == [Spy.expected!.identifier.value])
+        Spy.record("removeDelivered")
+    }
+}
+
+struct ImmediateQueue { func async(_ action: () -> Void) { action() } }
+
+struct Modal {
+    func schedule(_ alert: Alert) {
+        precondition(alert.identifier == Spy.expected!.identifier)
+        Spy.record("modal")
+    }
+    func unschedule(identifier: Alert.Identifier) {
+        precondition(identifier == Spy.expected!.identifier)
+        Spy.record("unschedule")
+    }
+}
+
+struct History {
+    func removeAlert(identifier _: String) { Spy.record("removeEntry") }
+    func acknowledgeAllEntries(managerIdentifier _: String, alertIdentifier _: String) { Spy.record("acknowledge") }
+}
+
+struct SoundLoader { func url(for _: Alert) -> URL? { nil } }
+
+final class Manager {
+    let queue = ImmediateQueue(), muter = AlertMuter(), throttler = AlertThrottler()
+    let alertHistoryStorage = History(), modalScheduler = Modal(), soundLoader = SoundLoader()
+    let userNotificationScheduler = TrioUserNotificationAlertScheduler(notificationCenter: UNUserNotificationCenter())
+    var liveAlerts: [Alert.Identifier: Alert] = [:]
+    var alarmKitAvailable = false
+
+    func recordIssued(_ alert: Alert) {
+        precondition(alert.identifier == Spy.expected!.identifier)
+        Spy.record("record")
+    }
+    func acknowledgeOnDevice(identifier _: Alert.Identifier) { Spy.record("acknowledgeHook") }
+
+    // LAB:manager
+
+    // LAB:audio
+        Spy.record("criticalPath/" + soundName)
+    }
+
+    func setup(_ mode: String) {
+        // Fresh, synthetic records. No UserDefaults, permission or settings lookup.
+        let store = DeviceAlertsStore.shared
+        store.tierSnoozes = [:]
+        store.configs = []
+        GlucoseAlertsStore.shared.night = mode == "night"
+        alarmKitAvailable = mode == "alarmKit"
+        if mode == "mute" || mode == "raisedMute" { muter.mute(for: 3600, from: LabClock.now) }
+        for tier in DeviceAlertSeverity.allCases {
+            var base = DeviceAlertSeverityConfig(severity: tier)
+            if mode == "tier" { store.tierSnoozes[tier.rawValue] = LabClock.now.addingTimeInterval(3600) }
+            if mode == "disabled" { base.isEnabled = false }
+            if mode == "raisedMute" { base.overridesSilenceAndDND = true }
+            store.configs.append(base)
+            if mode == "day" || mode == "night" {
+                var night = DeviceAlertSeverityConfig(severity: tier, activeOption: .night)
+                night.playsSound = !base.playsSound
+                night.soundFilename = "night.caf"
+                store.configs.append(night)
+            }
+        }
+    }
+}
+
+struct Step: Decodable {
+    let requests: [Alert]
+    let gap: Int
+}
+
+struct Scenario: Decodable {
+    let setting: String
+    let action: String
+    let steps: [Step]
+
+    func run() -> [[String]] {
+        LabClock.now = LabClock.start
+        var manager = Manager()
+        manager.setup(setting)
+        return steps.enumerated().map { index, step in
+            LabClock.now.addTimeInterval(Double(step.gap))
+            if index == 1 && action == "new" {
+                manager = Manager()
+                manager.setup(setting)
+            }
+            Spy.entries = []
+            Spy.reject = index == 0 && action == "refused"
+            precondition(step.requests.count <= 1)
+            for alert in step.requests {
+                precondition(alert.trigger == .immediate && alert.sound == nil && alert.metadata == nil)
+                precondition(alert.foregroundContent == alert.backgroundContent)
+                precondition(alert.backgroundContent.actions == [.init(label: "OK", identifier: "acknowledge")])
+                Spy.expected = alert
+                manager.issueAlert(alert)
+                if index == 0 && action == "ack" { manager.handleAcknowledgement(identifier: alert.identifier) }
+                if index == 0 && action == "retract" { manager.retractAlert(identifier: alert.identifier) }
+                Spy.expected = nil
+            }
+            return Spy.entries
+        }
+    }
+}
+
+struct Input: Decodable {
+    let scenarios: [Scenario]
+    let gaps: [Int]
+}
+
+struct Output: Encodable {
+    let scenarios: [[[String]]]
+    let gate: [[Bool]]
+}
+
+@main
+struct Probe {
+    static func main() async throws {
+        let input = try JSONDecoder().decode(Input.self, from: FileHandle.standardInput.readDataToEndOfFile())
+        let scenarios = input.scenarios.map { $0.run() }
+        var gate: [[Bool]] = []
+        for delta in input.gaps {
+            var results: [Bool] = []
+            for state in ["error", "success", "busy"] {
+                let guardActor = LoopGuard()
+                LabClock.now = LabClock.start
+                let prior = LabClock.start.addingTimeInterval(-600)
+                let first = await guardActor.tryStart(minInterval: Config.loopInterval, lastLoopDate: prior,
+                                                      lastLoopStartDate: .distantPast)
+                precondition(first)
+                if state != "busy" { await guardActor.finish() }
+                let last = state == "success" ? LabClock.start.addingTimeInterval(1) : prior
+                LabClock.now = LabClock.start.addingTimeInterval(Double(delta))
+                let allowed = await guardActor.tryStart(minInterval: Config.loopInterval, lastLoopDate: last,
+                                                        lastLoopStartDate: LabClock.start)
+                results.append(allowed)
+            }
+            gate.append(results)
+        }
+        let output = Output(scenarios: scenarios, gate: gate)
+        FileHandle.standardOutput.write(try JSONEncoder().encode(output))
+    }
+}

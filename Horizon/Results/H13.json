@@ -1,0 +1,1946 @@
+{
+  "boundaryDifferences": 0,
+  "loopGuard": [
+    {
+      "afterError": true,
+      "afterSuccess": false,
+      "busy": false,
+      "seconds": -1
+    },
+    {
+      "afterError": true,
+      "afterSuccess": false,
+      "busy": false,
+      "seconds": 0
+    },
+    {
+      "afterError": true,
+      "afterSuccess": false,
+      "busy": false,
+      "seconds": 60
+    },
+    {
+      "afterError": true,
+      "afterSuccess": false,
+      "busy": false,
+      "seconds": 180
+    },
+    {
+      "afterError": true,
+      "afterSuccess": true,
+      "busy": false,
+      "seconds": 181
+    },
+    {
+      "afterError": true,
+      "afterSuccess": true,
+      "busy": false,
+      "seconds": 299
+    },
+    {
+      "afterError": true,
+      "afterSuccess": true,
+      "busy": false,
+      "seconds": 300
+    },
+    {
+      "afterError": true,
+      "afterSuccess": true,
+      "busy": false,
+      "seconds": 301
+    }
+  ],
+  "loopkit": "15324ca44037c1755e8ab6a0b1579774c0ddf757",
+  "pairs": [
+    {
+      "action": "none",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "refused",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": -1,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 0,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 60,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 180,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 181,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 1,
+      "first": "basal",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 299,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 1
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 1
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "basal",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "refused",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": -1,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 0,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 60,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 180,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 181,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 1,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": true,
+      "seconds": 299,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 1
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": true,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "none",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "ack",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "retract",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 1
+    },
+    {
+      "action": "refused",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 1
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": -1,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 0,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 60,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 180,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 181,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 299,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 300,
+      "warnings": 0
+    },
+    {
+      "action": "new",
+      "adds": 2,
+      "first": "bolus",
+      "same": false,
+      "secondHeld": false,
+      "seconds": 301,
+      "warnings": 0
+    }
+  ],
+  "perProgram": {
+    "h8": {
+      "add": 227,
+      "criticalPath": 174,
+      "issue": 227,
+      "loops": 449,
+      "modal": 227,
+      "record": 227,
+      "series": 196,
+      "throttled": 0,
+      "warning": 0
+    },
+    "pair": {
+      "add": 284,
+      "criticalPath": 284,
+      "issue": 320,
+      "loops": 320,
+      "modal": 284,
+      "record": 284,
+      "series": 160,
+      "throttled": 36,
+      "warning": 32
+    },
+    "setting": {
+      "add": 26,
+      "criticalPath": 14,
+      "issue": 32,
+      "loops": 32,
+      "modal": 26,
+      "record": 26,
+      "series": 32,
+      "throttled": 0,
+      "warning": 0
+    },
+    "triple": {
+      "add": 4,
+      "criticalPath": 4,
+      "issue": 6,
+      "loops": 6,
+      "modal": 4,
+      "record": 4,
+      "series": 2,
+      "throttled": 2,
+      "warning": 0
+    }
+  },
+  "programs": 3,
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485",
+  "settings": [
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "critical/test.caf",
+        "criticalPath/test.caf"
+      ],
+      "key": "deliveryUncertain",
+      "setting": "default"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "critical/test.caf",
+        "criticalPath/test.caf"
+      ],
+      "key": "deliveryUncertain",
+      "setting": "mute"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "critical/test.caf",
+        "criticalPath/test.caf"
+      ],
+      "key": "deliveryUncertain",
+      "setting": "tier"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "critical/test.caf",
+        "criticalPath/test.caf"
+      ],
+      "key": "deliveryUncertain",
+      "setting": "disabled"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "critical/test.caf",
+        "criticalPath/test.caf"
+      ],
+      "key": "deliveryUncertain",
+      "setting": "day"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "criticalZero"
+      ],
+      "key": "deliveryUncertain",
+      "setting": "night"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "critical/test.caf",
+        "criticalPath/test.caf"
+      ],
+      "key": "deliveryUncertain",
+      "setting": "raisedMute"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "none",
+        "criticalPath/test.caf"
+      ],
+      "key": "deliveryUncertain",
+      "setting": "alarmKit"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "critical/test.caf",
+        "criticalPath/test.caf"
+      ],
+      "key": "occlusion",
+      "setting": "default"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "critical/test.caf",
+        "criticalPath/test.caf"
+      ],
+      "key": "occlusion",
+      "setting": "mute"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "critical/test.caf",
+        "criticalPath/test.caf"
+      ],
+      "key": "occlusion",
+      "setting": "tier"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "critical/test.caf",
+        "criticalPath/test.caf"
+      ],
+      "key": "occlusion",
+      "setting": "disabled"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "critical/test.caf",
+        "criticalPath/test.caf"
+      ],
+      "key": "occlusion",
+      "setting": "day"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "criticalZero"
+      ],
+      "key": "occlusion",
+      "setting": "night"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "critical/test.caf",
+        "criticalPath/test.caf"
+      ],
+      "key": "occlusion",
+      "setting": "raisedMute"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "none",
+        "criticalPath/test.caf"
+      ],
+      "key": "occlusion",
+      "setting": "alarmKit"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "timeSensitive",
+        "none"
+      ],
+      "key": "manualTempBasalActive",
+      "setting": "default"
+    },
+    {
+      "events": [
+        "issue",
+        "muted"
+      ],
+      "key": "manualTempBasalActive",
+      "setting": "mute"
+    },
+    {
+      "events": [
+        "issue",
+        "tierSnoozed"
+      ],
+      "key": "manualTempBasalActive",
+      "setting": "tier"
+    },
+    {
+      "events": [
+        "issue",
+        "disabled"
+      ],
+      "key": "manualTempBasalActive",
+      "setting": "disabled"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "timeSensitive",
+        "none"
+      ],
+      "key": "manualTempBasalActive",
+      "setting": "day"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "timeSensitive",
+        "named/night.caf"
+      ],
+      "key": "manualTempBasalActive",
+      "setting": "night"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "criticalZero"
+      ],
+      "key": "manualTempBasalActive",
+      "setting": "raisedMute"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "timeSensitive",
+        "none"
+      ],
+      "key": "manualTempBasalActive",
+      "setting": "alarmKit"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "active",
+        "none"
+      ],
+      "key": "commsTransient",
+      "setting": "default"
+    },
+    {
+      "events": [
+        "issue",
+        "muted"
+      ],
+      "key": "commsTransient",
+      "setting": "mute"
+    },
+    {
+      "events": [
+        "issue",
+        "tierSnoozed"
+      ],
+      "key": "commsTransient",
+      "setting": "tier"
+    },
+    {
+      "events": [
+        "issue",
+        "disabled"
+      ],
+      "key": "commsTransient",
+      "setting": "disabled"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "active",
+        "none"
+      ],
+      "key": "commsTransient",
+      "setting": "day"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "active",
+        "named/night.caf"
+      ],
+      "key": "commsTransient",
+      "setting": "night"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "critical",
+        "criticalZero"
+      ],
+      "key": "commsTransient",
+      "setting": "raisedMute"
+    },
+    {
+      "events": [
+        "issue",
+        "record",
+        "modal",
+        "add",
+        "active",
+        "none"
+      ],
+      "key": "commsTransient",
+      "setting": "alarmKit"
+    }
+  ],
+  "triples": [
+    {
+      "added": [
+        true,
+        false,
+        true
+      ],
+      "gaps": [
+        0,
+        299,
+        1
+      ]
+    },
+    {
+      "added": [
+        true,
+        true,
+        false
+      ],
+      "gaps": [
+        0,
+        300,
+        1
+      ]
+    }
+  ]
+}

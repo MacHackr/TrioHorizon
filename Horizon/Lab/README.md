@@ -9,6 +9,8 @@ export PYTHONDONTWRITEBYTECODE=1
 
 ## Gemeinsamer Prüflauf
 
+Der [Prüfbericht](../Results/VERIFICATION.md) dokumentiert den geprüften Stand und die Grenzen der einzelnen Läufe.
+
 Für den vollständigen Durchlauf werden die Entwicklungshistorie und das festgelegte LoopKit-Submodul benötigt. Der [Einstieg](../verify.py) erkennt das vorbereitete Cloud-Swift selbst, sofern noch kein Swift im Suchpfad ist. Die Einzelskripte weiter unten erwarten `swift` und `swiftc` im Suchpfad.
 
 ```bash

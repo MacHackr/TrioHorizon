@@ -66,6 +66,8 @@ Die Messreihen überschneiden sich. Fallzahlen nicht addieren und keine Häufigk
 
 ## Architektur und Prüfung
 
+Der [Prüfbericht vom 25. Dezember 2026](Results/VERIFICATION.md) trennt bestandene, fehlgeschlagene und übersprungene Tests. Er enthält eine kurze Python-Anleitung, um die Hauptzahlen aus dem JSON-Download der Website nachzurechnen.
+
 - **Referenz** ist [Trio 1.1.0 „Frosty“](https://github.com/MacHackr/TrioHorizon/tree/3491b2b12894cabc5701f9b036be00e25c685485), festgehalten auf `baseline/v1.1.0`. Eigenständige Entwicklung auf `custom/development` in `MacHackr/TrioHorizon`. [Git-Regeln](../AGENTS.md) und [chronologisches Protokoll](../DEVELOPMENT_LOG.md).
 - **App** mit standardmäßig deaktiviertem `TRIO_HORIZON`. Beobachtung von Erstellung, Aufruf, Rückruf und Nachbearbeitung innerhalb des jeweiligen Laufs. [Swift-Kern](../Trio/Sources/Horizon/Core/) und [SwiftUI-Ansicht](../Trio/Sources/Horizon/HorizonLoopPanel.swift) verwenden eine begrenzte Sitzungshistorie. Kein Eingriff in Dosierregeln, Entscheidungsschwellen oder Alarmregeln. Der Prototyp führt zusätzlichen Code aus. Sein Zeitverhalten im vollständigen Programm ist offen.
 - **Labor** mit Git, Python ab 3.10 und Swift 6.2. Die [Testanleitung](Lab/README.md) beschreibt die benötigte Historie, Submodule und zusätzlichen [Webwerkzeuge](Site/README.md). Der Swift-Pakettest verwendet über einen relativen Symlink dieselben Kernquellen wie die App.

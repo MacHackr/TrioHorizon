@@ -31,7 +31,7 @@ struct SampleProbe {
                 precondition(sample.id.title(.english) == "H1 · Cases \(first) / \(first + 24)")
                 precondition(row == view.latest && view.earlier.isEmpty)
                 let summary = copy.summary(row)
-                let content = [copy.boundary, format.label(row), copy.basalLabel + " · " + summary.basal,
+                let content = [copy.boundary, format.label(row), copy.timeContext, copy.basalLabel + " · " + summary.basal,
                                copy.bolusLabel + " · " + summary.bolus] + [summary.caveat].compactMap { $0 }
                 tasks.append(Task(number: number, replies: [row.basal.rawValue, row.bolus.rawValue],
                                   outcome: row.outcome.rawValue, link: row.link.rawValue, mark: row.mark.rawValue,

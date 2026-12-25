@@ -420,3 +420,9 @@ Der [Vergleich](Horizon/Research/STATUS_TIME.md) verbindet die 48 Hauptfälle mi
 [Zeitvergleich](Horizon/Results/H18.md). In acht von acht Fällen mit vorherigem Erfolg und einem neueren Aufruffehler enthielt die Ringbeschriftung nach 60 Sekunden noch „Loop läuft normal“. Ohne vorherigen Erfolg galt dies für keinen von acht. Am Messpunkt im Labor war der Fehler jeweils separat erfasst. Eine Aussage über die gesamte Ansicht, die Benachrichtigung einer Person oder die tatsächliche Abgabe wäre unzulässig.
 
 Die drei Programmausschnitte und die Zeitreihenprüfung lieferten zweimal identische Daten. 5.336 Abfragen pro Fassung und Sprache, dabei blieb für die beiden Fehlerorte in allen 661 Abfragen der Ringtext und Titel gleich. Der H17-Versuch mit erweiterter Laborumgebung war unverändert, vier zusätzliche Auswertungstests und die Verweisprüfung bestanden. Im nächsten Schritt soll die Anzeige die Startzeit nahe beim Ergebnis kennzeichnen. Der bisherige vollständige Lauf enthält H17, H18 wurde separat ausgeführt.
+
+## 2026-12-25 · H18 · Den beobachteten Start ausdrücklich benennen
+
+Die [Zeitanzeige](Trio/Sources/Horizon/Core/HorizonText.swift) bezeichnet eine vorliegende Startzeit unmittelbar als solche. Kein erfundener Zeitpunkt bei fehlender Zeitangabe. Der Hinweis auf frühere Läufe bei Ring und Statustitel steht nun vor den Aufrufantworten. Die kurze und die ausführliche Simulatoransicht enthalten dieselbe Orientierung. Die ursprünglichen Ring- und Titelregeln des geschlossenen Modus bleiben unangetastet.
+
+51 optimierte Swift-Tests, Prüfung aller fünf deaktivierten Originaldateien, Syntax, die 12 gepaarten Aufgaben und 8 Zusatzbeispiele, erneuter H18-Vergleich und Verweise erfolgreich. Deutsche Textausgabe für Fall 48 geprüft. Der native Layouttest ist weiterhin offen. Die Webansicht erhält die gemessenen Zeitverläufe gesondert.

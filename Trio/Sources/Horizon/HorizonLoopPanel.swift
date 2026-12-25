@@ -55,6 +55,7 @@ struct HorizonLoopPanel: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
+                Text(verbatim: copy.timeContext).font(.subheadline)
                 entry(latest)
             } else {
                 Text(verbatim: copy.empty)
@@ -65,11 +66,7 @@ struct HorizonLoopPanel: View {
             if !view.earlier.isEmpty { history(view) }
             Divider()
             Text(verbatim: copy.session).font(.footnote)
-            Text(verbatim: copy.text(
-                "Die übrige Trio-Ansicht kann eine andere Berechnung zeigen. Nur zur Forschung.",
-                "The rest of the Trio view may show another calculation. For research only."
-            ))
-            .font(.footnote)
+            Text(verbatim: copy.text("Nur zur Forschung.", "For research only.")).font(.footnote)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, 8)

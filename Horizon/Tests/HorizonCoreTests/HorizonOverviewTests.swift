@@ -128,6 +128,31 @@ struct HorizonTextTests {
         #expect(HorizonText(locale: Locale(identifier: "fr")) == .english)
     }
 
+    @Test func timeRefersToStartEvenWhenTheReplyArrivesLater() throws {
+        let zone = try #require(TimeZone(identifier: "Europe/Berlin"))
+        let start = Date(timeIntervalSince1970: 1_799_999_998)
+        var record = HorizonRecord(id: 48)
+        for language in ["de_DE", "en_US"] {
+            let locale = Locale(identifier: language)
+            let style = HorizonTimestamp(locale: locale, timeZone: zone)
+            #expect(!style.label(record).contains("Start"))
+        }
+        let events: [HorizonEvent] = [.began(start), .created, .calculationReady, .automatic, .selected(.same),
+                                      .calling(.basal), .returned(.basal), .calling(.bolus), .failed(uncertain: true),
+                                      .reported(.same, readToWrite: .same, uncertain: true)]
+        for (index, event) in events.enumerated() {
+            record.receive(.init(run: 48, index: index, event: event))
+            for language in ["de_DE", "en_US"] {
+                let locale = Locale(identifier: language)
+                let style = HorizonTimestamp(locale: locale, timeZone: zone)
+                let prefix = language == "de_DE" ? "Lauf 48 · Start " : "Run 48 · Started "
+                #expect(style.label(record) == prefix + style.date(start))
+                #expect(!HorizonText(locale: locale).timeContext.isEmpty)
+            }
+        }
+        #expect(record.bolus == .uncertainDelivery)
+    }
+
     @Test func everyReplyHasItsOwnWords() {
         let replies: [HorizonReply] = [.unknown, .pending, .notCalled, .returned, .error, .uncertainDelivery]
         for copy in HorizonText.allCases {

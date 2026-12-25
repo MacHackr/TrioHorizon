@@ -97,6 +97,7 @@ private struct CompactPanel: View {
             Text(verbatim: "Trio Horizon · Simulation").font(.subheadline)
             Text(verbatim: copy.boundary).font(.subheadline).bold()
             Text(verbatim: timestamp.label(record)).font(.subheadline).monospacedDigit()
+            Text(verbatim: copy.timeContext).font(.subheadline)
             reply(copy.basalLabel, summary.basal)
             reply(copy.bolusLabel, summary.bolus)
             if let caveat = summary.caveat { Text(verbatim: caveat).font(.subheadline).bold() }

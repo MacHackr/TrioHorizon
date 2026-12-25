@@ -24,9 +24,10 @@ struct HorizonTimestamp: Sendable {
     }
 
     func label(_ record: HorizonRecord) -> String {
-        let label = HorizonText(locale: locale).text("Lauf \(record.id)", "Run \(record.id)")
+        let copy = HorizonText(locale: locale)
+        let label = copy.text("Lauf \(record.id)", "Run \(record.id)")
         guard let start = record.startedAt else { return label }
-        return label + " · " + date(start)
+        return label + " · " + copy.text("Start ", "Started ") + date(start)
     }
 }
 
@@ -51,6 +52,12 @@ enum HorizonText: CaseIterable, Sendable {
 
     var basalLabel: String { text("Temporäre Basalrate", "Temporary basal rate") }
     var bolusLabel: String { text("Automatischer Bolus", "Automatic bolus") }
+    var timeContext: String {
+        text(
+            "Ring und Statustitel können sich auf einen früheren Lauf beziehen.",
+            "The ring and status title can refer to an earlier run."
+        )
+    }
     var boundary: String {
         text(
             "Die App beobachtet Aufrufe an den Pumpentreiber. Sie kann weder eine Insulinabgabe noch deren Ausbleiben belegen.",

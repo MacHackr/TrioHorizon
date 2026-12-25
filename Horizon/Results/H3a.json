@@ -1,0 +1,103 @@
+{
+  "ablation": {
+    "existingLogCalls": 8,
+    "omitOneActualLog": {
+      "complete": 0,
+      "correct": 0,
+      "questions": 16,
+      "runs": 8,
+      "unknown": 8,
+      "wrong": 8
+    },
+    "primary": {
+      "decoderWithOneBit": {
+        "complete": 48,
+        "correct": 96,
+        "questions": 96,
+        "runs": 48,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "extendedBolusFailure": {
+        "complete": 48,
+        "correct": 96,
+        "questions": 96,
+        "runs": 48,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "extendedExistingBasalLog": {
+        "complete": 48,
+        "correct": 96,
+        "questions": 96,
+        "runs": 48,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "statusBolusFailure": {
+        "complete": 40,
+        "correct": 88,
+        "questions": 96,
+        "runs": 48,
+        "unknown": 8,
+        "wrong": 0
+      },
+      "statusExistingBasalLog": {
+        "complete": 36,
+        "correct": 72,
+        "questions": 96,
+        "runs": 48,
+        "unknown": 24,
+        "wrong": 0
+      }
+    }
+  },
+  "executionDifferences": 0,
+  "indistinguishable": {
+    "differentAppObservations": 0,
+    "pairs": 8,
+    "uncertainReports": 16
+  },
+  "pairedRuns": 129,
+  "recovery": {
+    "distinctSnapshots": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "evictionsWithNotice": 5,
+    "followUps": 12,
+    "retainedControlSteps": 11,
+    "retainedFailures": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      0
+    ],
+    "starts": [
+      "basal-error",
+      "basal-uncertain",
+      "bolus-error",
+      "bolus-uncertain",
+      "ok"
+    ]
+  },
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

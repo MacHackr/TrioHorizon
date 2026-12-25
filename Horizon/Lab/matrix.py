@@ -83,11 +83,13 @@ def view(case, row, extended=False):
     return json.dumps(key, sort_keys=True)
 
 
-def oracle(cases, results, extended=False):
+def oracle(cases, results, extended=False, signals=None):
     possible = defaultdict(lambda: [set(), set()])
     keys = []
-    for case, row in zip(cases, results, strict=True):
-        key = view(case, row, extended)
+    if signals is None:
+        signals = [None] * len(cases)
+    for case, row, signal in zip(cases, results, signals, strict=True):
+        key = view(case, row, extended), signal
         keys.append(key)
         for column, state in zip(possible[key], truth(row), strict=True):
             column.add(state)

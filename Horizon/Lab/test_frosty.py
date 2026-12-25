@@ -49,8 +49,10 @@ class FrostyTests(unittest.TestCase):
                 self.assertNotEqual(truth(r), truth(s))
                 for extended in (False, True):
                     self.assertEqual(view(a, r, extended), view(b, s, extended))
-                self.assertEqual({k: v for k, v in r.items() if k != "calls"},
-                                 {k: v for k, v in s.items() if k != "calls"})
+                self.assertFalse(r["basalLog"])
+                self.assertTrue(s["basalLog"])
+                self.assertEqual({k: v for k, v in r.items() if k not in ("calls", "basalLog")},
+                                 {k: v for k, v in s.items() if k not in ("calls", "basalLog")})
 
     def test_success_without_new_call(self):
         normal = self.get("idle")

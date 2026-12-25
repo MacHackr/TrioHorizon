@@ -3,7 +3,7 @@
 import Foundation
 
 enum LabClock {
-    static let now = Date(timeIntervalSince1970: 1_800_000_000)
+    static var now = Date(timeIntervalSince1970: 1_800_000_000)
 }
 
 struct Case: Codable {
@@ -13,6 +13,8 @@ struct Case: Codable {
     let prior: Bool
     let condition: String
     let elapsed: Int
+    let series: Int?
+    let hiddenOutcome: Bool?
 }
 
 struct Call: Encodable {
@@ -25,7 +27,12 @@ struct Call: Encodable {
 
 enum Category { case loop, pump, storage }
 func debug(_: Category, _: String) {}
-func info(_: Category, _: String) {}
+func info(_ category: Category, _ message: String) {
+    // Observe the existing log call, without capturing any values from the message.
+    if category == .loop, message.hasPrefix("Temp basal enacted:") {
+        CoreDataStack.shared.store.basalLog = true
+    }
+}
 func warning(_: Category, _: String, error _: Error) {}
 
 protocol JSON: Codable {}
@@ -67,6 +74,7 @@ enum Indicator {
 final class PumpManager {
     let input: Case
     private(set) var calls: [Call] = []
+    private(set) var hiddenOutcome: Bool?
     var status: PumpManager { self }
     var pumpStatus: PumpManager { self }
     var suspended: Bool { input.condition == "suspended" }
@@ -89,7 +97,10 @@ final class PumpManager {
         let error: PumpManagerError?
         switch input.condition {
         case kind + "-error": error = .communication
-        case kind + "-uncertain": error = .uncertainDelivery
+        case kind + "-uncertain":
+            // Deliberately invisible at the app boundary. This is a label, not a physical model.
+            hiddenOutcome = input.hiddenOutcome
+            error = .uncertainDelivery
         default: error = nil
         }
         calls.append(Call(kind: kind, argument: amount, duration: duration, automatic: automatic,
@@ -192,6 +203,7 @@ final class Store {
     let input: Case
     var selected, reported: String?
     var markResult = "notObserved"
+    var basalLog = false
     var sawCreation = false
     var missingAtWrite = false
     var rows: [OrefDetermination] = []
@@ -251,6 +263,8 @@ struct Row: Encodable {
 
 struct LabResult: Encodable {
     var calls: [Call]
+    var hiddenOutcome: Bool?
+    var basalLog: Bool
     var rows: [Row]
     var selected: String?
     var reported: String?
@@ -288,7 +302,12 @@ final class Fixture {
     var transientCategoryCount: [String: Int] = [:]
     func finish() async { effects.append("released") }
     var isLooping: Subject<Bool> { Subject { self.effects.append("looping=\($0)") } }
-    var lastError: Subject<Error?> { Subject { _ in self.effects.append("clearError") } }
+    var lastError: Subject<Error?> {
+        Subject { _ in
+            self.lastErrorText = nil
+            self.effects.append("clearError")
+        }
+    }
     var bolusProgress: Subject<Decimal> { Subject { _ in self.effects.append("progress") } }
     func requestNightscoutUpload(_ data: [Upload], source: String) { effects.append("upload") }
     func loopStats(loopStatRecord: LoopStats) { effects.append("stats") }
@@ -298,12 +317,18 @@ final class Fixture {
     }
     func roundDouble(_ value: Double, _ digits: Double) -> Double { value }
 
-    init(_ input: Case) {
+    init(_ input: Case, following prior: Fixture? = nil) {
         self.input = input
         pump = PumpManager(input)
         determinationStorage = Store(input)
         CoreDataStack.shared.store = determinationStorage
         if input.prior { lastLoopDate = LabClock.now.addingTimeInterval(-240) }
+        if let prior {
+            lastErrorText = prior.lastErrorText
+            lastLoopDate = prior.lastLoopDate
+            determinationStorage.rows = prior.determinationStorage.rows
+            for (index, row) in determinationStorage.rows.enumerated() { row.key = "previous-\(index)" }
+        }
     }
 
     // Only the two branches matter. These are synthetic sentinels, never recommendations.
@@ -342,7 +367,8 @@ final class Fixture {
                                         hasDeviceIssue: input.condition == "device-issue",
                                         hasEnactedDetermination: shown?.timestamp != nil,
                                         secondsSinceLastLoop: Double(loopAge ?? 100_000))
-        let result = LabResult(calls: pump.calls, rows: store.rows.map(Row.init),
+        let result = LabResult(calls: pump.calls, hiddenOutcome: pump.hiddenOutcome, basalLog: store.basalLog,
+                               rows: store.rows.map(Row.init),
                                selected: store.selected, reported: store.reported, markResult: store.markResult,
                                sawCreation: store.sawCreation, missingAtWrite: store.missingAtWrite, ring: color,
                                shown: shown.map(Row.init), loopAge: loopAge, error: lastErrorText,
@@ -356,6 +382,10 @@ final class Fixture {
                 let record = journal.records[0]
                 continuation.resume(returning: [
                     "run": String(record.id),
+                    "history": journal.records.map {
+                        "\($0.id):\($0.basal.rawValue):\($0.bolus.rawValue)"
+                    }.joined(separator: ","),
+                    "omitted": String(journal.hasOmissions),
                     "basal": record.basal.rawValue,
                     "bolus": record.bolus.rawValue,
                     "outcome": record.outcome.rawValue,
@@ -378,7 +408,14 @@ struct Replay {
     static func main() async throws {
         let cases = try JSONDecoder().decode([Case].self, from: FileHandle.standardInput.readDataToEndOfFile())
         var results: [LabResult] = []
-        for input in cases { results.append(await Fixture(input).run()) }
+        var previous: Fixture?
+        for input in cases {
+            let continuing = input.series != nil && previous?.input.series == input.series
+            if input.series != nil { LabClock.now.addTimeInterval(300) }
+            let fixture = Fixture(input, following: continuing ? previous : nil)
+            results.append(await fixture.run())
+            previous = fixture
+        }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         FileHandle.standardOutput.write(try encoder.encode(results))

@@ -67,3 +67,11 @@ python3 Horizon/Lab/identity.py
 ```
 
 [H2](../Results/H2.md) wiederholt die 102 Paarvergleiche und ergänzt sechs Störungen mit und ohne Vorlauf. Das Double prüft, welche Zeile beim ersten und zweiten Zugriff adressiert wurde und ob der Speicheraufruf zurückkehrte. Es bildet weder Transaktionen noch die Core-Data-Persistenz vollständig ab. `creationToRead` und `creationToMark` beziehen sich auf die UUID der neu angelegten Berechnung. `readToMark` vergleicht die beiden abgerufenen Objektkennungen. `notRead` bedeutet hier, dass kein vergleichbares Paar aus Lesen und erfolgreichem Speichern vorliegt. Das Programm vergleicht mit [H2.json](../Results/H2.json). `--write` aktualisiert ausschließlich diesen Laborbericht.
+
+## Informationsumfang und Wiederanlauf
+
+```bash
+python3 Horizon/Lab/alternatives.py
+```
+
+[H3a](../Results/H3a.md) vergleicht zwei knappere Beobachtungen, Reihen mit identischer Fortsetzung und Paare mit unterschiedlichen, vor der App verborgenen Labels. Der vorhandene Info-Aufruf wird unmittelbar vor Übergabe an den Logger erfasst. Es wird kein reales Log eingelesen. In den Reihen setzt eine neue Fixture den Zeitverlauf fort und übernimmt die modellierten Speicherzeilen, den letzten Fehler und die Zeit des letzten Erfolgs. Ohne `series` bleiben die einzelnen Fälle isoliert. Das Journal hat die reale Kapazitätsgrenze. Das Programm prüft [H3a.json](../Results/H3a.json).

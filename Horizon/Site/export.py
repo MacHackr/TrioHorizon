@@ -149,6 +149,39 @@ def omissions(rows):
                 first=[skipped, open_pair], shared=[skipped, combined])
 
 
+def possibilities():
+    """Reconstruct H11's support sets with the two versions of the failure model."""
+    from partial import run_rules
+    with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
+        _, model = run_rules(Path(tmp))
+    if model != report("H11")["model"]:
+        raise ValueError("review H11 possibilities")
+    return {entry["observed"]: {k: entry.get(k, []) for k in ("E", "W")} for entry in model["words"]}
+
+
+def callbacks():
+    before, after = report("H11"), report("H12")
+    values = {}
+    for label in ("H1", "H5"):
+        previous = before[label]["groups"]["hiddenCall"]["H10"]
+        rows = {k: row for k, row in after[label]["groups"].items() if k != "before"}
+        if rows["hiddenCall"]["runs"] != previous["runs"]:
+            raise ValueError("the two observer versions are not comparable")
+        # H11 counted any incorrect claim that a call was absent separately.
+        # Check its remaining wrong answers against the explicit counterexamples.
+        if any(answer not in (None, actual, "error", "uncertainDelivery", "notCalled")
+               for example in before[label]["examples"]
+               for answer, actual in zip(example["H10"], example["actual"], strict=True)):
+            raise ValueError("unexpected claim of a successful return in H11")
+        rows["previous"] = dict(previous, wrongErrorSite=previous["wrong"] - previous["falseNotCalled"])
+        for stats in rows.values():
+            if (stats["correct"] + stats["wrong"] + stats["unknown"] != stats["questions"]
+                    or stats["wrong"] != stats["falseNotCalled"] + stats["wrongErrorSite"]):
+                raise ValueError("unexpected H12 outcome")
+        values[label] = rows
+    return values
+
+
 def payload():
     h1, h2, h3a, h3b, h4, h5 = (report(k) for k in ("H1", "H2", "H3a", "H3b", "H4", "H5"))
     h6, h7, h8 = (report(k) for k in ("H6", "H7", "H8"))
@@ -183,7 +216,8 @@ def payload():
     return dict(
         reference=REFERENCE, demo=exhibit(h1, h2, h6), cases=rows, primary=primary,
         waits=h6["counts"], alerts=h8["variants"]["details"],
-        diagnostics=diagnostics(original, rows), omissions=omissions(rows),
+        diagnostics=diagnostics(original, rows), omissions=omissions(rows), possibilities=possibilities(),
+        callbacks=callbacks(),
         backlog=[row for row in h7["bursts"] if row["workload"] == "mixed"],
         connected=h5["noPriorScores"], recovery=h3a["recovery"], damaged=h3b,
         storage=dict(original=h2["h1"]["rows"], additional=h2["extra"]["rows"]),
@@ -209,4 +243,4 @@ if __name__ == "__main__":
         OUT.write_text(rendered)
     if not OUT.exists() or OUT.read_text() != rendered:
         raise SystemExit("Exhibit data is stale. Review the lab reports and regenerate the site data.")
-    print("Verified 10 Swift sequences, 7 compared endpoints, 2 delayed calls, 48 primary runs and 384 H9 selections.")
+    print("Verified 10 Swift sequences, 7 compared endpoints, 2 delayed calls, 48 primary runs, 384 H9 selections and 192 H11 patterns.")

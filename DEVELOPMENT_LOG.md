@@ -278,3 +278,9 @@ H11 im zweiten vollständigen Durchlauf mit der überarbeiteten Benennung des Z�
 [Prüfergebnis](Horizon/Results/H12.md) nach Plan `f83e21a0c`. Der Simulator speichert die Art des Aufrufs am vorhandenen Fehlerrückruf kurzzeitig im laufenden Beobachter. Die neue Regel enthält sich ohne passenden Einzelbeleg. Keine falsche Fehlerzuordnung unter den geprüften Auslassungen. In 14 von 90 und 74 von 452 Läufen mit mindestens einem unbemerkten Aufruf verbleiben falsche Ausschlüsse. Ein zusätzlich vertauschter Beleg führt zu vier bzw. 16 falschen Fehlerorten. Keine Übertragung auf reale Ausfallraten.
 
 H11 am vorherigen Stand `4e437bb8e` separat reproduziert. 714 und 2.954 aktive H12-Durchläufe gegen die jeweiligen unveränderten Kontrollfälle geprüft. Berichtstabelle gegen JSON abgeglichen. Die Schnellprüfung mit 42 Kerntests sowie H1, H6, H8 und H10 bestanden. Kein Xcode. Auswirkungen der zusätzlichen Arbeit am Fehlerrückruf sind auf Apple-Plattformen offen.
+
+## 2026-12-25 · Datenlabor · Welche Erklärung trägt noch?
+
+Zwei neue interaktive Ansichten für [vereinbare Abläufe](docs/labor.html#belege) und den [Nachweis des Fehlerorts](docs/labor.html#fehlerort). 384 Kombinationen aus Beobachtung und Fehlerannahme sowie zwölf Darstellungen der H12-Vergleiche mit richtigen, offenen und falschen Antworten. Der Export lädt die Messwerte aus dem Projekt und prüft die möglichen Antwortpaare mit Swift und Python.
+
+Je 17 erfolgreiche Browserprüfungen in Chromium 156, Firefox 153 und WebKit 26.5 einschließlich beider axe-core-Prüfungen. Zusätzliche Sichtprüfung der erweiterten Bedienung auf 320, 390 und 1.360 Pixeln. Keine Tests mit Menschen, VoiceOver oder realen Geräten. Keine Veröffentlichung.

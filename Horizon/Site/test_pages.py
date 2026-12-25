@@ -281,6 +281,73 @@ class Pages(unittest.TestCase):
             self.assertTrue(p.locator("#loss-result").text_content())
             self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
 
+    def test_compatible_histories(self):
+        p = self.start("labor.html#belege", width=320)
+        self.assertTrue(p.locator("#support-model").is_visible())
+        self.assertEqual(p.locator("#support-list li").count(), 3)
+        self.assertEqual(p.locator("#support-bolus").text_content(), "Offen")
+        p.select_option("#support-model", "E")
+        self.assertEqual(p.locator("#support-bolus").text_content(), "Ungewiss")
+        p.locator('#support-controls [value="O"]').press("Space")
+        self.assertEqual(p.locator("#support-basal").text_content(), "Widerspruch")
+        table = json.loads((DOCS.parent / "Horizon/Results/H11.json").read_text())["model"]["words"]
+        rows = p.evaluate("""words => {
+            const node = id => document.getElementById("support-" + id);
+            const results = [];
+            for (const word of words) for (const policy of ["E", "W"]) {
+              node("model").value = policy;
+              node("end").value = word.slice(-1);
+              for (const item of node("controls").querySelectorAll('input')) item.checked = word.includes(item.value);
+              node("model").dispatchEvent(new Event("change", {bubbles: true}));
+              results.push([word, policy, node("basal").textContent, node("bolus").textContent,
+                            [...node("list").children].map(li => li.textContent)]);
+            }
+            return results;
+        }""", [r["observed"] for r in table])
+        self.assertEqual(len(rows), 384)
+        translations = {"returned": "Ohne Fehler", "notCalled": "Kein Aufruf",
+                        "error": "Fehler", "uncertainDelivery": "Ungewiss"}
+        outcomes = {r["observed"]: r for r in table}
+        for word, policy, first, second, displayed in rows:
+            with self.subTest(word=word, policy=policy):
+                pairs = outcomes[word].get(policy, [])
+                for i, label in enumerate([first, second]):
+                    values = {row[i] for row in pairs}
+                    answer = translations[values.pop()] if len(values) == 1 else "Offen" if values else "Widerspruch"
+                    self.assertEqual(label, answer)
+                self.assertEqual(displayed, [f"Basal · {translations[a]} / Bolus · {translations[b]}" for a, b in pairs])
+
+    def test_callback_results(self):
+        p = self.start("labor.html#fehlerort", width=320)
+        self.assertTrue(p.locator("#witness-data").is_visible())
+        root = DOCS.parent / "Horizon/Results"
+        previous = json.loads((root / "H11.json").read_text())
+        current = json.loads((root / "H12.json").read_text())
+        for label in ("H1", "H5"):
+            p.select_option("#witness-data", label)
+            for group in ("complete", "partial", "previous", "hiddenCall", "absent", "swapped"):
+                with self.subTest(label=label, group=group):
+                    p.select_option("#witness-group", group)
+                    row = (previous[label]["groups"]["hiddenCall"]["H10"] if group == "previous"
+                           else current[label]["groups"][group])
+                    def count(field):
+                        value = p.locator("#witness-" + field).text_content()
+                        return int(value.split()[0].replace(".", ""))
+                    self.assertEqual(count("total"), row["questions"])
+                    self.assertEqual(count("missed"), row["falseNotCalled"])
+                    self.assertEqual(count("site"), row["wrong"] - row["falseNotCalled"])
+                    offset = 0
+                    for field, bar, key in [("correct", "good", "correct"), ("unknown", "open", "unknown"),
+                                            ("errors", "wrong", "wrong")]:
+                        self.assertEqual(count(field), row[key])
+                        rect = p.locator("#witness-" + bar)
+                        self.assertAlmostEqual(float(rect.get_attribute("x")), offset * 1000 / row["questions"])
+                        self.assertAlmostEqual(float(rect.get_attribute("width")), row[key] * 1000 / row["questions"])
+                        offset += row[key]
+                    self.assertEqual(offset, row["questions"])
+                    self.assertTrue(p.locator("#witness-context").text_content())
+                    self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
+
     def test_mobile_menu_and_local_anchors(self):
         p = self.start(width=360)
         toggle = p.locator(".menu-button")

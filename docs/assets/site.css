@@ -530,8 +530,18 @@ footer { border-top: 1px solid var(--rule); padding-block: 46px; }
 .probe dt { color: var(--copy); font-size: .9rem; font-weight: 510; }
 .probe dd { font-size: 1.14rem; font-weight: 670; color: var(--teal); line-height: 1.3; margin-top: 6px; font-variant-numeric: tabular-nums; }
 .probe p { margin: 0; font-size: .95rem; }
-#log-controls fieldset { border: 0; margin: 18px 0 0; padding: 0; min-width: 0; }
-#log-controls legend { font-weight: 620; font-size: .925rem; padding: 0; }
+.probe fieldset { border: 0; margin: 18px 0 0; padding: 0; min-width: 0; }
+.probe legend { font-weight: 620; font-size: .925rem; padding: 0; }
+#support-count { font-weight: 620; }
+#support-list { font-size: .95rem; padding-left: 1.15em; margin: .55em 0 0; }
+#support-list li + li { margin-top: .35em; }
+.witness-plot { display: block; width: 100%; height: 20px; margin-block: 10px; border-radius: 6px; overflow: hidden; }
+.witness-legend { display: flex; flex-wrap: wrap; gap: .4em 1.2em; font-size: .95rem; }
+.witness-legend span { display: inline-flex; gap: .4em; align-items: center; }
+.witness-legend span::before { content: ""; flex: 0 0 .75em; height: .75em; border-radius: 2px; }
+#witness-good, #witness-correct::before { fill: var(--teal); background: var(--teal); }
+#witness-open, #witness-unknown::before { fill: #b7ccc2; background: #b7ccc2; }
+#witness-wrong, #witness-errors::before { fill: #bd4d21; background: #bd4d21; }
 .log-choices, .log-witness { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, 40%)), 1fr)); gap: 8px; }
 .log-choices { margin-top: 6px; }
 .log-choices label {

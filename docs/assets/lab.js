@@ -224,6 +224,61 @@
   byId("loss").addEventListener("change", showLoss);
   showLoss();
 
+  function showPossibilities() {
+    const active = [...byId("support-controls").querySelectorAll("input:checked")].map(el => el.value);
+    const marks = [..."bBoOxy"].filter(mark => active.includes(mark)).join("");
+    const word = "+" + marks + byId("support-end").value;
+    const pairs = data.possibilities[word][byId("support-model").value];
+    const answer = position => {
+      if (!pairs.length) return "Widerspruch";
+      const values = new Set(pairs.map(pair => pair[position]));
+      return values.size === 1 ? replies[pairs[0][position]] : "Offen";
+    };
+    write("support-basal", answer(0));
+    write("support-bolus", answer(1));
+    const summary = pairs.length > 1 ? pairs.length + " mögliche Antwortpaare" : "Nur ein mögliches Antwortpaar";
+    write("support-count", pairs.length ? summary :
+      "Die letzte Rückkehr ohne Fehler und der Fehlerabschluss passen unter dieser Annahme nicht zusammen.");
+    byId("support-list").replaceChildren(...pairs.map(([basal, bolus]) => {
+      const item = document.createElement("li");
+      item.textContent = "Basal · " + replies[basal] + " / Bolus · " + replies[bolus];
+      return item;
+    }));
+  }
+  byId("support-controls").addEventListener("change", showPossibilities);
+  showPossibilities();
+
+  function showCallback() {
+    const group = byId("witness-group").value;
+    const row = data.callbacks[byId("witness-data").value][group];
+    const descriptions = {
+      complete: "Alle Beobachtungen erreichen Horizon. Die Antwort stimmt in jedem Fall mit dem Testtreiber überein.",
+      partial: "Jeder Aufruf ist noch an mindestens einer Stelle belegt. Bei Widersprüchen bleiben beide Antworten offen.",
+      previous: "Früher konnte die Ungewissheit beim letzten sichtbaren Aufruf landen. In diesem Versuch passierte das " +
+        number(row.wrongUncertainty) + " Mal.",
+      hiddenCall: "Die zusätzliche Prüfung verhindert hier den falschen Fehlerort. Vollständig verdeckte Aufrufe können weiter fehlen.",
+      absent: "Wir entfernen auch den Beleg aus dem Fehlerrückruf. Alle Antworten bleiben offen. Jede empfangene Ungewissheit bleibt als Hinweis erhalten.",
+      swapped: "Wir vertauschen im Beleg die Aufrufart. Bei " + number(row.wrongUncertainty) +
+        " Antworten landet eine ausdrückliche Ungewissheit am falschen Aufruf."
+    };
+    write("witness-total", number(row.questions) + " Fragen aus " + number(row.runs) + " Läufen");
+    let start = 0;
+    for (const [id, size] of [["good", row.correct], ["open", row.unknown], ["wrong", row.wrong]]) {
+      const rect = byId("witness-" + id);
+      rect.setAttribute("x", start * 1000 / row.questions);
+      rect.setAttribute("width", size * 1000 / row.questions);
+      start += size;
+    }
+    write("witness-correct", number(row.correct) + " richtig");
+    write("witness-unknown", number(row.unknown) + " offen");
+    write("witness-errors", number(row.wrong) + " falsch");
+    write("witness-missed", number(row.falseNotCalled));
+    write("witness-site", number(row.wrongErrorSite));
+    write("witness-context", descriptions[group]);
+  }
+  byId("witness-controls").addEventListener("change", showCallback);
+  showCallback();
+
   function revealExperiment() {
     const target = byId(location.hash.slice(1));
     if (target?.matches(".experiments details")) target.open = true;

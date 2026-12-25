@@ -1,0 +1,18 @@
+# H16 · Ungewissheit bis in die Nachbearbeitung erhalten
+
+Explorativer Plan vor der Änderung. [H15](../Results/H15.md) mit [Stand dec69115a](https://github.com/MacHackr/TrioHorizon/tree/dec69115a2184d318ce3b453c4d5ee629f4c6888) verhinderte im neuen Auslassungsversuch falsche Aufrufantworten, verlor aber bei fehlendem Abschluss alle dort enthaltenen Hinweise auf Ungewissheit.
+
+## Änderung und Abwägung
+
+Der Beobachter übermittelt nach der Nachbearbeitung des Loops bereits das Ergebnis der Zuordnung der gespeicherten Zeile. Die Nachbearbeitung kann sich mit einem neueren Loop überlappen. Das Ergebnis hat eine eigene Laufnummer und erreicht den Beobachter unabhängig davon, ob die App eine Zeile markiert hat. Ausprobiert wird **ein zusätzliches Ja oder Nein in diesem vorhandenen Ereignis**. Gab es beim Abschluss einen ausdrücklichen Hinweis auf Ungewissheit? Eine zusätzliche Abfrage, ein neuer Auftrag an die Oberfläche oder die Übermittlung von Fehlermeldung oder Gerätekennung ist dafür nicht vorgesehen.
+
+Die spätere Angabe hat dieselbe ursprüngliche Quelle. Sie bestätigt keinen Sachverhalt an der Pumpe. Sie darf nur einen unbestätigten Hinweis erhalten oder bei Widerspruch den Aufrufstatus zurücknehmen. Eine fehlende erste Meldung darf damit nicht als erfolgreicher oder fehlgeschlagener Aufruf rekonstruiert werden. Vor Ankunft der zweiten Meldung kann eine vorübergehend falsche Darstellung möglich sein.
+
+## Geplante Kontrollen
+
+1. H15 mit den beiden historischen Fassungen erhalten. Alle H15-Eingaben mit der neuen Nachbearbeitung wiederholen und neben den Aufrufantworten die Zuordnung und den Verlust ungewisser Rückmeldungen prüfen. Wenn eine fehlerfreie Nachbearbeitung ankommt, ist kein Verlust eines beim Beobachter eingegangenen Hinweises zulässig. Keine zusätzlichen falschen oder neu zugeordneten Antworten. Keine Änderung der verglichenen Treiber-, Speicher- oder Alarmaufrufe und keine neuen Ereignisse im unverfälschten Ablauf.
+2. In allen H1-Grundfällen und bei allen 70 H5-Ausführungen einzeln den Abschluss oder die Nachbearbeitung verlieren, beide verlieren oder beide beibehalten. Vor der Ereignisnummerierung entfernen. Bei fehlender Nachbearbeitung bleibt die Prüfung der Zeilenidentität offen. Verluste, fälschliche Zuordnungen, unbelegte Hinweise, unveränderte vollständige Aufrufantworten und noch nicht abgeschlossene Darstellungen separat prüfen.
+3. [H3b](../Results/H3b.md) in seiner früheren Form reproduzieren. Die dort untersuchten sechs formal gültigen Vertauschungen des Fehlerinhalts erneut prüfen. Erst die Auswirkung vor der Nachbearbeitung, dann nach deren Eingang. Nur den Inhalt der zweiten Meldung verfälschen und schließlich beide Meldungen gleich verändern. Bei einem Konflikt beide Aufrufantworten zurücknehmen, einen positiven Hinweis nur als unbestätigt erhalten. Eine erfundene positive Meldung kann damit einen falschen Hinweis verursachen. Die sechs so veränderten Folgen, exakte Duplikate, Lücken und überlappende Berichte im Swift-Kern prüfen.
+4. Eine neue Meldung je Versuch oder ein zusätzlicher Zugriff auf die Pumpe, Konfiguration, Datenbank oder ein Netzwerk wäre ein Abbruchgrund. Hält die Kontrolle am unveränderten Release und bewahrt das zusätzliche Merkmal die Ungewissheit bei Verlust eines Teils ohne neue Zuordnung, bleibt der Entwurf für den Simulator in Betracht. In der Darstellung muss der Unterschied zwischen einem eindeutigen Rückruf und einem unbestätigten Hinweis erhalten bleiben.
+
+Die Kontrollzahlen bezeichnen modellierte Störungen, keine Häufigkeiten am Gerät. Das gemeinsame Verschwinden beider Meldungen oder eine bereits falsche Klassifikation bleiben außerhalb eines Einzelfehlernachweises. Die Prüfung umfasst keine physische Insulinabgabe und keine Personen.

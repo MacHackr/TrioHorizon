@@ -360,3 +360,7 @@ Bei Entzug des ersten Abschlussbeitrags und intakter Auswahl 288 falsche Antwort
 Der [einteilige Abschluss](Horizon/Results/H15.md) enthält das Ergebnis der Prüfung. Ohne beobachtete Auswahl ist ein Fehler vom Pumpentyp ein Grund zur Enthaltung. Die Klassifikation ändert die Weitergabe des Fehlers nicht. Beide historischen Fehlermuster reproduziert, anschließend mit der Änderung keine falsche Aufrufantwort in 7.032 bzw. 206 Varianten. **Verlust an Information** beim Entfernen des einzigen Abschlusses. In der H1-Gruppe mit Entzug des ersten Abschlussbeitrags gingen nun alle 384 Hinweise auf Ungewissheit verloren, zuvor 10. Das muss getrennt von der Vermeidung falscher Zuordnungen bewertet werden.
 
 46 optimierte Swift-Tests und alle acht Gruppen der Schnellprüfung mit Web und Verweisen bestanden. H1, H4, H5, H6, H7, H8 und H13 unverändert für die überprüften Aufrufe und Nebenwirkungen. Xcode fehlt. Eine zusätzliche Gegenprobe über die ohnehin vorhandene Nachbearbeitung ist sinnvoll. Es fehlt noch die zusammenhängende Darstellung der letzten Störversuche auf der Website.
+
+## 2026-12-25 · H16 · Fehlenden Hinweis über die bestehende Nachbearbeitung absichern
+
+[Prüfplan](Horizon/Research/REDUNDANCY.md) nach dem Rückschritt bei der Erhaltung von Hinweisen in H15. Ein Wahrheitswert darf einen fehlenden Hinweis als unbestätigt erhalten. Keine nachträgliche Zuordnung zu einem Aufruf. Einzelner und doppelter Verlust, widersprüchliche Angaben sowie zwei übereinstimmend falsche Angaben sind getrennt zu messen. Noch keine H16-Ausführung.

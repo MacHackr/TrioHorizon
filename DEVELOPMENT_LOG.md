@@ -186,3 +186,7 @@ Bei vergrößerter Grundschrift konnten Navigation und lange deutsche Texte übe
 Die erweiterte Prüfung entdeckte in WebKit zusätzlich einen Überlauf des impliziten Auswahltexts in zwei schmalen Laboransichten. Jetzt bleibt dieser Text innerhalb des Felds. Die Sicherheitsrichtlinie der Seite blieb aktiv. Ein unzulässiger dynamischer Ausdruck im WebKit-Test wurde durch eine Selektorabfrage ersetzt. Bei abgeschaltetem JavaScript wartet der Test unter Firefox nicht mehr auf ein blockiertes Schrift-Promise.
 
 Je 13 von 13 Prüfungen in Chromium 156, Firefox 153 und Playwright-WebKit 26.5 unter Linux bestanden, einschließlich axe-core 4.10.3, 54 Kombinationen mit 20, 24 oder 32 px Grundschrift, schmaler Tastatursteuerung und Vergleich des statischen Falls mit dem interaktiven. Keine Aussage zu echtem iOS, VoiceOver oder Verständlichkeit.
+
+## 2026-12-25 · H9 vorab beschrieben
+
+Die erste Logalternative aus H3a war auf eine Infozeile beschränkt. Die Release-Quellen enthalten zwei weitere Debug-Pfade mit explizitem Fehlerort und eine zweite Erfolgszeile. [H9](Horizon/Research/LOG_EVIDENCE.md) legt die Prüfung aller 16 Auswahlen, sechs Annahmen zu Verfügbarkeit und Zuordnung sowie eine unabhängige Abstandskontrolle vor der Ausführung fest. Quellcode und Logger-Voreinstellungen gelesen, noch keine neuen Messwerte. Keine echten Protokolle.

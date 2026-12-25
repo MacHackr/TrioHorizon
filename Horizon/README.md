@@ -60,6 +60,7 @@ Gezählt sind eindeutige richtige Antworten. In diesen Vergleichen blieben die �
 | [H16 · Hinweis erhalten](Results/H16.md) | Bei fehlendem Abschluss und intakter Nachbearbeitung blieben in einer H1-Störgruppe 384 von 384 Hinweisen ohne Zuordnung erhalten. Bei Verlust beider Nachrichten fehlen die Hinweise. |
 | [H17 · Gerätehinweis im Ringtext](Results/H17.md) | In sechs gezielten Paaren je Sprache wechselte die Ringfarbe im offenen Modus bei zuvor identischem Text. Ein Zusatz für Deutsch und Englisch trennte alle sechs Paare. Die tatsächliche Sprachausgabe ist ungeprüft. |
 | [H18 · Zeitpunkt der Statusmeldung](Results/H18.md) | Bei acht simulierten Aufruffehlern mit vorherigem Erfolg enthielt der Ringtext nach 60 Sekunden noch „Loop läuft normal“. Die Fehlerangabe im Statusblatt ist davon getrennt. |
+| [H19 · Herkunft der Fehlermeldung](Results/H19.md) | In 120 konstruierten Fällen ohne fehlgeschlagenen Loop nannte die rote Überschrift einen Loopfehler. Die neue Formulierung vermeidet die Festlegung, auch in den 60 Fällen mit tatsächlichem Loopfehler. Der vollständige Fehlertext blieb erhalten. |
 
 Die Messreihen überschneiden sich. Fallzahlen nicht addieren und keine Häufigkeiten im Alltag ableiten. Die Berichte verlinken Daten und Programme. Ältere negative Befunde bleiben in der Entwicklungshistorie nachvollziehbar.
 

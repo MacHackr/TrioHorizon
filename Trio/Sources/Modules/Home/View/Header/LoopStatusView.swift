@@ -3,6 +3,9 @@ import SwiftUI
 struct LoopStatusView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(AppState.self) var appState
+    #if TRIO_HORIZON
+        @Environment(\.locale) private var horizonLocale
+    #endif
 
     var state: Home.StateModel
 
@@ -57,9 +60,16 @@ struct LoopStatusView: View {
 
                 if let errorMessage = state.errorMessage, let date = state.errorDate {
                     Group {
+                        #if TRIO_HORIZON
+                            let time = date.formatted(.timeOfDay)
+                            let scoped = HorizonText.errorHeading(at: time, locale: horizonLocale)
+                            let heading = scoped.map { Text(verbatim: $0) } ?? Text("Loop at \(time) failed.")
+                            heading.font(.headline).fixedSize(horizontal: false, vertical: true)
+                        #else
                         Text("Loop at \(date.formatted(.timeOfDay)) failed.").font(.headline)
                             .font(.headline)
                             .fixedSize(horizontal: false, vertical: true)
+                        #endif
                         Text(errorMessage).font(.caption).fixedSize(horizontal: false, vertical: true)
                     }.foregroundColor(.loopRed)
                 }

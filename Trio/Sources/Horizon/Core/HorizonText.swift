@@ -40,6 +40,15 @@ enum HorizonText: CaseIterable, Sendable {
 
     func text(_ de: String, _ en: String) -> String { self == .german ? de : en }
 
+    /// lastError includes sources outside the loop. Its UI timestamp is set on receipt.
+    static func errorHeading(at time: String, locale: Locale) -> String? {
+        switch locale.language.languageCode?.identifier {
+        case "de": return "Fehler · im Status erfasst um \(time)"
+        case "en": return "Error · added to status at \(time)"
+        default: return nil
+        }
+    }
+
     /// Only the open-loop ring encodes this flag. Preserve unreviewed language versions.
     static func openLoopStatus(_ status: String, hasDeviceIssue: Bool, locale: Locale) -> String {
         guard hasDeviceIssue else { return status }

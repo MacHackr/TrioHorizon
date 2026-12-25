@@ -1,0 +1,157 @@
+{
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485",
+  "loopkit": "15324ca44037c1755e8ab6a0b1579774c0ddf757",
+  "clock": 1800000000,
+  "timeZone": "Europe/Berlin",
+  "kinds": [
+    "configuration",
+    "connection",
+    "communication",
+    "deviceState",
+    "uncertain"
+  ],
+  "locales": {
+    "de_DE": {
+      "changed": {
+        "loop": 60,
+        "driver": 60,
+        "manual": 60
+      },
+      "detailsPreserved": 180,
+      "times": [
+        {
+          "sent": 0,
+          "delay": 0,
+          "heading": "Fehler · im Status erfasst um 09:00"
+        },
+        {
+          "sent": 0,
+          "delay": 1,
+          "heading": "Fehler · im Status erfasst um 09:00"
+        },
+        {
+          "sent": 0,
+          "delay": 59,
+          "heading": "Fehler · im Status erfasst um 09:00"
+        },
+        {
+          "sent": 0,
+          "delay": 60,
+          "heading": "Fehler · im Status erfasst um 09:01"
+        },
+        {
+          "sent": 0,
+          "delay": 61,
+          "heading": "Fehler · im Status erfasst um 09:01"
+        },
+        {
+          "sent": 0,
+          "delay": 300,
+          "heading": "Fehler · im Status erfasst um 09:05"
+        },
+        {
+          "sent": 59,
+          "delay": 0,
+          "heading": "Fehler · im Status erfasst um 09:00"
+        },
+        {
+          "sent": 59,
+          "delay": 1,
+          "heading": "Fehler · im Status erfasst um 09:01"
+        },
+        {
+          "sent": 59,
+          "delay": 59,
+          "heading": "Fehler · im Status erfasst um 09:01"
+        },
+        {
+          "sent": 59,
+          "delay": 60,
+          "heading": "Fehler · im Status erfasst um 09:01"
+        },
+        {
+          "sent": 59,
+          "delay": 61,
+          "heading": "Fehler · im Status erfasst um 09:02"
+        },
+        {
+          "sent": 59,
+          "delay": 300,
+          "heading": "Fehler · im Status erfasst um 09:05"
+        }
+      ],
+      "sourcesStillAmbiguous": 60
+    },
+    "en_US": {
+      "changed": {
+        "loop": 60,
+        "driver": 60,
+        "manual": 60
+      },
+      "detailsPreserved": 180,
+      "times": [
+        {
+          "sent": 0,
+          "delay": 0,
+          "heading": "Error · added to status at 9:00 AM"
+        },
+        {
+          "sent": 0,
+          "delay": 1,
+          "heading": "Error · added to status at 9:00 AM"
+        },
+        {
+          "sent": 0,
+          "delay": 59,
+          "heading": "Error · added to status at 9:00 AM"
+        },
+        {
+          "sent": 0,
+          "delay": 60,
+          "heading": "Error · added to status at 9:01 AM"
+        },
+        {
+          "sent": 0,
+          "delay": 61,
+          "heading": "Error · added to status at 9:01 AM"
+        },
+        {
+          "sent": 0,
+          "delay": 300,
+          "heading": "Error · added to status at 9:05 AM"
+        },
+        {
+          "sent": 59,
+          "delay": 0,
+          "heading": "Error · added to status at 9:00 AM"
+        },
+        {
+          "sent": 59,
+          "delay": 1,
+          "heading": "Error · added to status at 9:01 AM"
+        },
+        {
+          "sent": 59,
+          "delay": 59,
+          "heading": "Error · added to status at 9:01 AM"
+        },
+        {
+          "sent": 59,
+          "delay": 60,
+          "heading": "Error · added to status at 9:01 AM"
+        },
+        {
+          "sent": 59,
+          "delay": 61,
+          "heading": "Error · added to status at 9:02 AM"
+        },
+        {
+          "sent": 59,
+          "delay": 300,
+          "heading": "Error · added to status at 9:05 AM"
+        }
+      ],
+      "sourcesStillAmbiguous": 60
+    }
+  }
+}

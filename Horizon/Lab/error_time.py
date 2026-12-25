@@ -24,6 +24,7 @@ ORIGINAL = "Loop at %@ failed."
 WRAPPER = "Pump Error (%@)."
 TYPES = dict(zip(ERRORS[:-1], ("Invalid Configuration", "Connection Failure", "Communication Failure",
                                "Device Refused"), strict=True))
+PREFIX = {"de_DE": "Fehler · im Status erfasst um ", "en_US": "Error · added to status at "}
 
 
 def strings():
@@ -122,6 +123,7 @@ def assess(locale, strings, cases, reference, control, research):
     if reference != control:
         raise ValueError("the disabled branch changed the status error")
     by_key = {}
+    observed = {}
     counts = {name: 0 for name in SOURCES}
     controls = 0
     for case, before, after in zip(cases, reference, research, strict=True):
@@ -145,34 +147,47 @@ def assess(locale, strings, cases, reference, control, research):
                 raise ValueError("unexpected error wrapper")
         # A system-generated description of uncertainDelivery is platform dependent.
         # Compare what the Swift program presented, without persisting that text.
-        if after != before:
-            raise ValueError("unexpected change before intervention")
+        if (len(after["lines"]) != 2 or after["lines"][1] != before["lines"][1]
+                or dict(after, lines=before["lines"]) != before):
+            raise ValueError("the intervention changed more than the heading")
+        if normalize(after["lines"][0]) != PREFIX[locale] + display(sent + delay, locale):
+            raise ValueError("wrong source or time in the revised heading")
         key = (route, kind, sent, delay)
         if key in by_key:
             raise ValueError("duplicate observation")
         by_key[key] = before
+        observed[key] = after
         counts[route] += 1
     if controls != 2 or counts != {s: 60 for s in SOURCES}:
         raise ValueError("incomplete H19 grid")
 
-    def pairs(one, two):
-        tests = [(by_key[one, kind, at, d]["lines"], by_key[two, kind, at, d]["lines"])
+    def pairs(data, one, two):
+        tests = [(data[one, kind, at, d]["lines"], data[two, kind, at, d]["lines"])
                  for kind, at, d in itertools.product(ERRORS, SENT, DELAYS)]
         return dict(total=len(tests), sameHeading=sum(a[0] == b[0] for a, b in tests),
                     sameBoth=sum(a == b for a, b in tests))
 
-    matches = {a + "/" + b: pairs(a, b) for a, b in itertools.combinations(SOURCES, 2)}
+    matches = {a + "/" + b: pairs(by_key, a, b) for a, b in itertools.combinations(SOURCES, 2)}
+    if matches != {a + "/" + b: pairs(observed, a, b) for a, b in itertools.combinations(SOURCES, 2)}:
+        raise ValueError("the new heading changed source distinguishability")
     times = []
+    replaced = []
     for sent, delay in itertools.product(SENT, DELAYS):
         rows = [by_key[route, kind, sent, delay] for route, kind in itertools.product(SOURCES, ERRORS)]
         headers = {normalize(row["lines"][0]) for row in rows}
         heading, = headers
         times.append(dict(sent=sent, delay=delay, samples=len(rows), heading=heading,
                           sameMinute=display(sent, locale) == display(sent + delay, locale)))
-    return dict(loopHeadings=counts, controls=controls, pairs=matches, times=times,
-                differentMinute=sum(r["samples"] for r in times if not r["sameMinute"]),
-                changedAtOneSecond=sum(r["samples"] for r in times if r["delay"] == 1 and not r["sameMinute"]),
-                examples={r: by_key[r, "communication", 0, 0]["description"] for r in SOURCES})
+        revised, = {normalize(observed[r, k, sent, delay]["lines"][0]) for r, k in itertools.product(SOURCES, ERRORS)}
+        replaced.append(dict(sent=sent, delay=delay, heading=revised))
+    baseline = dict(loopHeadings=counts, controls=controls, pairs=matches, times=times,
+                    differentMinute=sum(r["samples"] for r in times if not r["sameMinute"]),
+                    changedAtOneSecond=sum(r["samples"] for r in times if r["delay"] == 1 and not r["sameMinute"]),
+                    examples={r: by_key[r, "communication", 0, 0]["description"] for r in SOURCES})
+    changed = {r: sum(observed[k]["lines"][0] != v["lines"][0] for k, v in by_key.items() if k[0] == r)
+               for r in SOURCES}
+    return baseline, dict(changed=changed, detailsPreserved=len(observed), times=replaced,
+                          sourcesStillAmbiguous=matches["driver/manual"]["sameBoth"])
 
 
 def evaluate():
@@ -181,16 +196,19 @@ def evaluate():
     cases = scenarios()
     BUILD.mkdir(parents=True, exist_ok=True)
     vocab = strings()
-    reports = {}
+    reports, updated = {}, {}
     with tempfile.TemporaryDirectory(dir=BUILD) as temp:
         programs = [compile_program(Path(temp), release, enabled)
                     for release, enabled in ((True, False), (False, False), (False, True))]
         for locale in LOCALES:
             results = [compare(p, locale, vocab[locale], cases) for p in programs]
-            reports[locale] = assess(locale, vocab[locale], cases, *results)
-            print(locale, reports[locale]["loopHeadings"], reports[locale]["differentMinute"],
-                  reports[locale]["pairs"], flush=True)
-    return dict(reference=BASE, loopkit=LOOPKIT, clock=END, timeZone=ZONE, kinds=ERRORS, locales=reports)
+            reports[locale], updated[locale] = assess(locale, vocab[locale], cases, *results)
+            print(locale, "changed headings", updated[locale]["changed"],
+                  "details preserved", updated[locale]["detailsPreserved"], flush=True)
+    meta = dict(reference=BASE, loopkit=LOOPKIT, clock=END, timeZone=ZONE, kinds=ERRORS)
+    if json.loads(BEFORE.read_text()) != dict(meta, locales=reports):
+        raise ValueError("H19 reference measurements differ")
+    return dict(meta, locales=updated)
 
 
 if __name__ == "__main__":
@@ -199,6 +217,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     measured = evaluate()
     if args.write:
-        BEFORE.write_text(json.dumps(measured, ensure_ascii=False, indent=2) + "\n")
-    if json.loads(BEFORE.read_text()) != measured:
-        raise SystemExit("H19 reference measurements differ")
+        REPORT.write_text(json.dumps(measured, ensure_ascii=False, indent=2) + "\n")
+    if json.loads(REPORT.read_text()) != measured:
+        raise SystemExit("H19 measurements differ")

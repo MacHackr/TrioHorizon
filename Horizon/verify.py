@@ -19,6 +19,7 @@ EXPERIMENTS = [
     ("H14-controls", "test_negative_evidence"), ("H14", "negative_evidence"), ("H15", "terminal"),
     ("H16", "redundancy"), ("H17-controls", "test_indicator"), ("H17", "indicator"),
     ("H18-controls", "test_status_time"), ("H18", "status_time"),
+    ("H19-controls", "test_error_time"), ("H19", "error_time"),
 ]
 
 
@@ -58,7 +59,7 @@ def run(label, command, env):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--quick", action="store_true", help="omit H1–H18, the release plan probe and characterization")
+    parser.add_argument("--quick", action="store_true", help="omit H1–H19, the release plan probe and characterization")
     parser.add_argument("--release", action="store_true", help="run the Horizon Swift tests with -c release")
     parser.add_argument("--web", action="store_true", help="also run browser tests (Playwright, Chromium, optional axe-core)")
     parser.add_argument("--links", action="store_true", help="check internal links and source citations (driver submodules required)")

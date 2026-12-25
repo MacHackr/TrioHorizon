@@ -410,3 +410,7 @@ Die erneute H17-Ausführung, vier Auswertungskontrollen, 50 optimierte Swift-Tes
 Unter [Barrierefreiheit](docs/index.html#ringtext) lassen sich alle sechs H17-Paare auf Deutsch und Englisch zwischen dem Release und Horizon umschalten. Die Beschriftung jeder Kombination stammt aus der Messdatei. Farben sind ausgeschrieben, der zusätzliche Text ist markiert und die Sprache der zitierten Sätze angegeben. Das [Datenlabor](docs/labor.html#ringvergleich) beschreibt die Alternativen und die Grenzen der Gruppenzählung.
 
 Erneuter Export, Verweisprüfung und jeweils 21 Tests in Chromium 156, WebKit 26.5 und Firefox 153 bestanden, einschließlich aller 24 H17-Auswahlen und automatischer axe-Prüfungen. Zusätzliche Sichtkontrolle bei 375, 1.200 und 1.440 Pixeln Breite. Keine Sprachausgabe simuliert. Die statischen Dateien sind für Pages vorbereitet.
+
+## 2026-12-25 · H18 · Zeitbezug vorab festlegen
+
+Der [Vergleich](Horizon/Research/STATUS_TIME.md) verbindet die 48 Hauptfälle mit den tatsächlichen Funktionen für Ringtext und Titel des Statusblatts. Zu untersuchen sind die Zeit seit dem vorigen Erfolg, die Zeit der im Blatt angezeigten Berechnung und der neuere Start. Die geplanten Abfragen umfassen einen festen Zeitpunkt und acht Zeitverläufe mit und ohne vorige Zeile. Verweise erfolgreich geprüft. Die übrigen Elemente des Bildschirms und tatsächliche Wahrnehmung bleiben gesonderte Fragen.

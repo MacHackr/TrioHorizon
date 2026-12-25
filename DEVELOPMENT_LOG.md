@@ -74,3 +74,7 @@ Mit [frosty.py](Horizon/Lab/frosty.py) die Swift-Quellen des Release-Commits una
 ## 2026-12-25 · Unterscheidbarkeit am Modell der Release-Grenze
 
 [Swift-Labor](Horizon/Lab/README.md) mit Ausschnitten aus dem unveränderten Release und kontrollierten Doubles für Pumpe und Speicher. Alle sechs Charakterisierungstests bestanden. Im festen Raster waren aus den modellierten Statusdaten 64 von 96 Einzelfragen eindeutig, mit zusätzlichen internen Feldern 80 von 96. Zwei verschiedene Fehlerorte blieben selbst mit Plan und Erfolgskennzeichen ununterscheidbar. Das sind Informationsgrenzen innerhalb der 48 Fälle. Sie messen kein Nutzerverhalten. Als Nächstes folgt der unabhängige Beobachter.
+
+## 2026-12-25 · Ereignisprotokoll für eine Sitzung
+
+Der [Swift-Kern](Trio/Sources/Horizon/Core) trennt Basal- und Bolus-Rückmeldungen, kann mehrere Beobachtungen einer Sitzung einordnen und behält höchstens zwölf Läufe. Erst ein gültiges Ende erlaubt die Feststellung „kein Aufruf“. Die tatsächliche Abgabe ist im Datenmodell nicht darstellbar. Bei der Verknüpfung gelangen nur Vergleichsergebnisse in den Verlauf. 15 Swift-Tests bestanden mit vollständiger Nebenläufigkeitsprüfung und Warnungen als Fehler, darunter Lücken, Abbruch, Überlauf der Historie und 128 konkurrierende Aufzeichnungskontexte. Noch keine App-Integration.

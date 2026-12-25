@@ -6,18 +6,26 @@ import subprocess
 import tempfile
 
 from extract import APP
-from frosty import BUILD, LAB
+from frosty import BUILD, LAB, ROOT, git
+from omissions import previous_files
 
 REPORT = LAB.parent / "Results" / "H3b.json"
+BEFORE = "dec69115a2184d318ce3b453c4d5ee629f4c6888"
 
 
-def evaluate():
+def evaluate(*, historical=True):
     BUILD.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
         binary = Path(tmp) / "campaign"
+        script = LAB / "FaultCampaign.swift"
+        sources = sorted((APP / "Core").glob("*.swift"))
+        if historical:
+            sources = [p for p in previous_files(Path(tmp), BEFORE) if p.name != "HorizonMonitor.swift"]
+            snapshot = Path(tmp) / script.name
+            snapshot.write_text(git("show", f"{BEFORE}:{script.relative_to(ROOT)}"))
+            script = snapshot
         subprocess.run(["swiftc", "-swift-version", "5", "-strict-concurrency=complete", "-warnings-as-errors",
-                        "-parse-as-library", "-DTRIO_HORIZON", "-O", *sorted((APP / "Core").glob("*.swift")),
-                        LAB / "FaultCampaign.swift", "-o", binary], check=True)
+                        "-parse-as-library", "-DTRIO_HORIZON", "-O", *sources, script, "-o", binary], check=True)
         return json.loads(subprocess.check_output([binary]))
 
 

@@ -15,12 +15,13 @@ from omissions import replace_once
 from replay import answers, normalized, score_pair, split
 
 H14 = "10377ccf25328b4fc1cc4f953fefca9afaa0748f"
+H15 = "dec69115a2184d318ce3b453c4d5ee629f4c6888"
 BEFORE = LAB.parent / "Results/H15-before.json"
 REPORT = LAB.parent / "Results/H15.json"
 
 
-def inject(work, integrated, old):
-    code, files = negative_evidence.inject(work, integrated, revision=H14 if old else None)
+def inject(work, integrated, old, revision=H15):
+    code, files = negative_evidence.inject(work, integrated, revision=H14 if old else revision)
     selection = 'context.name = "setValues"\n        #if TRIO_HORIZON\n            let observation = '
     code = replace_once(code, selection + "HorizonRun.current",
                         selection + 'SiteProbe.defects.contains("selection") ? nil : HorizonRun.current')
@@ -93,7 +94,7 @@ def count(samples):
                 uncertainty=dict(uncertain))
 
 
-def measure(work, cases, integrated, old):
+def measure(work, cases, integrated, old, revision=H15):
     linked = build_algorithm(work) if integrated else None
     originals = run_cases(work, cases, linked=linked)
     if originals != run_cases(work, cases, release=False, linked=linked):
@@ -103,7 +104,7 @@ def measure(work, cases, integrated, old):
     if len(inputs) != (206 if integrated else 7032) or len(expected) != len(cases):
         raise ValueError("mismatched study design")
     outputs = run_cases(work, inputs, release=False, enabled=True, linked=linked,
-                        observer_variant=partial(inject, old=old))
+                        observer_variant=partial(inject, old=old, revision=revision))
     groups = defaultdict(list)
     examples = {}
     for i, (label, case, output) in enumerate(zip(labels, inputs, outputs, strict=True), 1):
@@ -140,12 +141,12 @@ def measure(work, cases, integrated, old):
     return dict(controls=len(cases), active=len(inputs), groups=scores, counterexamples=list(examples.values()))
 
 
-def evaluate(old):
+def evaluate(old, revision=H15):
     BUILD.mkdir(parents=True, exist_ok=True)
     report = dict(reference=BASE, previous=H14, executionDifferences=0)
     for label, cases in (("H1", primary()), ("H5", [c for c, _ in connected.cases()])):
         with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
-            report[label] = measure(Path(tmp), cases, label == "H5", old)
+            report[label] = measure(Path(tmp), cases, label == "H5", old, revision=revision)
     return report
 
 

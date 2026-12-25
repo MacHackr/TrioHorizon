@@ -364,3 +364,7 @@ Der [einteilige Abschluss](Horizon/Results/H15.md) enthält das Ergebnis der Pr�
 ## 2026-12-25 · H16 · Fehlenden Hinweis über die bestehende Nachbearbeitung absichern
 
 [Prüfplan](Horizon/Research/REDUNDANCY.md) nach dem Rückschritt bei der Erhaltung von Hinweisen in H15. Ein Wahrheitswert darf einen fehlenden Hinweis als unbestätigt erhalten. Keine nachträgliche Zuordnung zu einem Aufruf. Einzelner und doppelter Verlust, widersprüchliche Angaben sowie zwei übereinstimmend falsche Angaben sind getrennt zu messen. Noch keine H16-Ausführung.
+
+## 2026-12-25 · Gegenproben vor dem zweiten Hinweis erhalten
+
+Die Prüfungen von H3b und H15 verwenden für den letzten Stand ohne wiederholten Hinweis die Fassung `dec69115a`. Die frühere Empfängerprüfung und alle 7.032 bzw. 206 H15-Fälle pro Beobachter waren damit erneut erfolgreich und ergaben unveränderte Messdateien. Die H16-Version mit geänderter Nachbearbeitung wird separat geprüft. Der historische Vergleich bleibt dadurch auch bei geänderter Form der Ereignisse ausführbar.

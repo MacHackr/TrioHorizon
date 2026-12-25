@@ -1,0 +1,574 @@
+{
+  "initialMonitor": "fbd44a2c651400c0c4007f1005a78158c82e5acd",
+  "system": "Linux",
+  "machine": "x86_64",
+  "compiler": "Swift version 6.2.3 (swift-6.2.3-RELEASE)",
+  "loops": 512,
+  "blocks": [
+    {
+      "batch": 1,
+      "first": "initial",
+      "initial": [
+        326776,
+        991212,
+        5632
+      ],
+      "coalesced": [
+        333519,
+        450635,
+        512
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "coalesced",
+      "coalesced": [
+        359751,
+        541377,
+        512
+      ],
+      "initial": [
+        296717,
+        894472,
+        5632
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "initial",
+      "initial": [
+        310398,
+        938018,
+        5632
+      ],
+      "coalesced": [
+        340486,
+        457910,
+        512
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "coalesced",
+      "coalesced": [
+        353856,
+        471027,
+        512
+      ],
+      "initial": [
+        347924,
+        933114,
+        5632
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "initial",
+      "initial": [
+        300064,
+        930024,
+        5632
+      ],
+      "coalesced": [
+        328681,
+        445378,
+        512
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "coalesced",
+      "coalesced": [
+        387445,
+        509062,
+        512
+      ],
+      "initial": [
+        339097,
+        1004271,
+        5632
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "initial",
+      "initial": [
+        301997,
+        969747,
+        5632
+      ],
+      "coalesced": [
+        405155,
+        523535,
+        512
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "coalesced",
+      "coalesced": [
+        331563,
+        448609,
+        512
+      ],
+      "initial": [
+        301395,
+        1081568,
+        5632
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "initial",
+      "initial": [
+        308294,
+        891439,
+        5632
+      ],
+      "coalesced": [
+        329980,
+        446793,
+        512
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "coalesced",
+      "coalesced": [
+        339404,
+        456945,
+        512
+      ],
+      "initial": [
+        297186,
+        994566,
+        5632
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "initial",
+      "initial": [
+        302900,
+        958831,
+        5632
+      ],
+      "coalesced": [
+        348404,
+        465577,
+        512
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "coalesced",
+      "coalesced": [
+        337123,
+        472087,
+        512
+      ],
+      "initial": [
+        330772,
+        920698,
+        5632
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "initial",
+      "initial": [
+        313499,
+        915634,
+        5632
+      ],
+      "coalesced": [
+        333944,
+        464665,
+        512
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "coalesced",
+      "coalesced": [
+        358061,
+        476437,
+        512
+      ],
+      "initial": [
+        314395,
+        896519,
+        5632
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "initial",
+      "initial": [
+        316845,
+        927327,
+        5632
+      ],
+      "coalesced": [
+        344833,
+        462049,
+        512
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "coalesced",
+      "coalesced": [
+        333785,
+        450850,
+        512
+      ],
+      "initial": [
+        296520,
+        898977,
+        5632
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "initial",
+      "initial": [
+        326167,
+        973183,
+        5632
+      ],
+      "coalesced": [
+        337219,
+        454626,
+        512
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "coalesced",
+      "coalesced": [
+        333664,
+        450886,
+        512
+      ],
+      "initial": [
+        297396,
+        889900,
+        5632
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "initial",
+      "initial": [
+        341157,
+        1021785,
+        5632
+      ],
+      "coalesced": [
+        343604,
+        460884,
+        512
+      ]
+    },
+    {
+      "batch": 1,
+      "first": "coalesced",
+      "coalesced": [
+        334362,
+        451172,
+        512
+      ],
+      "initial": [
+        297832,
+        897377,
+        5632
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "initial",
+      "initial": [
+        374046,
+        1040404,
+        5632
+      ],
+      "coalesced": [
+        294625,
+        295936,
+        4
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "coalesced",
+      "coalesced": [
+        264659,
+        265980,
+        4
+      ],
+      "initial": [
+        366654,
+        981955,
+        5632
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "initial",
+      "initial": [
+        344179,
+        967501,
+        5632
+      ],
+      "coalesced": [
+        263409,
+        264710,
+        4
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "coalesced",
+      "coalesced": [
+        284569,
+        285880,
+        4
+      ],
+      "initial": [
+        347875,
+        956656,
+        5632
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "initial",
+      "initial": [
+        365733,
+        937526,
+        5632
+      ],
+      "coalesced": [
+        319504,
+        320934,
+        4
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "coalesced",
+      "coalesced": [
+        282037,
+        283368,
+        4
+      ],
+      "initial": [
+        358431,
+        928213,
+        5632
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "initial",
+      "initial": [
+        390590,
+        973801,
+        5632
+      ],
+      "coalesced": [
+        352274,
+        353805,
+        4
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "coalesced",
+      "coalesced": [
+        266673,
+        267975,
+        4
+      ],
+      "initial": [
+        345992,
+        926720,
+        5632
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "initial",
+      "initial": [
+        416891,
+        1103870,
+        5632
+      ],
+      "coalesced": [
+        266203,
+        267484,
+        4
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "coalesced",
+      "coalesced": [
+        327935,
+        329497,
+        4
+      ],
+      "initial": [
+        353394,
+        1001514,
+        5632
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "initial",
+      "initial": [
+        347556,
+        933742,
+        5632
+      ],
+      "coalesced": [
+        304139,
+        305532,
+        4
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "coalesced",
+      "coalesced": [
+        285903,
+        287274,
+        4
+      ],
+      "initial": [
+        435297,
+        1043707,
+        5632
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "initial",
+      "initial": [
+        343970,
+        981324,
+        5632
+      ],
+      "coalesced": [
+        264490,
+        265803,
+        4
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "coalesced",
+      "coalesced": [
+        342108,
+        344091,
+        4
+      ],
+      "initial": [
+        366703,
+        926430,
+        5632
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "initial",
+      "initial": [
+        350459,
+        933469,
+        5632
+      ],
+      "coalesced": [
+        264760,
+        266021,
+        4
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "coalesced",
+      "coalesced": [
+        263418,
+        264701,
+        4
+      ],
+      "initial": [
+        352421,
+        964668,
+        5632
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "initial",
+      "initial": [
+        356899,
+        917797,
+        5632
+      ],
+      "coalesced": [
+        300665,
+        302087,
+        4
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "coalesced",
+      "coalesced": [
+        285492,
+        286824,
+        4
+      ],
+      "initial": [
+        384903,
+        940491,
+        5632
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "initial",
+      "initial": [
+        346654,
+        922345,
+        5632
+      ],
+      "coalesced": [
+        264951,
+        266262,
+        4
+      ]
+    },
+    {
+      "batch": 128,
+      "first": "coalesced",
+      "coalesced": [
+        267203,
+        268485,
+        4
+      ],
+      "initial": [
+        348968,
+        921754,
+        5632
+      ]
+    }
+  ],
+  "fields": [
+    "submitNS",
+    "throughDeliveryNS",
+    "jobs"
+  ]
+}

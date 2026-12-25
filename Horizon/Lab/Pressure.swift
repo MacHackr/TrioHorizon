@@ -124,9 +124,13 @@ private struct Trial {
 struct Pressure {
     @MainActor static func main() throws {
         let args = CommandLine.arguments.dropFirst().compactMap { Int($0) }
+        #if HORIZON_TIMING
+        let report = measureBatches(loops: args[0], batch: args[1])
+        #else
         precondition(args.count == 3)
         var trial = Trial(batch: args[0])
         let report = trial.execute(loops: args[1], messages: args[2])
+        #endif
         FileHandle.standardOutput.write(try JSONEncoder().encode(report))
     }
 }

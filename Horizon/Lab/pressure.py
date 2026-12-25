@@ -14,7 +14,7 @@ BURSTS = {"single": (1, 0), "loops": (256, 0), "signals": (0, 4096), "mixed": (2
 BATCHES = [1, 7, 0]  # 0 = hold everything until the end of the series
 
 
-def compile_transport(work, old):
+def compile_transport(work, old, timing=False):
     name = "Initial" if old else "Coalesced"
     path = APP / "HorizonMonitor.swift"
     text = git("show", f"{INITIAL}:{path.relative_to(ROOT)}") if old else path.read_text()
@@ -23,10 +23,11 @@ def compile_transport(work, old):
     file = work / (name + ".swift")
     file.write_text(text.replace("DispatchQueue.main.async", "HeldQueue.main.async"))
     binary = work / name
+    flags = ["-DHORIZON_TIMING", LAB / "Timing.swift"] if timing else []
     # Hold the same boundary in both versions, using the same current reducers.
     subprocess.run(["swiftc", "-swift-version", "6", "-parse-as-library", "-warnings-as-errors",
                     "-O", "-DTRIO_HORIZON", *sorted((APP / "Core").glob("*.swift")),
-                    file, LAB / "Pressure.swift", "-o", binary], check=True)
+                    file, LAB / "Pressure.swift", *flags, "-o", binary], check=True)
     return binary
 
 

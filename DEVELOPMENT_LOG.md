@@ -138,3 +138,7 @@ Neue Horizont-Illustration als WebP, eigene SVG-Marke, zwei lokal eingebettete W
 ## 2026-12-25 · Studienentwurf zu Verständnis und Fehlinterpretationen
 
 [Formative Untersuchung](Horizon/Research/HUMAN_FACTORS.md) mit bestehender Ansicht, gleich informierter Kurzform und Horizon entworfen. Zwölf synthetische Aufgaben aus H1, Lösungsschlüssel und 144 mögliche Anordnungen. `python3 Horizon/Study/design.py` reproduziert alle Zuordnungen einschließlich Position und direkter Vorgänger. Methodische Quellen für Crossover- und Machbarkeitsstudien ergänzend geprüft. Die 144 Anordnungen sind keine Fallzahlplanung. Keine Rekrutierung, Zuteilung, Datenerhebung oder ethische Freigabe. Die tatsächliche Prüfung des Verständnisses ist offen.
+
+## 2026-12-25 · Wartepunkte und Rückstau vorab spezifiziert
+
+Im bisherigen Double kehrt der Treiber unmittelbar zurück. Der [Folgeplan H6 und H7](Horizon/Research/INTERRUPTIONS.md) trennt einen absichtlich verzögerten Rückruf, den Abbruch eines Swift-Tasks und ein Ausbleiben der Aktualisierung der Ansicht. Die bisherige Implementierung begrenzt den sichtbaren Speicher, aber plant je Meldung eine Übergabe. Quellcodeprüfung der Continuation-Brücken, des Beobachters und des Labors. Noch keine Messung dieser neuen Bedingungen.

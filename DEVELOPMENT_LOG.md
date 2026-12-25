@@ -142,3 +142,7 @@ Neue Horizont-Illustration als WebP, eigene SVG-Marke, zwei lokal eingebettete W
 ## 2026-12-25 · Wartepunkte und Rückstau vorab spezifiziert
 
 Im bisherigen Double kehrt der Treiber unmittelbar zurück. Der [Folgeplan H6 und H7](Horizon/Research/INTERRUPTIONS.md) trennt einen absichtlich verzögerten Rückruf, den Abbruch eines Swift-Tasks und ein Ausbleiben der Aktualisierung der Ansicht. Die bisherige Implementierung begrenzt den sichtbaren Speicher, aber plant je Meldung eine Übergabe. Quellcodeprüfung der Continuation-Brücken, des Beobachters und des Labors. Noch keine Messung dieser neuen Bedingungen.
+
+## 2026-12-25 · H6 · Wartende Aufrufe und kooperativer Task-Abbruch
+
+[Vergleich mit Haltepunkten](Horizon/Results/H6.md) in den Speicher- und Treiberdoubles. Die 52 Durchläufe pro Build ergaben 68 Wartepunkte am Treiber, alle als begonnen mit offener Antwort erkannt. 22 Paare hatten vor und während des ersten Aufrufs gleiche Bestandsdaten einschließlich der bisherigen Logmarke. In sechs der 16 Varianten mit Abbruchflag am Basalaufruf folgte ein weiterer Aufruf, in allen drei Fassungen gleich. Kein Nachweis eines Abbruchwegs in der tatsächlichen App oder einer physischen Abgabe. Beim ersten Rücklesen verglich Python Tupel mit JSON-Listen. Typ im Export angeglichen, unveränderte H6-Datei zweimal reproduziert, H1 erneut bestanden.

@@ -1,0 +1,978 @@
+{
+  "cases": [
+    {
+      "beforeReply": [],
+      "calls": [],
+      "cancelAt": null,
+      "case": "closed/idle/ok/first/60",
+      "final": [
+        "notCalled",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": null,
+      "case": "closed/basal/ok/first/60",
+      "final": [
+        "returned",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": null,
+      "case": "closed/basal/basal-error/first/60",
+      "final": [
+        "error",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": null,
+      "case": "closed/basal/basal-uncertain/first/60",
+      "final": [
+        "uncertainDelivery",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "unknown",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "bolus"
+      ],
+      "cancelAt": null,
+      "case": "closed/bolus/ok/first/60",
+      "final": [
+        "notCalled",
+        "returned"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "unknown",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "bolus"
+      ],
+      "cancelAt": null,
+      "case": "closed/bolus/bolus-error/first/60",
+      "final": [
+        "notCalled",
+        "error"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "unknown",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "bolus"
+      ],
+      "cancelAt": null,
+      "case": "closed/bolus/bolus-uncertain/first/60",
+      "final": [
+        "notCalled",
+        "uncertainDelivery"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": null,
+      "case": "closed/both/ok/first/60",
+      "final": [
+        "returned",
+        "returned"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": null,
+      "case": "closed/both/basal-error/first/60",
+      "final": [
+        "error",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": null,
+      "case": "closed/both/basal-uncertain/first/60",
+      "final": [
+        "uncertainDelivery",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": null,
+      "case": "closed/both/bolus-error/first/60",
+      "final": [
+        "returned",
+        "error"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": null,
+      "case": "closed/both/bolus-uncertain/first/60",
+      "final": [
+        "returned",
+        "uncertainDelivery"
+      ]
+    },
+    {
+      "beforeReply": [],
+      "calls": [],
+      "cancelAt": null,
+      "case": "closed/idle/ok/prior/60",
+      "final": [
+        "notCalled",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": null,
+      "case": "closed/basal/ok/prior/60",
+      "final": [
+        "returned",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": null,
+      "case": "closed/basal/basal-error/prior/60",
+      "final": [
+        "error",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": null,
+      "case": "closed/basal/basal-uncertain/prior/60",
+      "final": [
+        "uncertainDelivery",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "unknown",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "bolus"
+      ],
+      "cancelAt": null,
+      "case": "closed/bolus/ok/prior/60",
+      "final": [
+        "notCalled",
+        "returned"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "unknown",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "bolus"
+      ],
+      "cancelAt": null,
+      "case": "closed/bolus/bolus-error/prior/60",
+      "final": [
+        "notCalled",
+        "error"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "unknown",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "bolus"
+      ],
+      "cancelAt": null,
+      "case": "closed/bolus/bolus-uncertain/prior/60",
+      "final": [
+        "notCalled",
+        "uncertainDelivery"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": null,
+      "case": "closed/both/ok/prior/60",
+      "final": [
+        "returned",
+        "returned"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": null,
+      "case": "closed/both/basal-error/prior/60",
+      "final": [
+        "error",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": null,
+      "case": "closed/both/basal-uncertain/prior/60",
+      "final": [
+        "uncertainDelivery",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": null,
+      "case": "closed/both/bolus-error/prior/60",
+      "final": [
+        "returned",
+        "error"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": null,
+      "case": "closed/both/bolus-uncertain/prior/60",
+      "final": [
+        "returned",
+        "uncertainDelivery"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/basal/ok/first/60",
+      "final": [
+        "returned",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/basal/basal-error/first/60",
+      "final": [
+        "error",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/basal/basal-uncertain/first/60",
+      "final": [
+        "uncertainDelivery",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "unknown",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "bolus"
+      ],
+      "cancelAt": "bolus",
+      "case": "closed/bolus/ok/first/60",
+      "final": [
+        "notCalled",
+        "returned"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "unknown",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "bolus"
+      ],
+      "cancelAt": "bolus",
+      "case": "closed/bolus/bolus-error/first/60",
+      "final": [
+        "notCalled",
+        "error"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "unknown",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "bolus"
+      ],
+      "cancelAt": "bolus",
+      "case": "closed/bolus/bolus-uncertain/first/60",
+      "final": [
+        "notCalled",
+        "uncertainDelivery"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/both/ok/first/60",
+      "final": [
+        "returned",
+        "returned"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": "bolus",
+      "case": "closed/both/ok/first/60",
+      "final": [
+        "returned",
+        "returned"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/both/basal-error/first/60",
+      "final": [
+        "error",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/both/basal-uncertain/first/60",
+      "final": [
+        "uncertainDelivery",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/both/bolus-error/first/60",
+      "final": [
+        "returned",
+        "error"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": "bolus",
+      "case": "closed/both/bolus-error/first/60",
+      "final": [
+        "returned",
+        "error"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/both/bolus-uncertain/first/60",
+      "final": [
+        "returned",
+        "uncertainDelivery"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": "bolus",
+      "case": "closed/both/bolus-uncertain/first/60",
+      "final": [
+        "returned",
+        "uncertainDelivery"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/basal/ok/prior/60",
+      "final": [
+        "returned",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/basal/basal-error/prior/60",
+      "final": [
+        "error",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/basal/basal-uncertain/prior/60",
+      "final": [
+        "uncertainDelivery",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "unknown",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "bolus"
+      ],
+      "cancelAt": "bolus",
+      "case": "closed/bolus/ok/prior/60",
+      "final": [
+        "notCalled",
+        "returned"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "unknown",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "bolus"
+      ],
+      "cancelAt": "bolus",
+      "case": "closed/bolus/bolus-error/prior/60",
+      "final": [
+        "notCalled",
+        "error"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "unknown",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "bolus"
+      ],
+      "cancelAt": "bolus",
+      "case": "closed/bolus/bolus-uncertain/prior/60",
+      "final": [
+        "notCalled",
+        "uncertainDelivery"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/both/ok/prior/60",
+      "final": [
+        "returned",
+        "returned"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": "bolus",
+      "case": "closed/both/ok/prior/60",
+      "final": [
+        "returned",
+        "returned"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/both/basal-error/prior/60",
+      "final": [
+        "error",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ]
+      ],
+      "calls": [
+        "basal"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/both/basal-uncertain/prior/60",
+      "final": [
+        "uncertainDelivery",
+        "notCalled"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/both/bolus-error/prior/60",
+      "final": [
+        "returned",
+        "error"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": "bolus",
+      "case": "closed/both/bolus-error/prior/60",
+      "final": [
+        "returned",
+        "error"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": "basal",
+      "case": "closed/both/bolus-uncertain/prior/60",
+      "final": [
+        "returned",
+        "uncertainDelivery"
+      ]
+    },
+    {
+      "beforeReply": [
+        [
+          "pending",
+          "unknown"
+        ],
+        [
+          "returned",
+          "pending"
+        ]
+      ],
+      "calls": [
+        "basal",
+        "bolus"
+      ],
+      "cancelAt": "bolus",
+      "case": "closed/both/bolus-uncertain/prior/60",
+      "final": [
+        "returned",
+        "uncertainDelivery"
+      ]
+    }
+  ],
+  "changedAfterDelayOrCancellation": 0,
+  "counts": {
+    "afterRead": 52,
+    "anotherCallAfterCancellation": 6,
+    "beforeCallback": 68,
+    "cancelledAtBasal": 16,
+    "cancelledAtBolus": 12,
+    "equalBeforeAndDuringFirstCall": 22,
+    "pendingWithCancellation": 34
+  },
+  "executionDifferences": 0,
+  "immediateControls": 24,
+  "pairedRuns": 52,
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

@@ -65,7 +65,7 @@ def assemble(release=True, integrated=False):
     return template
 
 
-def run_cases(work: Path, cases, release=True, enabled=False, linked=None):
+def run_cases(work: Path, cases, release=True, enabled=False, linked=None, deferred=False):
     if enabled and release:
         raise ValueError("the reference has no recorder")
     label = "Frosty" if release else ("Horizon" if enabled else "Control")
@@ -77,10 +77,13 @@ def run_cases(work: Path, cases, release=True, enabled=False, linked=None):
     setup, fixtures, libraries = linked or (["-swift-version", "5", "-parse-as-library"], [], [])
     if linked:
         flags.append("-DHORIZON_PIPELINE")
+    if deferred:
+        flags.append("-DHORIZON_DEFERRED")
+        files.append(LAB / "CallbackGate.swift")
     subprocess.run(["swiftc", "-module-name", "LoopBoundary", *setup, "-warnings-as-errors",
                     *flags, *files, program, *fixtures, *libraries, "-o", binary], check=True)
     data = subprocess.check_output([binary], input=json.dumps(cases), text=True,
-                                   env={**os.environ, "TZ": "Europe/Berlin"})
+                                   env={**os.environ, "TZ": "Europe/Berlin"}, timeout=120)
     results = json.loads(data)
     if len(cases) != len(results):
         raise RuntimeError(f"incomplete replay of {BASE}")

@@ -99,3 +99,11 @@ python3 Horizon/Lab/connected.py
 ```
 
 [H5](../Results/H5.md) kompiliert die 14 Szenarien und die Release-Bibliothek von `frosty.py` gemeinsam mit der jeweiligen Laborgrenze. Das feste Flag `HORIZON_PIPELINE` gehört nur zu diesem Labor. [Pipeline.swift.in](Pipeline.swift.in) ruft die komplette Szenario-Pipeline innerhalb des extrahierten Validierungswegs auf. Der resultierende Swift-Typ wird ohne erneute Kodierung an die App-Ausschnitte übergeben. Vergleich mit [H5.json](../Results/H5.json). Der Versuch sichert ausschließlich die Aufrufergebnisse und die zur Prüfung nötigen Kategorien.
+
+## Verzögerte Treiberantwort und Task-Abbruch
+
+```bash
+python3 Horizon/Lab/interruptions.py
+```
+
+[H6](../Results/H6.md) fügt mit dem reinen Laborflag `HORIZON_DEFERRED` Haltepunkte in die Doubles ein. [CallbackGate.swift](CallbackGate.swift) hält genau eine Freigabe pro Stopp. Der Vergleich leitet die erreichbaren Aufrufe aus dem sofort antwortenden Release-Durchlauf ab und vergleicht 52 verzögerte Fälle pro Build mit [H6.json](../Results/H6.json). Ein hängen gebliebenes Testprogramm führt nach 120 Sekunden zu einem Fehler. Die Stoppfolge misst keine Latenz.

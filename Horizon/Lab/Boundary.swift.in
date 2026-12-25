@@ -18,6 +18,9 @@ struct Case: Codable {
     let elapsed: Int
     let series: Int?
     let hiddenOutcome: Bool?
+    #if HORIZON_DEFERRED
+    let cancelAt: String?
+    #endif
 }
 
 struct Call: Encodable {
@@ -112,7 +115,11 @@ final class PumpManager {
         }
         calls.append(Call(kind: kind, argument: amount, duration: duration, automatic: automatic,
                           result: error?.rawValue ?? "returned"))
+        #if HORIZON_DEFERRED
+        CoreDataStack.shared.store.gate.wait(at: kind) { completion(error) }
+        #else
         completion(error)
+        #endif
     }
 }
 
@@ -166,7 +173,13 @@ final class NSManagedObjectContext {
         return true
     }
     init(_ store: Store) { self.store = store }
-    func perform<T>(_ f: () throws -> T) async rethrows -> T { try f() }
+    func perform<T>(_ f: () throws -> T) async rethrows -> T {
+        let value = try f()
+        #if HORIZON_DEFERRED
+        if name == "setValues" { await store.gate.afterRead() }
+        #endif
+        return value
+    }
     func existingObject(with row: NSManagedObjectID) throws -> Any {
         if store.input.condition == "read-fails", name == "setValues" { throw LabError.missing }
         if name == "setValues" {
@@ -208,6 +221,9 @@ final class CoreDataStack {
 
 final class Store {
     let input: Case
+    #if HORIZON_DEFERRED
+    let gate = CallbackGate()
+    #endif
     var selected, reported: String?
     var markResult = "notObserved"
     var basalLog = false
@@ -285,6 +301,10 @@ struct LabResult: Encodable {
     var loopStatus: String
     var effects: [String]
     var trace: [String: String] = [:]
+    #if HORIZON_DEFERRED
+    var stops: [StopSnapshot] = []
+    var cancelledAtExit = false
+    #endif
 }
 
 struct Subject<T> {
@@ -431,7 +451,11 @@ struct Replay {
             let continuing = input.series != nil && previous?.input.series == input.series
             if input.series != nil { LabClock.now.addTimeInterval(300) }
             let fixture = Fixture(input, following: continuing ? previous : nil)
+            #if HORIZON_DEFERRED
+            results.append(await fixture.runWithStops())
+            #else
             results.append(await fixture.run())
+            #endif
             previous = fixture
         }
         let encoder = JSONEncoder()

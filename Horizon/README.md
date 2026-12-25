@@ -14,7 +14,8 @@ python3 -m http.server 4193 --bind 127.0.0.1 --directory docs
 
 1. In der [Demo](http://127.0.0.1:4193/index.html#demo) zwischen einem Fehler beim Basalaufruf und einem Fehler beim Bolusaufruf wechseln. Den Ablauf schrittweise ansehen. Was bleibt im bisherigen Status gleich?
 2. Im [Labor](http://127.0.0.1:4193/labor.html#faelle) Fall 48 überprüfen. Zwischen den drei Informationsständen wechseln. Ein vollständig zugeordnetes bestehendes Protokoll kann einen Teil der neuen Beobachtung ersetzen.
-3. [Beobachtungen entfernen](http://127.0.0.1:4193/labor.html#belege) und die Annahme zur Fehlerquelle wechseln. Danach [die verbliebenen Fehler](http://127.0.0.1:4193/labor.html#fehlerort) des Prototyps ansehen. Den lokalen Server mit Strg+C beenden.
+3. [Beobachtungen entfernen](http://127.0.0.1:4193/labor.html#belege) und die Annahme zur Fehlerquelle wechseln. Danach [dieselben Störungen vor und nach der Änderung](http://127.0.0.1:4193/labor.html#zweige) vergleichen.
+4. In [Fall 48 mit fehlenden Meldungen](http://127.0.0.1:4193/labor.html#hinweis) den späteren Bericht abwählen. Die Testantwort hat sich nicht geändert. Was zeigt die Anzeige bei fehlendem Abschluss? Den lokalen Server mit Strg+C beenden.
 
 Die [Anleitung für GitHub Pages](Site/README.md) beschreibt die Auslieferung von `custom/development` aus dem Ordner `/docs`. Es gibt keinen Veröffentlichungsschritt im Prüflauf. Für die spätere native Sichtprüfung ist ein [isolierter iOS-Betrachter](IOS.md) mit denselben Swift-Anzeigebausteinen vorbereitet.
 

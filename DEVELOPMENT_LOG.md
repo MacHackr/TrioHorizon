@@ -380,3 +380,9 @@ Sechs einzeln vertauschte Fehlerangaben wurden erst mit Eintreffen des zweiten B
 Der [Export](Horizon/Site/export.py) erzeugt für H1-Fall 48 mit dem Swift-Empfänger vier Endstände aus derselben Ausgangssituation. Entzogen werden Abschluss, Nachbearbeitung, beide oder keine der beiden Meldungen. Wortlaut, Aufrufzustände und Grenzen stammen aus dem Prototyp. Die Messdaten zu den übrigen H1- und H5-Läufen werden getrennt geführt. Die Auslassungen aus H14 sind von falschen Inhalten getrennt.
 
 Die Prüfung des Exports nach dem Schreiben war zweimal erfolgreich. Sie verlangt unter anderem den unveränderten Endstand bei vollständigem Empfang, die korrekten Antwortpaare und die geprüften H15-/H16-Kategorien für alle vier Bedingungen. Die sichtbare Gegenüberstellung folgt im nächsten Schritt.
+
+## 2026-12-25 · Website · Überspringen, Lücken und der unbestätigte Hinweis
+
+Das [Datenlabor](docs/labor.html) zeigt die historische Fassung H12 und H14 mit identischen Auslassungen nebeneinander. Abweichende Inhalte bleiben eine eigene Gegenprobe. Nach der Erklärung des H15-Gegenbeispiels lassen sich in H16 die beiden Meldungen für Fall 48 einzeln entfernen. Die Zahlen des Zusatzversuchs über 48 und 70 Grundfälle sind von der vorherigen Wiederholung mit 384 Hinweisen getrennt. Risiken und Verlauf auf der Startseite, Verweise auf ältere Experimente und die Anleitung sind aktualisiert.
+
+Alle 20 [Browserprüfungen](Horizon/Site/test_pages.py) einschließlich automatischer axe-Prüfungen bestanden je in Chromium 156, WebKit 26.5 und Firefox 153. Geprüft sind auch die vier neuen Balken, beide Versuchsreihen und die acht Kombinationen für Empfang und Zahlenvergleich. Sichtprüfung in breitem und schmalem Fenster, JavaScript-Syntax und Verweisprüfung erfolgreich. Das ersetzt keine Untersuchung mit Menschen. GitHub Pages wurde nicht aktiviert.

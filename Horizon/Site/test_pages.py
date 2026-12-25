@@ -397,6 +397,67 @@ class Pages(unittest.TestCase):
         self.assertFalse(rows)
         self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 375)
 
+    def test_skipped_or_hidden(self):
+        p = self.start("labor.html#fehlerort", width=320)
+        p.locator('#fehlerort a[href="#zweige"]').click()
+        p.locator("#branch-data").wait_for(state="visible")
+        root = DOCS.parent / "Horizon/Results"
+        h12, h14 = [json.loads((root / (code + ".json")).read_text()) for code in ("H12", "H14")]
+        for label in ("H1", "H5"):
+            p.select_option("#branch-data", label)
+            for prefix, version in (("earlier", h12), ("later", h14)):
+                row = version[label]["groups"]["hiddenCall"]
+                self.assertIn(f" {row['runs']} ", p.locator("#branch-total").inner_text())
+                offset = 0
+                for field, bar, key in [("correct", "good", "correct"), ("unknown", "open", "unknown"),
+                                        ("errors", "wrong", "wrong")]:
+                    count = p.locator(f"#{prefix}-{field}").inner_text().split()[0]
+                    self.assertEqual(int(count.replace(".", "")), row[key])
+                    rect = p.locator(f"#{prefix}-{bar}")
+                    self.assertAlmostEqual(float(rect.get_attribute("x")), offset * 1000 / row["questions"])
+                    self.assertAlmostEqual(float(rect.get_attribute("width")), row[key] * 1000 / row["questions"])
+                    offset += row[key]
+                self.assertEqual(offset, row["questions"])
+            corrupt = h14[label]["groups"]["falseSkip"]
+            self.assertIn(f"{corrupt['wrongRuns']} von {corrupt['runs']}", p.locator("#branch-false").inner_text())
+            self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
+
+    def test_independent_message_losses(self):
+        p = self.start("labor.html#abschluss", width=375)
+        p.locator('#abschluss a[href="#hinweis"]').click()
+        p.locator("#ending").wait_for(state="visible")
+        exit_box, report_box = p.locator("#ending-exit"), p.locator("#ending-report")
+        self.assertFalse(exit_box.is_checked())
+        self.assertTrue(report_box.is_checked())
+        self.assertIn("Unbestätigter Hinweis", p.locator("#ending-note").inner_text())
+        report_box.press("Space")
+        self.assertFalse(report_box.is_checked())
+        self.assertIn("Antwort offen", p.locator("#ending-bolus").inner_text())
+        self.assertFalse(p.locator("#ending-note").is_visible())
+        self.assertIn("schon geantwortet", p.locator("#ending-context").inner_text())
+        controls = json.loads((DOCS.parent / "Horizon/Results/H16.json").read_text())["controls"]
+        frames = p.evaluate("window.HorizonData.demo.endings")
+        for label in ("H1", "H5"):
+            p.select_option("#ending-data", label)
+            for key, exit_ok, report_ok in (("intact", True, True), ("exit", False, True),
+                                            ("report", True, False), ("both", False, False)):
+                with self.subTest(label=label, key=key):
+                    exit_box.set_checked(exit_ok)
+                    report_box.set_checked(report_ok)
+                    frame, row = frames[key], controls[label][key]
+                    self.assertEqual(p.locator("#ending-headline").inner_text(), frame["headline"])
+                    self.assertEqual(p.locator("#ending-note").text_content(), frame.get("caveat", ""))
+                    self.assertEqual(p.locator("#ending dd").all_inner_texts(), frame["replies"])
+                    self.assertTrue(p.locator("#ending-context").inner_text())
+                    count = sum(row["uncertainty"].values())
+                    self.assertIn(f"{count} von {row['runs']} Läufen aus {label}", p.locator("#ending-count").inner_text())
+                    for target, name in (("earlier", "previousUncertainty"), ("later", "uncertainty")):
+                        suffix = {"unassigned": "ohne Zuordnung erhalten", "right": "richtig zugeordnet",
+                                  "lost": "verloren"}
+                        result, = [k for k, v in row[name].items() if v > 0]
+                        self.assertEqual(p.locator("#ending-" + target).inner_text(), f"{count} {suffix[result]}")
+                    self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 375)
+
     def test_mobile_menu_and_local_anchors(self):
         p = self.start(width=360)
         toggle = p.locator(".menu-button")

@@ -248,6 +248,19 @@
   byId("support-controls").addEventListener("change", showPossibilities);
   showPossibilities();
 
+  function drawOutcomes(prefix, row) {
+    let start = 0;
+    for (const [id, size] of [["good", row.correct], ["open", row.unknown], ["wrong", row.wrong]]) {
+      const rect = byId(prefix + "-" + id);
+      rect.setAttribute("x", start * 1000 / row.questions);
+      rect.setAttribute("width", size * 1000 / row.questions);
+      start += size;
+    }
+    write(prefix + "-correct", number(row.correct) + " richtig");
+    write(prefix + "-unknown", number(row.unknown) + " offen");
+    write(prefix + "-errors", number(row.wrong) + " falsch");
+  }
+
   function showCallback() {
     const group = byId("witness-group").value;
     const row = data.callbacks[byId("witness-data").value][group];
@@ -262,16 +275,7 @@
         " Antworten landet eine ausdrückliche Ungewissheit am falschen Aufruf."
     };
     write("witness-total", number(row.questions) + " Fragen aus " + number(row.runs) + " Läufen");
-    let start = 0;
-    for (const [id, size] of [["good", row.correct], ["open", row.unknown], ["wrong", row.wrong]]) {
-      const rect = byId("witness-" + id);
-      rect.setAttribute("x", start * 1000 / row.questions);
-      rect.setAttribute("width", size * 1000 / row.questions);
-      start += size;
-    }
-    write("witness-correct", number(row.correct) + " richtig");
-    write("witness-unknown", number(row.unknown) + " offen");
-    write("witness-errors", number(row.wrong) + " falsch");
+    drawOutcomes("witness", row);
     write("witness-missed", number(row.falseNotCalled));
     write("witness-site", number(row.wrongErrorSite));
     write("witness-context", descriptions[group]);
@@ -301,6 +305,53 @@
   byId("handoff").addEventListener("change", showHandoff);
   addEventListener("pageshow", showHandoff);
   showHandoff();
+
+  function showBranches() {
+    const series = byId("branch-data").value;
+    const {hidden, corrupt} = data.loss.branches[series];
+    write("branch-total", "Gleiche " + number(hidden.runs) + " Läufe mit je zwei Fragen");
+    drawOutcomes("earlier", data.callbacks[series].hiddenCall);
+    drawOutcomes("later", hidden);
+    write("branch-false", "Getrennte Gegenprobe mit falscher Angabe zum Überspringen. In " +
+      number(corrupt.wrongRuns) + " von " + number(corrupt.runs) +
+      " Läufen schloss H14 fälschlich einen Aufruf aus.");
+  }
+  byId("branch-data").addEventListener("change", showBranches);
+  addEventListener("pageshow", showBranches);
+  showBranches();
+
+  function showEnding() {
+    const exit = byId("ending-exit").checked;
+    const report = byId("ending-report").checked;
+    const key = exit ? (report ? "intact" : "report") : (report ? "exit" : "both");
+    const frame = data.demo.endings[key];
+    const context = {
+      intact: "Der Abschluss belegt die Zuordnung zum Bolus. Der spätere Bericht wiederholt die Ungewissheit.",
+      report: "Der Abschluss belegt die Zuordnung zum Bolus. Welche Zeile Trio später markiert hat, bleibt offen.",
+      exit: "Der Bericht bewahrt den Hinweis. Er allein zeigt nicht, zu welchem Aufruf die Ungewissheit gehört.",
+      both: "Beide Meldungen fehlen. Der Testtreiber hat schon geantwortet. Für das Protokoll sieht es aus, als stünde die Antwort noch aus."
+    };
+    write("ending-headline", frame.headline);
+    write("ending-basal", frame.replies[0]);
+    write("ending-bolus", frame.replies[1]);
+    write("ending-note", frame.caveat || "");
+    byId("ending-note").hidden = !frame.caveat;
+    write("ending-context", context[key]);
+
+    const series = byId("ending-data").value;
+    const row = data.loss.controls[series][key];
+    const total = Object.values(row.uncertainty).reduce((a, b) => a + b, 0);
+    const outcome = counts => counts.right ? number(counts.right) + " richtig zugeordnet"
+      : counts.unassigned ? number(counts.unassigned) + " ohne Zuordnung erhalten"
+      : number(counts.lost) + " verloren";
+    write("ending-count", "In " + number(total) + " von " + number(row.runs) + " Läufen aus " +
+      series + " meldete der Testtreiber ausdrücklich Ungewissheit. Was blieb von diesen Hinweisen?");
+    write("ending-earlier", outcome(row.previousUncertainty));
+    write("ending-later", outcome(row.uncertainty));
+  }
+  byId("ending").addEventListener("change", showEnding);
+  addEventListener("pageshow", showEnding);
+  showEnding();
 
   function revealExperiment() {
     const target = byId(location.hash.slice(1));

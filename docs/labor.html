@@ -59,7 +59,7 @@
   <main id="inhalt" tabindex="-1">
     <div class="wrap lab-heading">
       <a class="text-link" href="index.html#ergebnisse"><svg class="icon back" aria-hidden="true" focusable="false"><use href="#arrow"></use></svg> Zur Projektseite</a>
-      <div class="chapter"><span>H1–H13</span> Datenlabor</div>
+      <div class="chapter"><span>H1–H16</span> Datenlabor</div>
       <h1>Welcher Ablauf <em>passt dazu?</em></h1>
       <p>Was lässt sich aus einem Status wirklich ablesen? Im Labor kannst du den Informationsstand verändern und sehen, welche der 48 synthetischen Abläufe dann noch möglich sind.</p>
     </div>
@@ -190,7 +190,7 @@
         <div class="measure">
           <strong>7.672</strong>
           <div><p>Aus 20 vorgegebenen Ereignisfolgen entstanden alle 7.672 Teilfolgen mit den ursprünglichen Positionsnummern. Bei 7.501 erkennbaren Lücken blieb der Verlauf unvollständig. 111 nicht leere Abbrüche vor dem Ende der Ausführung ließen keine unbelegte Aussage „kein Aufruf“ zu.</p>
-          <p>Ein still verlorenes Ende kann wie eine Verzögerung aussehen. Sechs inhaltlich veränderte Fehlermeldungen mit gültiger Reihenfolge passierten die Prüfung unerkannt.</p>
+          <p>Ein still verlorenes Ende kann wie eine Verzögerung aussehen. Sechs inhaltlich veränderte Fehlermeldungen mit gültiger Reihenfolge passierten die damalige Prüfung unerkannt. In <a href="#hinweis">H16</a> fiel jede einzelne Änderung auf, sobald der zweite Bericht eintraf. Gleichzeitige Änderungen blieben möglich.</p>
           <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H3b.md">Fehlerarten und Zählweise <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a></div>
         </div>
       </details>
@@ -361,7 +361,7 @@
           <strong>18 von 82</strong>
           <div>
             <p>Wir haben einzelne Beobachtungen gezielt ausgeschaltet, noch bevor eine Nummer vergeben wurde. In 18 von 82 gestörten Varianten des Hauptfelds gab die frühere <strong>Horizon-Fassung</strong> mindestens eine falsche Antwort. Das ist ein Befund über unseren Prototyp.</p>
-            <p>Jetzt prüft Horizon zusätzlich, welche Zweige des Programms es durchlaufen hat. In denselben 82 Varianten gab es damit <strong>keine falsche Antwort</strong>. Es blieben aber alle 164 Antworten offen, auch zwölf zuvor richtige.</p>
+            <p>Ab H10 prüfte Horizon zusätzlich, welche Zweige des Programms es durchlaufen hat. In denselben 82 Varianten gab es damit <strong>keine falsche Antwort</strong>. Es blieben aber alle 164 Antworten offen, auch zwölf zuvor richtige.</p>
             <div class="probe js-only">
               <p><strong>H1 · Fall 24</strong></p>
               <p>Im Test kommt der Basalaufruf ohne Fehler zurück. Der Treiber meldet beim Bolus ausdrücklich eine ungewisse Abgabe.</p>
@@ -381,7 +381,8 @@
                 <p id="loss-result"></p>
               </div>
             </div>
-            <p>Fallen beide Beobachtungen desselben Schritts zusammen aus, kann auch der Abgleich täuschen. In 12 von 28 zusätzlichen Varianten des Hauptfelds fehlte ein tatsächlich erfolgter Aufruf. Aus „kein Aufruf erfasst“ folgt keine Gewissheit über die Insulinabgabe.</p>
+            <p>Fielen beide Beobachtungen desselben Schritts zusammen aus, konnte auch dieser Abgleich täuschen. In 12 von 28 zusätzlichen Varianten des Hauptfelds fehlte ein tatsächlich erfolgter Aufruf. In H14 haben wir die Prüfung geändert.</p>
+            <a href="#zweige">Übersprungene Schritte in H14 <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
             <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H10.md">Alle Ergebnisse einschließlich H5 <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
           </div>
         </div>
@@ -440,8 +441,8 @@
         <div class="measure">
           <strong>4 → 0</strong>
           <div>
-            <p>Im Hauptfeld war bei 90 Varianten mindestens ein ganzer Aufruf unsichtbar. In vier Fällen ordnete Horizon einen Fehler dem falschen Aufruf zu. Jetzt prüft es zusätzlich, aus welchem Rückruf der Fehler kam. Im selben Versuch blieben alle vier Zuordnungen offen.</p>
-            <p><strong>Das löst nur einen Teil des Problems.</strong> In 14 dieser 90 Läufe übersah Horizon weiterhin mindestens einen erfolgten Aufruf. Auch die Angabe im Rückruf kann falsch sein. Was passiert dann?</p>
+            <p>Im Hauptfeld war bei 90 Varianten mindestens ein ganzer Aufruf unsichtbar. In vier Fällen ordnete Horizon einen Fehler dem falschen Aufruf zu. In H12 prüfte es zusätzlich, aus welchem Rückruf der Fehler kam. Im selben Versuch blieben alle vier Zuordnungen offen.</p>
+            <p><strong>Das löste nur einen Teil des Problems.</strong> In 14 dieser 90 Läufe übersah die Fassung von H12 weiterhin mindestens einen erfolgten Aufruf. Auch die Angabe im Rückruf kann falsch sein. Was passiert dann?</p>
             <div class="probe js-only" id="witness-controls">
               <div class="probe-inputs">
                 <label>Versuchsreihe
@@ -454,8 +455,8 @@
                   <span class="select"><select id="witness-group">
                     <option value="complete">Alles erfasst</option>
                     <option value="partial">Einzelne Meldungen fehlen</option>
-                    <option value="previous">Aufruf verdeckt · vorher</option>
-                    <option value="hiddenCall" selected>Aufruf verdeckt · jetzt</option>
+                    <option value="previous">Aufruf verdeckt · vor H12</option>
+                    <option value="hiddenCall" selected>Aufruf verdeckt · H12</option>
                     <option value="absent">Fehlerbeleg fehlt</option>
                     <option value="swapped">Fehlerbeleg vertauscht</option>
                   </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
@@ -480,6 +481,7 @@
             </div>
             <p>Jeder Lauf hat zwei Fragen. Beide können falsch beantwortet werden. „Kein Aufruf erfasst“ zählt als Fehler, wenn ein Aufruf stattgefunden hat. Das sind gezielt erzeugte Störungen. Die Häufigkeit im Alltag ist unbekannt.</p>
             <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H12.md">Alle Zahlen und verbliebene Fehler <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+            <a href="#zweige">Gleiche Störungen in H14 <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
           </div>
         </div>
       </details>
@@ -541,6 +543,108 @@
           </div>
         </div>
       </details>
+      <details class="simple" id="zweige">
+        <summary><span>H14 · Übersprungen oder nur übersehen?</span></summary>
+        <div class="measure">
+          <strong>16 → 0</strong>
+          <div>
+            <p>Trio hat den Treiber für die Basalrate aufgerufen, doch alle Spuren dieses Aufrufs fehlen. Früher konnte das genauso aussehen wie ein bewusst übersprungener Schritt. Horizon erfasst jetzt auch die Entscheidung des Programms, einen Schritt auszulassen. Fehlt beides, bleibt die Antwort offen.</p>
+            <p>Wir haben dieselben 90 Varianten wie in H12 wiederholt. In 14 Läufen verschwanden insgesamt 16 falsche Ausschlüsse. Zugleich entfielen zwölf richtige Antworten. <strong>Alle 180 Antworten blieben offen.</strong></p>
+            <div class="probe js-only" id="branch-comparison">
+              <label>Versuchsreihe mit verdeckten Aufrufen
+                <span class="select"><select id="branch-data">
+                  <option value="H1">H1 · Hauptfeld</option>
+                  <option value="H5">H5 · Mit Trio-Berechnung</option>
+                </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+              </label>
+              <div role="status" aria-atomic="true">
+                <p id="branch-total"></p>
+                <div class="paired-plot">
+                  <strong>H12 · Überspringen nicht eigens erfasst</strong>
+                  <svg class="witness-plot" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+                    <rect id="earlier-good" height="20"></rect><rect id="earlier-open" height="20"></rect><rect id="earlier-wrong" height="20"></rect>
+                  </svg>
+                  <div class="witness-legend">
+                    <span id="earlier-correct"></span><span id="earlier-unknown"></span><span id="earlier-errors"></span>
+                  </div>
+                </div>
+                <div class="paired-plot">
+                  <strong>H14 · Auch Überspringen erfasst</strong>
+                  <svg class="witness-plot" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+                    <rect id="later-good" height="20"></rect><rect id="later-open" height="20"></rect><rect id="later-wrong" height="20"></rect>
+                  </svg>
+                  <div class="witness-legend">
+                    <span id="later-correct"></span><span id="later-unknown"></span><span id="later-errors"></span>
+                  </div>
+                </div>
+                <p id="branch-false"></p>
+              </div>
+            </div>
+            <p>Über beide Versuchsreihen hinweg blieben bei 5.908 gezielt unvollständigen Beobachtungen jeweils beide Antworten offen. Ein falscher Inhalt kann den Abgleich weiterhin täuschen. Wenn wir zusätzlich ein Überspringen vortäuschten, schloss Horizon im Hauptfeld in 12 von 28 Versuchen einen erfolgten Aufruf aus.</p>
+            <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H14.md">Entscheidungen, Auslassungen und Verfälschungen <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+          </div>
+        </div>
+      </details>
+      <details class="simple" id="abschluss">
+        <summary><span>H15 · Was passiert, wenn der Abschluss selbst verloren geht?</span></summary>
+        <div class="measure">
+          <strong>208 von 1.168</strong>
+          <div>
+            <p>Am Ende eines lückenhaften Laufs vermerkte Horizon zuerst den Widerspruch. Danach meldete es den regulären Abschluss. Ging die erste Meldung verloren, konnte die zweite den Eindruck eines vollständigen Ablaufs erwecken.</p>
+            <p>Wir entfernten den ersten Teil des Abschlusses in 1.168 Varianten des Hauptfelds. In 208 Läufen gab es mindestens eine falsche Antwort. In H15 fassten wir beides zu einer Meldung zusammen. Als wir diese entfernten, blieben alle 2.336 Antworten offen. Keine war falsch.</p>
+            <p><strong>Dabei gingen auch alle 384 Hinweise auf ungewisse Abgabe verloren.</strong> Können wir den Hinweis erhalten, ohne zu raten, zu welchem Aufruf er gehört?</p>
+            <a href="#hinweis">Im nächsten Versuch ausprobieren <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
+            <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H15.md">Sechs Versuchsbedingungen <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+          </div>
+        </div>
+      </details>
+      <details class="simple" id="hinweis">
+        <summary><span>H16 · Ein Hinweis, auch wenn die Zuordnung fehlt</span></summary>
+        <div class="measure">
+          <strong>384 von 384</strong>
+          <div>
+            <p>Nach dem Abschluss prüft Horizon, welchen Datensatz Trio markiert hat. Dieser spätere Bericht wiederholt nun eine Information aus dem Abschluss. Hat der Treiber ausdrücklich Ungewissheit gemeldet?</p>
+            <p>Bei der Wiederholung des H15-Versuchs blieben damit 384 von 384 Hinweisen erhalten, solange der spätere Bericht eintraf. Keiner wurde einem Aufruf zugeordnet.</p>
+            <div class="probe js-only" id="ending">
+              <p><strong>H1 · Fall 48</strong></p>
+              <p>Der Basalaufruf kehrt ohne Fehler zurück. Beim Bolus meldet der Testtreiber ungewisse Abgabe. Ändere, welche Meldungen das Protokoll erreichen.</p>
+              <fieldset>
+                <legend>Welche Meldungen kommen an?</legend>
+                <div class="log-choices">
+                  <label><input id="ending-exit" type="checkbox">Abschluss</label>
+                  <label><input id="ending-report" type="checkbox" checked>Späterer Bericht</label>
+                </div>
+              </fieldset>
+              <div role="status" aria-atomic="true">
+                <div class="ending-note">
+                  <strong id="ending-headline"></strong>
+                  <dl>
+                    <div><dt>Basalrate</dt><dd id="ending-basal"></dd></div>
+                    <div><dt>Bolus</dt><dd id="ending-bolus"></dd></div>
+                  </dl>
+                  <p id="ending-note"></p>
+                </div>
+                <p id="ending-context"></p>
+                <p class="series-title"><strong>Zusatzversuch mit sonst vollständigen Daten</strong></p>
+                <p id="ending-count"></p>
+                <div class="log-witness">
+                  <div><strong>H15 · Nur im Abschluss</strong><p id="ending-earlier"></p></div>
+                  <div><strong>H16 · Auch im Bericht</strong><p id="ending-later"></p></div>
+                </div>
+              </div>
+              <label>Versuchsreihe für den Zahlenvergleich
+                <span class="select"><select id="ending-data">
+                  <option value="H1">H1 · Hauptfeld</option>
+                  <option value="H5">H5 · Mit Trio-Berechnung</option>
+                </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+              </label>
+            </div>
+            <p><strong>Zwei Meldungen, eine Quelle.</strong> Wenn beide ausbleiben, verschwinden alle Hinweise. Wenn beide denselben falschen Inhalt tragen, bleibt der Irrtum unbemerkt. Das traf auf sechs gezielt verfälschte Beispiele zu. Bei nur einer falschen Meldung kann ein unbegründeter, unbestätigter Hinweis zurückbleiben.</p>
+            <p>Ob Menschen die Unsicherheit besser einordnen können und wie belastend solche Hinweise sind, wurde noch nicht untersucht. Das Protokoll belegt weder die Insulinabgabe noch den Empfang eines Alarms.</p>
+            <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H16.md">Messdaten und widersprüchliche Angaben <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+          </div>
+        </div>
+      </details>
     </section>
 
     <section id="grenzen" class="wrap section limit" aria-labelledby="limits-title" tabindex="-1">
@@ -548,7 +652,7 @@
       <h2 id="limits-title">Was wurde <em>nicht geprüft?</em></h2>
       <div class="finding">
         <div><h3>Ausgeführt unter Linux</h3>
-          <p>Swift-Kerntests, ausgewählte Release-Funktionen mit Testdoubles und die Versuche H1 bis H13. Die Vergleiche mit Trio verwenden die festgeschriebene Basis <a href="https://github.com/MacHackr/TrioHorizon/tree/3491b2b12894cabc5701f9b036be00e25c685485">3491b2b</a>. Die ursprünglichen Dateien werden ohne Forschungsschalter auf Übereinstimmung geprüft.</p>
+          <p>Swift-Kerntests, ausgewählte Release-Funktionen mit Testdoubles und die Versuche H1 bis H16. Die Vergleiche mit Trio verwenden die festgeschriebene Basis <a href="https://github.com/MacHackr/TrioHorizon/tree/3491b2b12894cabc5701f9b036be00e25c685485">3491b2b</a>. Die ursprünglichen Dateien werden ohne Forschungsschalter auf Übereinstimmung geprüft.</p>
           <p>Im unveränderten Algorithmuspaket weicht ein parametrisierter Vergleich bei vier Szenarien von den hinterlegten Erwartungen ab. Die Rundung der Basalrate erklärt die Abweichungen im Codevergleich. Referenzwerte und Algorithmus blieben unangetastet.</p>
         </div>
         <div><h3>Ausstehend</h3>

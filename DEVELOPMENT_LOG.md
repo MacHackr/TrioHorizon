@@ -54,3 +54,7 @@ Die Werte entsprechen der Abrundung auf die im Test hinterlegte Pumpenratentabel
 Die Testausgaben `actual-determination.json` wurden nach dem Vergleich aus dem Checkout in den Cloud-Arbeitsbereich verschoben. Vor neuen Läufen vorhandene Ausgaben unter `TrioTests/OpenAPSSwiftTests/Parity/goldens/` sichern. Die Option `TRIO_RECORD_GOLDENS` darf beim Vergleich nicht gesetzt sein.
 
 **Offen** bleibt die Prüfung auf macOS mit Xcode. Dort den Referenzvergleich mit derselben Zeitzone wiederholen und die Abweichungen fachlich bewerten. Der iOS-Build und die Simulator-Tests wurden unter Linux nicht ausgeführt.
+
+## 2026-12-25 · Trio Horizon · Recherche zu Belastung, Vertrauen und Nachvollziehbarkeit
+
+Ziel ist eine Entwicklung mit prüfbarem Nutzen im Alltag. [Evidenznotiz](Horizon/Research/EVIDENCE.md) und [Suchprotokoll](Horizon/Research/SEARCH.md) unterscheiden publizierte Ergebnisse, technische Hypothesen und spätere Untersuchungen mit Menschen. 17 DOI- und PMC-Verweise wurden gegen abgerufene Metadaten geprüft. Die Suche ist eine gezielte Auswahl. Weder eine klinische Prüfung noch ein eigener Nutzertest wurde durchgeführt. Nächster Schritt ist der Abgleich der Nutzerfragen mit den tatsächlichen Informationswegen in der Version 1.1.0.

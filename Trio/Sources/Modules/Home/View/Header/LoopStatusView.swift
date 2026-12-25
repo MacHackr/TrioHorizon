@@ -63,6 +63,9 @@ struct LoopStatusView: View {
                         Text(errorMessage).font(.caption).fixedSize(horizontal: false, vertical: true)
                     }.foregroundColor(.loopRed)
                 }
+                #if TRIO_HORIZON
+                    HorizonLoopPanel(journal: HorizonHistory.session.journal)
+                #endif
 
                 if let determination = state.determinationsFromPersistence.first {
                     Text("Latest Raw Algorithm Output")

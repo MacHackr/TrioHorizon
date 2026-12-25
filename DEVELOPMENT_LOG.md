@@ -102,3 +102,7 @@ Getrennte Beobachtung des Markierens in `APSManager`, temporärer ID-Vergleich i
 ## 2026-12-25 · Zweisprachige Kurzfassung und aufklappbare Wiederholungen
 
 Neuer [Überblick](Trio/Sources/Horizon/Core/HorizonOverview.swift) und [Textgenerierung](Trio/Sources/Horizon/Core/HorizonText.swift) für Simulator und Webbeispiele. 26 strikte Swift-Tests bestanden, darunter 256 geordnete Musterpaare, Uhrsprung und erste Verdrängung. Die Fallreihen H3a und H3b bleiben unverändert. Deutsch und englische Rückfallsprache, Gruppierung standardmäßig aus. Technische Eigenschaften der Texte geprüft. Menschliche Lesbarkeit und native Ansicht noch offen.
+
+## 2026-12-25 · Simulatoransicht im Loop-Status
+
+Der eingeklappte [SwiftUI-Abschnitt](Trio/Sources/Horizon/HorizonLoopPanel.swift) liegt nach der bestehenden Fehleranzeige. Er erhält einen Journalauszug ohne Verweis auf Manager oder Geräte. Originalansicht bei ausgeschaltetem Schalter bytegenau rekonstruiert und H1 mit 102 Fällen erneut bestanden. Syntax für arm64-iOS-Simulator in beiden Modi geprüft. Neue Dateien ohne Schalter unter Linux typgeprüft. [Apple-SDK-Prüfung](Horizon/IOS.md) mit Code 77 übersprungen. Der neue native Größen- und Sprachtest, App-Build, VoiceOver, iOS-Scheduling und die Gerätebuild-Sperre im Apple-Compiler sind nicht ausgeführt.

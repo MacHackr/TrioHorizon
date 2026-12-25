@@ -22,16 +22,16 @@ def replace_once(program, source, replacement):
     return program.replace(source, replacement)
 
 
-def previous_files(work):
+def previous_files(work, revision=BEFORE):
     relative = APP.relative_to(ROOT)
-    names = git("ls-tree", "-r", "--name-only", BEFORE, "--", str(relative / "Core"),
+    names = git("ls-tree", "-r", "--name-only", revision, "--", str(relative / "Core"),
                 str(relative / "HorizonMonitor.swift")).splitlines()
     folder = work / "previous"
     folder.mkdir()
     files = []
     for path in names:
         local = folder / Path(path).name
-        local.write_text(git("show", f"{BEFORE}:{path}"))
+        local.write_text(git("show", f"{revision}:{path}"))
         files.append(local)
     return files
 
@@ -52,13 +52,15 @@ def previous(work, integrated):
     return silence_sites(assemble(False, integrated, revision=BEFORE)), previous_files(work)
 
 
-def current(work, integrated):
-    code = silence_sites(assemble(False, integrated))
+def current(work, integrated, revision=None):
+    code = silence_sites(assemble(False, integrated, revision=revision))
     for kind in ("basal", "bolus"):
         site = f"entered.{kind} = true"
         code = replace_once(code, site, f'if input.omit?.contains("{kind}.branch") != true {{ {site} }}')
     check = "horizon?.recordBranches(entered)"
     code = replace_once(code, check, f'if input.omit?.contains("branches") != true {{ {check} }}')
+    if revision:
+        return code, previous_files(work, revision)
     return code, [*sorted((APP / "Core").glob("*.swift")), APP / "HorizonMonitor.swift"]
 
 

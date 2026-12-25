@@ -38,6 +38,8 @@ final class HorizonRun: @unchecked Sendable {
     private var observed = HorizonInvocations()
     private var branches: HorizonInvocations?
     private var repeatedBranches = false
+    private var failureSite: HorizonCommand?
+    private var repeatedFailure = false
     private var createdID: UUID?
     private var sawCreation = false
     // App callers pass immutable NSManagedObjectID values, never managed objects or contexts.
@@ -72,8 +74,23 @@ final class HorizonRun: @unchecked Sendable {
         }
     }
 
+    /// Only the direct failing completion can supply this fact. Never infer it from
+    /// whichever call is still open, or retain the driver error in the observer.
+    func recordFailure(_ site: HorizonCommand) {
+        lock.withLock {
+            if failureSite != nil { repeatedFailure = true }
+            failureSite = site
+        }
+    }
+
     private func finish(_ terminal: HorizonEvent) {
         let agrees = lock.withLock {
+            if case .failed = terminal, sawSelection {
+                let last: HorizonCommand? = observed.bolus ? .bolus : (observed.basal ? .basal : nil)
+                guard let last, failureSite == last, !repeatedFailure else { return false }
+            } else if failureSite != nil {
+                return false
+            }
             // A skipped or failed preparation may never reach the two branches. A
             // successful enactment must positively account for even an empty path.
             guard let branches else {

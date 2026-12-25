@@ -175,6 +175,100 @@ struct HorizonRecorderTests {
         #expect(record.basal == .unknown && record.bolus == .unknown)
         #expect(!record.hasUncertainReply)
     }
+
+    @Test func errorAttributionRequiresOneMatchingWitness() async {
+        let witnesses: [[HorizonCommand]] = [
+            [], [.basal], [.bolus], [.basal, .basal], [.bolus, .bolus], [.basal, .bolus], [.bolus, .basal]
+        ]
+        for last in HorizonCommand.allCases {
+            for sites in witnesses {
+                for uncertain in [false, true] {
+                    let spy = FrameSpy()
+                    let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
+                    let failure = Failure()
+                    do {
+                        _ = try await run.observe(uncertain: { _ in uncertain }) {
+                            let id = UUID()
+                            run.created(id)
+                            run.note(.calculationReady)
+                            run.note(.automatic)
+                            run.selected(id)
+                            run.note(.calling(last))
+                            let captured = HorizonRun.current
+                            await Task.detached {
+                                #expect(HorizonRun.current == nil)
+                                for site in sites { captured?.recordFailure(site) }
+                            }.value
+                            run.recordBranches(.init(basal: last == .basal, bolus: last == .bolus))
+                            throw failure
+                        }
+                        Issue.record("Expected original failure")
+                    } catch {
+                        #expect(error as? Failure === failure)
+                    }
+                    let record = spy.frames.reduce(into: HorizonRecord(id: 1)) { $0.receive($1) }
+                    if sites == [last] {
+                        #expect(record.outcome == .driverFailed)
+                        #expect(record.reply(to: last) == (uncertain ? .uncertainDelivery : .error))
+                    } else {
+                        #expect(record.outcome == .incomplete)
+                        #expect(record.hasUnverifiedSignal == uncertain)
+                        #expect(record.basal == .unknown && record.bolus == .unknown)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func aNonDriverErrorAfterSelectionCannotBeAssignedToACall() async {
+        let spy = FrameSpy()
+        let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
+        do {
+            _ = try await run.observe(uncertain: { _ in true }) {
+                let id = UUID()
+                run.created(id)
+                run.note(.calculationReady)
+                run.note(.automatic)
+                run.selected(id)
+                run.note(.calling(.basal))
+                run.note(.returned(.basal))
+                run.recordBranches(.init(basal: true))
+                throw Failure()
+            }
+            Issue.record("Expected an error after the call")
+        } catch { #expect(error is Failure) }
+        let record = spy.frames.reduce(into: HorizonRecord(id: 1)) { $0.receive($1) }
+        #expect(record.outcome == .incomplete && record.hasUnverifiedSignal)
+        #expect(record.basal == .unknown && record.bolus == .unknown)
+    }
+
+    @Test func aLateWitnessCannotCrossRunsOrRewriteThePublishedResult() async {
+        let spy = FrameSpy()
+        let recorder = HorizonRecorder { spy.append($0) }
+        let first = recorder.begin(at: Date())
+        for index in 1 ... 3 {
+            let run = index == 1 ? first : recorder.begin(at: Date())
+            let result = await run.observe(uncertain: { _ in false }) {
+                let id = UUID()
+                run.created(id)
+                run.note(.calculationReady)
+                run.note(.automatic)
+                run.selected(id)
+                run.note(.calling(.bolus))
+                if index == 2 { first.recordFailure(.bolus) }
+                if index == 3 { run.recordFailure(.bolus) }
+                run.note(.returned(.bolus))
+                run.recordBranches(.init(bolus: true))
+                return true
+            }
+            #expect(result)
+        }
+        let records = (1 ... 3).map { number in
+            spy.frames.reduce(into: HorizonRecord(id: UInt64(number))) { $0.receive($1) }
+        }
+        #expect(records.map(\.outcome) == [.returned, .returned, .incomplete])
+        #expect(records.map(\.bolus) == [.returned, .returned, .unknown])
+    }
 }
 
 @Suite("Finalization scope")

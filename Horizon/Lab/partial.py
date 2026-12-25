@@ -15,6 +15,7 @@ from matrix import primary, truth
 from replay import answers, normalized, score_pair, split
 
 SWIFT = LAB / "PartialEvidence.swift"
+OBSERVER = "4e437bb8e8ae32f79e571920247b124130a9bc9b"
 REPORT = LAB.parent / "Results/H11.json"
 NONE, OK = "notCalled", "returned"
 FAILURES = {"error": "E", "uncertainDelivery": "U"}
@@ -125,7 +126,7 @@ def run_rules(work):
 
 def capture(work, integrated):
     """Tap only delivered observations, in a temporary instrumented copy of Horizon."""
-    code, files = omissions.current(work, integrated)
+    code, files = omissions.current(work, integrated, revision=OBSERVER)
     code = omissions.replace_once(code, '"run": String(record.id),',
                                   '"run": String(record.id), "evidence": PartialCapture.shared.observation,')
     recorder = next(path for path in files if path.name == "HorizonRecorder.swift")

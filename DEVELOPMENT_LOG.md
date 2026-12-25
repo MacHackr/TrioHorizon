@@ -272,3 +272,9 @@ Die separat aus dem unveränderten Release exportierten Tests meldeten erneut 28
 ## 2026-12-25 · H12 · Beleg im Fehlerrückruf vorab planen
 
 H11 im zweiten vollständigen Durchlauf mit der überarbeiteten Benennung des Zählers unverändert reproduziert. [Plan für H12](Horizon/Research/FAILURE_SITE.md) erfasst nur den Typ des Aufrufs beim Fehlerrückruf. Vor der Implementierung festgelegt, dass auch ein Ausfall dieses Belegs und eine inhaltlich falsche Meldung zu prüfen sind. Kritische Grenze bleibt eine falsche Fehlerzuordnung unter reinen Auslassungen.
+
+## 2026-12-25 · H12 · Eine Fehlerzuordnung verlangt einen direkten Beleg
+
+[Prüfergebnis](Horizon/Results/H12.md) nach Plan `f83e21a0c`. Der Simulator speichert die Art des Aufrufs am vorhandenen Fehlerrückruf kurzzeitig im laufenden Beobachter. Die neue Regel enthält sich ohne passenden Einzelbeleg. Keine falsche Fehlerzuordnung unter den geprüften Auslassungen. In 14 von 90 und 74 von 452 Läufen mit mindestens einem unbemerkten Aufruf verbleiben falsche Ausschlüsse. Ein zusätzlich vertauschter Beleg führt zu vier bzw. 16 falschen Fehlerorten. Keine Übertragung auf reale Ausfallraten.
+
+H11 am vorherigen Stand `4e437bb8e` separat reproduziert. 714 und 2.954 aktive H12-Durchläufe gegen die jeweiligen unveränderten Kontrollfälle geprüft. Berichtstabelle gegen JSON abgeglichen. Die Schnellprüfung mit 42 Kerntests sowie H1, H6, H8 und H10 bestanden. Kein Xcode. Auswirkungen der zusätzlichen Arbeit am Fehlerrückruf sind auf Apple-Plattformen offen.

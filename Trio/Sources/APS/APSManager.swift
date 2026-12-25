@@ -1206,9 +1206,15 @@ final class BaseAPSManager: APSManager, Injectable {
 private extension PumpManager {
     func enactTempBasal(unitsPerHour: Double, for duration: TimeInterval) async throws {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            #if TRIO_HORIZON
+                let callbackRun = HorizonRun.current
+            #endif
             self.enactTempBasal(decisionId: nil, unitsPerHour: unitsPerHour, for: duration) { error in
                 if let error = error {
                     debug(.pump, "Temp basal command failed: \(unitsPerHour) U/h for \(Int(duration / 60)) min")
+                    #if TRIO_HORIZON
+                        callbackRun?.recordFailure(.basal)
+                    #endif
                     continuation.resume(throwing: error)
                 } else {
                     continuation.resume(returning: ())
@@ -1220,10 +1226,16 @@ private extension PumpManager {
     func enactBolus(units: Double, automatic: Bool) async throws {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             let automaticValue = automatic ? BolusActivationType.automatic : BolusActivationType.manualRecommendationAccepted
+            #if TRIO_HORIZON
+                let callbackRun = automatic ? HorizonRun.current : nil
+            #endif
 
             self.enactBolus(decisionId: nil, units: units, activationType: automaticValue) { error in
                 if let error = error {
                     debug(.pump, "Bolus command failed: \(units) U")
+                    #if TRIO_HORIZON
+                        callbackRun?.recordFailure(.bolus)
+                    #endif
                     continuation.resume(throwing: error)
                 } else {
                     continuation.resume(returning: ())

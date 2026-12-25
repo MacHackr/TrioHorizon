@@ -1,0 +1,572 @@
+{
+  "H1": {
+    "active": 714,
+    "controls": 48,
+    "counterexamples": [
+      {
+        "group": "hiddenCall",
+        "name": "closed/basal/ok/first/60",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ],
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "group": "hiddenCall",
+        "name": "closed/bolus/ok/first/60",
+        "omit": [
+          "bolus.calling",
+          "bolus.returned",
+          "bolus.branch"
+        ],
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "returned"
+        ]
+      },
+      {
+        "group": "hiddenCall",
+        "name": "closed/both/ok/first/60",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ],
+        "response": [
+          "notCalled",
+          "returned"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "group": "hiddenCall",
+        "name": "closed/both/ok/first/60",
+        "omit": [
+          "bolus.calling",
+          "bolus.returned",
+          "bolus.branch"
+        ],
+        "response": [
+          "returned",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "group": "hiddenCall",
+        "name": "closed/both/ok/first/60",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "bolus.calling",
+          "bolus.returned",
+          "basal.branch",
+          "bolus.branch"
+        ],
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "group": "hiddenCall",
+        "name": "closed/both/bolus-error/first/60",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ],
+        "response": [
+          "notCalled",
+          "error"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "group": "swapped",
+        "name": "closed/both/bolus-error/first/60",
+        "omit": [
+          "basal.returned",
+          "bolus.calling",
+          "bolus.branch",
+          "swapped"
+        ],
+        "response": [
+          "error",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "group": "hiddenCall",
+        "name": "closed/both/bolus-uncertain/first/60",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ],
+        "response": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "truth": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "group": "swapped",
+        "name": "closed/both/bolus-uncertain/first/60",
+        "omit": [
+          "basal.returned",
+          "bolus.calling",
+          "bolus.branch",
+          "swapped"
+        ],
+        "response": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      }
+    ],
+    "groups": {
+      "absent": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 88,
+        "questions": 352,
+        "runs": 176,
+        "unknown": 352,
+        "unverified": 88,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "before": {
+        "complete": 24,
+        "correct": 48,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 0,
+        "questions": 48,
+        "runs": 24,
+        "unknown": 0,
+        "unverified": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "complete": {
+        "complete": 24,
+        "correct": 48,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 8,
+        "questions": 48,
+        "runs": 24,
+        "unknown": 0,
+        "unverified": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "hiddenCall": {
+        "complete": 0,
+        "correct": 12,
+        "falseNotCalled": 16,
+        "incomingUncertainty": 28,
+        "questions": 180,
+        "runs": 90,
+        "unknown": 152,
+        "unverified": 26,
+        "wrong": 16,
+        "wrongErrorSite": 0,
+        "wrongRuns": 14,
+        "wrongUncertainty": 0
+      },
+      "partial": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 52,
+        "questions": 448,
+        "runs": 224,
+        "unknown": 448,
+        "unverified": 52,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "swapped": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 4,
+        "incomingUncertainty": 88,
+        "questions": 352,
+        "runs": 176,
+        "unknown": 344,
+        "unverified": 86,
+        "wrong": 8,
+        "wrongErrorSite": 4,
+        "wrongRuns": 4,
+        "wrongUncertainty": 2
+      }
+    },
+    "withheldOnH11Transition": [
+      {
+        "name": "closed/both/bolus-error/first/60",
+        "unverified": false
+      },
+      {
+        "name": "closed/both/bolus-uncertain/first/60",
+        "unverified": true
+      },
+      {
+        "name": "closed/both/bolus-error/prior/60",
+        "unverified": false
+      },
+      {
+        "name": "closed/both/bolus-uncertain/prior/60",
+        "unverified": true
+      }
+    ]
+  },
+  "H5": {
+    "active": 2954,
+    "controls": 70,
+    "counterexamples": [
+      {
+        "group": "hiddenCall",
+        "name": "closed/low-bg-falling/ok/first/60",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ],
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "group": "hiddenCall",
+        "name": "closed/high-bg-rising-smb/ok/first/60",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ],
+        "response": [
+          "notCalled",
+          "returned"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "group": "hiddenCall",
+        "name": "closed/high-bg-rising-smb/ok/first/60",
+        "omit": [
+          "bolus.calling",
+          "bolus.returned",
+          "bolus.branch"
+        ],
+        "response": [
+          "returned",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "group": "hiddenCall",
+        "name": "closed/high-bg-rising-smb/ok/first/60",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "bolus.calling",
+          "bolus.returned",
+          "basal.branch",
+          "bolus.branch"
+        ],
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "group": "hiddenCall",
+        "name": "closed/high-bg-rising-smb/bolus-error/first/60",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ],
+        "response": [
+          "notCalled",
+          "error"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "group": "swapped",
+        "name": "closed/high-bg-rising-smb/bolus-error/first/60",
+        "omit": [
+          "basal.returned",
+          "bolus.calling",
+          "bolus.branch",
+          "swapped"
+        ],
+        "response": [
+          "error",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "group": "hiddenCall",
+        "name": "closed/high-bg-rising-smb/bolus-uncertain/first/60",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ],
+        "response": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "truth": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "group": "swapped",
+        "name": "closed/high-bg-rising-smb/bolus-uncertain/first/60",
+        "omit": [
+          "basal.returned",
+          "bolus.calling",
+          "bolus.branch",
+          "swapped"
+        ],
+        "response": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      }
+    ],
+    "groups": {
+      "absent": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 308,
+        "questions": 1232,
+        "runs": 616,
+        "unknown": 1232,
+        "unverified": 308,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "before": {
+        "complete": 2,
+        "correct": 4,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 0,
+        "questions": 4,
+        "runs": 2,
+        "unknown": 0,
+        "unverified": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "complete": {
+        "complete": 68,
+        "correct": 136,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 21,
+        "questions": 136,
+        "runs": 68,
+        "unknown": 0,
+        "unverified": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "hiddenCall": {
+        "complete": 0,
+        "correct": 58,
+        "falseNotCalled": 90,
+        "incomingUncertainty": 101,
+        "questions": 904,
+        "runs": 452,
+        "unknown": 756,
+        "unverified": 93,
+        "wrong": 90,
+        "wrongErrorSite": 0,
+        "wrongRuns": 74,
+        "wrongUncertainty": 0
+      },
+      "partial": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 186,
+        "questions": 2400,
+        "runs": 1200,
+        "unknown": 2400,
+        "unverified": 186,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "swapped": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 16,
+        "incomingUncertainty": 308,
+        "questions": 1232,
+        "runs": 616,
+        "unknown": 1200,
+        "unverified": 300,
+        "wrong": 32,
+        "wrongErrorSite": 16,
+        "wrongRuns": 16,
+        "wrongUncertainty": 8
+      }
+    },
+    "withheldOnH11Transition": [
+      {
+        "name": "closed/high-bg-rising-smb/bolus-error/first/60",
+        "unverified": false
+      },
+      {
+        "name": "closed/high-bg-rising-smb/bolus-uncertain/first/60",
+        "unverified": true
+      },
+      {
+        "name": "closed/post-meal-cob-active/bolus-error/first/60",
+        "unverified": false
+      },
+      {
+        "name": "closed/post-meal-cob-active/bolus-uncertain/first/60",
+        "unverified": true
+      },
+      {
+        "name": "closed/override-active/bolus-error/first/60",
+        "unverified": false
+      },
+      {
+        "name": "closed/override-active/bolus-uncertain/first/60",
+        "unverified": true
+      },
+      {
+        "name": "closed/dynamic-isf-logarithmic/bolus-error/first/60",
+        "unverified": false
+      },
+      {
+        "name": "closed/dynamic-isf-logarithmic/bolus-uncertain/first/60",
+        "unverified": true
+      },
+      {
+        "name": "closed/dynamic-isf-sigmoid/bolus-error/first/60",
+        "unverified": false
+      },
+      {
+        "name": "closed/dynamic-isf-sigmoid/bolus-uncertain/first/60",
+        "unverified": true
+      },
+      {
+        "name": "closed/autosens-resistance/bolus-error/first/60",
+        "unverified": false
+      },
+      {
+        "name": "closed/autosens-resistance/bolus-uncertain/first/60",
+        "unverified": true
+      },
+      {
+        "name": "closed/suspend-resume/bolus-error/first/60",
+        "unverified": false
+      },
+      {
+        "name": "closed/suspend-resume/bolus-uncertain/first/60",
+        "unverified": true
+      },
+      {
+        "name": "closed/winter-standard-time/bolus-error/first/60",
+        "unverified": false
+      },
+      {
+        "name": "closed/winter-standard-time/bolus-uncertain/first/60",
+        "unverified": true
+      }
+    ]
+  },
+  "executionDifferences": 0,
+  "previous": "4e437bb8e8ae32f79e571920247b124130a9bc9b",
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

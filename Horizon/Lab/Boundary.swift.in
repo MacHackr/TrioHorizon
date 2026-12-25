@@ -310,8 +310,27 @@ final class Fixture {
                                selected: store.selected, reported: store.reported, ring: color,
                                shown: shown.map(Row.init), loopAge: loopAge, error: lastErrorText,
                                loopStatus: loopStatRecord.loopStatus, effects: effects)
-        // LAB:trace
+        #if TRIO_HORIZON
+        var observed = result
+        observed.trace = await withCheckedContinuation { continuation in
+            // Same queue as the app observer, after the last enqueued frame.
+            DispatchQueue.main.async {
+                let journal = HorizonHistory.session.journal
+                let record = journal.records[0]
+                continuation.resume(returning: [
+                    "run": String(record.id),
+                    "basal": record.basal.rawValue,
+                    "bolus": record.bolus.rawValue,
+                    "outcome": record.outcome.rawValue,
+                    "link": record.link.rawValue,
+                    "saveFailed": String(record.saveFailed)
+                ])
+            }
+        }
+        return observed
+        #else
         return result
+        #endif
     }
 }
 

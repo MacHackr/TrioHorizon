@@ -78,3 +78,7 @@ Mit [frosty.py](Horizon/Lab/frosty.py) die Swift-Quellen des Release-Commits una
 ## 2026-12-25 · Ereignisprotokoll für eine Sitzung
 
 Der [Swift-Kern](Trio/Sources/Horizon/Core) trennt Basal- und Bolus-Rückmeldungen, kann mehrere Beobachtungen einer Sitzung einordnen und behält höchstens zwölf Läufe. Erst ein gültiges Ende erlaubt die Feststellung „kein Aufruf“. Die tatsächliche Abgabe ist im Datenmodell nicht darstellbar. Bei der Verknüpfung gelangen nur Vergleichsergebnisse in den Verlauf. 15 Swift-Tests bestanden mit vollständiger Nebenläufigkeitsprüfung und Warnungen als Fehler, darunter Lücken, Abbruch, Überlauf der Historie und 128 konkurrierende Aufzeichnungskontexte. Noch keine App-Integration.
+
+## 2026-12-25 · H1 · Beobachtung am echten Ausführungspfad
+
+Die nur per TRIO_HORIZON aktivierten Beobachtungspunkte umschließen reguläre Ausführungen. [H1](Horizon/Results/H1.md) ergab in zwei Läufen 96 von 96 korrekt zugeordneten Aufruffragen gegenüber 80 mit den erweiterten Bestandsdaten. Die 102 Fälle pro Variante zeigten keine Abweichung an den verglichenen Ausführungsgrenzen. Beide Schalterstellungen wurden zusätzlich syntaktisch geparst. Keine iOS- oder klinische Prüfung. Die spätere Markierung eines anderen Datensatzes blieb in zwei gezielten Gegenbeispielen unerkannt. Diese Grenze wird gesondert untersucht.

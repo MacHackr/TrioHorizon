@@ -1,0 +1,138 @@
+"""Run H1 on the reference, the disabled build, and the active research code."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import tempfile
+
+from extract import MANAGER, OPEN_APS, run_cases
+from frosty import BASE, BUILD, LAB, ROOT, source
+from matrix import KINDS, challenges, fixture_cases, oracle, primary, score, truth
+
+REPORT = LAB.parent / "Results" / "H1.json"
+
+
+def verify_disabled_source(rel):
+    """The observer may add flag blocks. Reject any other change to the original source."""
+    reconstructed = []
+    inside = False
+    enabled_only = False
+    for line in (ROOT / rel).read_text().splitlines(keepends=True):
+        directive = line.strip()
+        if directive == "#if TRIO_HORIZON":
+            if inside:
+                raise ValueError(f"{rel}: nested feature flag")
+            inside = enabled_only = True
+        elif inside and directive == "#else":
+            enabled_only = False
+        elif inside and directive == "#endif":
+            inside = enabled_only = False
+        elif not enabled_only:
+            reconstructed.append(line)
+    if inside or "".join(reconstructed) != source(rel):
+        raise ValueError(f"{rel}: disabled source differs from {BASE}")
+
+
+def split(row):
+    return {k: v for k, v in row.items() if k != "trace"}, row["trace"]
+
+
+def normalized(values):
+    # The driver double names the specific generic error it injects.
+    # The observer intentionally makes no claim about the cause of an arbitrary thrown error.
+    return tuple("error" if v == "communication" else v for v in values)
+
+
+def answers(row):
+    return tuple(None if row[k] in ("unknown", "pending") else row[k] for k in KINDS)
+
+
+def score_pair(results, replies):
+    # "communication" is the test driver's generic failure category for this matrix.
+    return score(results, [tuple("communication" if x == "error" else x for x in pair) for pair in replies])
+
+
+def check_io(case, old, control, research, index):
+    ordinary, trace = split(research)
+    label = case["name"]
+    if old != control or ordinary != split(old)[0]:
+        raise RuntimeError(f"{label}: different execution at driver, storage or finalization boundary")
+    if int(trace["run"]) != index or trace["outcome"] in ("inProgress", "incomplete"):
+        raise RuntimeError(f"{label}: missing or crossed trace {trace}")
+    if not old.get("selected"):
+        link = "notRead"
+    elif case["condition"] == "missing-id":
+        link = "missing"
+    else:
+        link = "same" if old["selected"] == "new" else "different"
+    if trace["link"] != link or (trace["saveFailed"] == "true") != (case["condition"] == "save-fails"):
+        raise RuntimeError(f"{label}: row identity or store indication incorrect")
+    return trace
+
+
+def analyze(cases, results, observations):
+    baseline, extended = (oracle(cases, results, extra) for extra in (False, True))
+    actual = [answers(rec) for rec in observations]
+    scores = {
+        "status": score(results, baseline),
+        "extended": score(results, extended),
+        "horizon": score_pair(results, actual),
+    }
+    details = []
+    for case, row, trace, a, b, c in zip(cases, results, observations, baseline, extended, actual, strict=True):
+        details.append(dict(
+            case=case, truth=normalized(truth(row)), status=normalized(a), extended=normalized(b), horizon=c,
+            ring=row["ring"], visibleRow=(row.get("shown") or {}).get("key"),
+            loopAge=row.get("loopAge"), failure="error" in row, outcome=trace["outcome"], link=trace["link"],
+            saveFailed=trace["saveFailed"] == "true", selected=row.get("selected"), reported=row.get("reported")
+        ))
+    if scores["horizon"]["wrong"]:
+        raise RuntimeError("Horizon misattributed a result")
+    return dict(scores=scores, cases=details)
+
+
+def evaluate():
+    for path in (MANAGER, OPEN_APS):
+        verify_disabled_source(path)
+    groups = {"primary": primary(), "edges": list(challenges()), "shapes": list(fixture_cases())}
+    cases = [c for group in groups.values() for c in group]
+    if [len(g) for g in groups.values()] != [48, 40, 14]:
+        raise RuntimeError("unplanned matrix change")
+    BUILD.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
+        base = run_cases(Path(tmp), cases)
+        control = run_cases(Path(tmp), cases, release=False)
+        research = run_cases(Path(tmp), cases, release=False, enabled=True)
+    receipts = [check_io(*args, i) for i, args in enumerate(zip(cases, base, control, research, strict=True), 1)]
+    report = {"reference": BASE, "pairedRuns": len(cases), "executionDifferences": 0}
+    start = 0
+    for key, tests in groups.items():
+        end = start + len(tests)
+        group = analyze(tests, base[start:end], receipts[start:end])
+        if key != "primary":
+            # The supplementary series aren't balanced experiments in distinguishability.
+            group["scores"] = {"horizon": group["scores"]["horizon"]}
+            for row in group["cases"]:
+                del row["status"], row["extended"]
+        report[key] = group
+        start = end
+    scores = report["primary"]["scores"]
+    if scores["horizon"]["correct"] <= scores["extended"]["correct"]:
+        raise RuntimeError("no technical advantage over the existing-data alternative")
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="refresh the Horizon report after review")
+    args = parser.parse_args()
+    report = evaluate()
+    if args.write:
+        REPORT.parent.mkdir(parents=True, exist_ok=True)
+        REPORT.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    if json.loads(json.dumps(report)) != json.loads(REPORT.read_text()):
+        raise SystemExit("H1 differs from the checked-in report")
+    print(f"{report['pairedRuns']} matched executions per build. No differences at the observed boundaries.")
+    for key, stats in report["primary"]["scores"].items():
+        print(key, stats)
+    print("Link status in challenges:", dict(Counter(c["link"] for c in report["edges"]["cases"])))

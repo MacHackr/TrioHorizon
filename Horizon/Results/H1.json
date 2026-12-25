@@ -1,0 +1,3201 @@
+{
+  "edges": {
+    "cases": [
+      {
+        "case": {
+          "condition": "no-row",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/no-row/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": null,
+        "outcome": "preparationFailed",
+        "reported": null,
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "no-row",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/no-row/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 300,
+        "outcome": "preparationFailed",
+        "reported": null,
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "fetch-fails",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/fetch-fails/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": null,
+        "outcome": "preparationFailed",
+        "reported": null,
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "fetch-fails",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/fetch-fails/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 300,
+        "outcome": "preparationFailed",
+        "reported": null,
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "read-fails",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/read-fails/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": null,
+        "outcome": "preparationFailed",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "read-fails",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/read-fails/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 300,
+        "outcome": "preparationFailed",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "save-fails",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/save-fails/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": null,
+        "outcome": "preparationFailed",
+        "reported": null,
+        "ring": "secondary",
+        "saveFailed": true,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "save-fails",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/save-fails/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "different",
+        "loopAge": 60,
+        "outcome": "noCommand",
+        "reported": "old",
+        "ring": "loopGreen",
+        "saveFailed": true,
+        "selected": "old",
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "foreign-row",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/foreign-row/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "different",
+        "loopAge": 60,
+        "outcome": "noCommand",
+        "reported": "other",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "other",
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "other"
+      },
+      {
+        "case": {
+          "condition": "foreign-row",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/foreign-row/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "different",
+        "loopAge": 60,
+        "outcome": "noCommand",
+        "reported": "other",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "other",
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "other"
+      },
+      {
+        "case": {
+          "condition": "late-row",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/late-row/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "other",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "other"
+      },
+      {
+        "case": {
+          "condition": "late-row",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/late-row/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "other",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "other"
+      },
+      {
+        "case": {
+          "condition": "pump-gone",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/pump-gone/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": null,
+        "outcome": "preparationFailed",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "pump-gone",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/pump-gone/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 300,
+        "outcome": "preparationFailed",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "missing-id",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/missing-id/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "missing",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "missing-id",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/missing-id/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "missing",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "calculation-fails",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/calculation-fails/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": null,
+        "outcome": "calculationFailed",
+        "reported": null,
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "calculation-fails",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/calculation-fails/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 300,
+        "outcome": "calculationFailed",
+        "reported": "old",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "invalid-cgm",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/invalid-cgm/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": null,
+        "outcome": "calculationFailed",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "invalid-cgm",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/invalid-cgm/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 300,
+        "outcome": "calculationFailed",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/zero/ok/first/60",
+          "plan": "zero",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/no-duration/ok/first/60",
+          "plan": "no-duration",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "noCommand",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/negative/ok/first/60",
+          "plan": "negative",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "noCommand",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "basalTesting",
+          "name": "basalTesting/zero/ok/first/60",
+          "plan": "zero",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "basalTesting",
+          "name": "basalTesting/basal/ok/first/60",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "basalTesting",
+          "name": "basalTesting/idle/ok/first/60",
+          "plan": "idle",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "noCommand",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "lowGlucoseSuspend",
+          "name": "lowGlucoseSuspend/zero/ok/first/60",
+          "plan": "zero",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "lowGlucoseSuspend",
+          "name": "lowGlucoseSuspend/basal/ok/first/60",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "lowGlucoseSuspend",
+          "name": "lowGlucoseSuspend/idle/ok/first/60",
+          "plan": "idle",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "noCommand",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": -1,
+          "mode": "closed",
+          "name": "closed/basal/ok/first/-1",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": -1,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 299,
+          "mode": "closed",
+          "name": "closed/basal/ok/first/299",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 299,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 300,
+          "mode": "closed",
+          "name": "closed/basal/ok/first/300",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 300,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 301,
+          "mode": "closed",
+          "name": "closed/basal/ok/first/301",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 301,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 330,
+          "mode": "closed",
+          "name": "closed/basal/ok/first/330",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 330,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 331,
+          "mode": "closed",
+          "name": "closed/basal/ok/first/331",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 331,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopYellow",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 630,
+          "mode": "closed",
+          "name": "closed/basal/ok/first/630",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 630,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopYellow",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 631,
+          "mode": "closed",
+          "name": "closed/basal/ok/first/631",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 631,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopRed",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 1801,
+          "mode": "closed",
+          "name": "closed/basal/ok/first/1801",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 1801,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopRed",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 86401,
+          "mode": "closed",
+          "name": "closed/basal/ok/first/86401",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 86401,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopRed",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "device-issue",
+          "elapsed": 60,
+          "mode": "open",
+          "name": "open/idle/device-issue/first/60",
+          "plan": "idle",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "calculationOnly",
+        "reported": null,
+        "ring": "loopRed",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      }
+    ],
+    "scores": {
+      "horizon": {
+        "complete": 40,
+        "correct": 80,
+        "questions": 80,
+        "runs": 40,
+        "unknown": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "executionDifferences": 0,
+  "pairedRuns": 102,
+  "primary": {
+    "cases": [
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/idle/ok/first/60",
+          "plan": "idle",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "noCommand",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "suspended",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/idle/suspended/first/60",
+          "plan": "idle",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "suspended",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "manual",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/idle/manual/first/60",
+          "plan": "idle",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": null,
+        "outcome": "manual",
+        "reported": "new",
+        "ring": "loopManualTemp",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "open",
+          "name": "open/idle/ok/first/60",
+          "plan": "idle",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "calculationOnly",
+        "reported": null,
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/basal/ok/first/60",
+          "plan": "basal",
+          "prior": false
+        },
+        "extended": [
+          "returned",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          "returned",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "suspended",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/basal/suspended/first/60",
+          "plan": "basal",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "suspended",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "manual",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/basal/manual/first/60",
+          "plan": "basal",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": null,
+        "outcome": "manual",
+        "reported": "new",
+        "ring": "loopManualTemp",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "open",
+          "name": "open/basal/ok/first/60",
+          "plan": "basal",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "calculationOnly",
+        "reported": null,
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "basal-error",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/basal/basal-error/first/60",
+          "plan": "basal",
+          "prior": false
+        },
+        "extended": [
+          "error",
+          "notCalled"
+        ],
+        "failure": true,
+        "horizon": [
+          "error",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": null,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "error",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "basal-uncertain",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/basal/basal-uncertain/first/60",
+          "plan": "basal",
+          "prior": false
+        },
+        "extended": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "failure": true,
+        "horizon": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": null,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/bolus/ok/first/60",
+          "plan": "bolus",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "returned"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          "notCalled",
+          "returned"
+        ],
+        "truth": [
+          "notCalled",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "suspended",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/bolus/suspended/first/60",
+          "plan": "bolus",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "suspended",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "manual",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/bolus/manual/first/60",
+          "plan": "bolus",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": null,
+        "outcome": "manual",
+        "reported": "new",
+        "ring": "loopManualTemp",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "open",
+          "name": "open/bolus/ok/first/60",
+          "plan": "bolus",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "calculationOnly",
+        "reported": null,
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "bolus-error",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/bolus/bolus-error/first/60",
+          "plan": "bolus",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "error"
+        ],
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "error"
+        ],
+        "link": "same",
+        "loopAge": null,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "notCalled",
+          "error"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "bolus-uncertain",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/bolus/bolus-uncertain/first/60",
+          "plan": "bolus",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "link": "same",
+        "loopAge": null,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/ok/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "extended": [
+          "returned",
+          "returned"
+        ],
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          "returned",
+          "returned"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "suspended",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/suspended/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "suspended",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "manual",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/manual/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": null,
+        "outcome": "manual",
+        "reported": "new",
+        "ring": "loopManualTemp",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "open",
+          "name": "open/both/ok/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "calculationOnly",
+        "reported": null,
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "basal-error",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/basal-error/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "extended": [
+          null,
+          null
+        ],
+        "failure": true,
+        "horizon": [
+          "error",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": null,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "error",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "basal-uncertain",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/basal-uncertain/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "extended": [
+          null,
+          null
+        ],
+        "failure": true,
+        "horizon": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": null,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "bolus-error",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/bolus-error/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "extended": [
+          null,
+          null
+        ],
+        "failure": true,
+        "horizon": [
+          "returned",
+          "error"
+        ],
+        "link": "same",
+        "loopAge": null,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "bolus-uncertain",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/bolus-uncertain/first/60",
+          "plan": "both",
+          "prior": false
+        },
+        "extended": [
+          null,
+          null
+        ],
+        "failure": true,
+        "horizon": [
+          "returned",
+          "uncertainDelivery"
+        ],
+        "link": "same",
+        "loopAge": null,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "returned",
+          "uncertainDelivery"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/idle/ok/prior/60",
+          "plan": "idle",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "noCommand",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "suspended",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/idle/suspended/prior/60",
+          "plan": "idle",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "suspended",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "manual",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/idle/manual/prior/60",
+          "plan": "idle",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 300,
+        "outcome": "manual",
+        "reported": "new",
+        "ring": "loopManualTemp",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "open",
+          "name": "open/idle/ok/prior/60",
+          "plan": "idle",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "calculationOnly",
+        "reported": null,
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/basal/ok/prior/60",
+          "plan": "basal",
+          "prior": true
+        },
+        "extended": [
+          "returned",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          "returned",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "suspended",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/basal/suspended/prior/60",
+          "plan": "basal",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "suspended",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "manual",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/basal/manual/prior/60",
+          "plan": "basal",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 300,
+        "outcome": "manual",
+        "reported": "new",
+        "ring": "loopManualTemp",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "open",
+          "name": "open/basal/ok/prior/60",
+          "plan": "basal",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "calculationOnly",
+        "reported": null,
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "basal-error",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/basal/basal-error/prior/60",
+          "plan": "basal",
+          "prior": true
+        },
+        "extended": [
+          "error",
+          "notCalled"
+        ],
+        "failure": true,
+        "horizon": [
+          "error",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 300,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "error",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "basal-uncertain",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/basal/basal-uncertain/prior/60",
+          "plan": "basal",
+          "prior": true
+        },
+        "extended": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "failure": true,
+        "horizon": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 300,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/bolus/ok/prior/60",
+          "plan": "bolus",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "returned"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          "notCalled",
+          "returned"
+        ],
+        "truth": [
+          "notCalled",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "suspended",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/bolus/suspended/prior/60",
+          "plan": "bolus",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "suspended",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "manual",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/bolus/manual/prior/60",
+          "plan": "bolus",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 300,
+        "outcome": "manual",
+        "reported": "new",
+        "ring": "loopManualTemp",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "open",
+          "name": "open/bolus/ok/prior/60",
+          "plan": "bolus",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "calculationOnly",
+        "reported": null,
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "bolus-error",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/bolus/bolus-error/prior/60",
+          "plan": "bolus",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "error"
+        ],
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "error"
+        ],
+        "link": "same",
+        "loopAge": 300,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "notCalled",
+          "error"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "bolus-uncertain",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/bolus/bolus-uncertain/prior/60",
+          "plan": "bolus",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "link": "same",
+        "loopAge": 300,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/ok/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "extended": [
+          "returned",
+          "returned"
+        ],
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          "returned",
+          "returned"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "suspended",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/suspended/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "suspended",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "manual",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/manual/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 300,
+        "outcome": "manual",
+        "reported": "new",
+        "ring": "loopManualTemp",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "open",
+          "name": "open/both/ok/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "extended": [
+          "notCalled",
+          "notCalled"
+        ],
+        "failure": false,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": 60,
+        "outcome": "calculationOnly",
+        "reported": null,
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": null,
+        "status": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "basal-error",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/basal-error/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "extended": [
+          null,
+          null
+        ],
+        "failure": true,
+        "horizon": [
+          "error",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 300,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "error",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "basal-uncertain",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/basal-uncertain/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "extended": [
+          null,
+          null
+        ],
+        "failure": true,
+        "horizon": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 300,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "bolus-error",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/bolus-error/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "extended": [
+          null,
+          null
+        ],
+        "failure": true,
+        "horizon": [
+          "returned",
+          "error"
+        ],
+        "link": "same",
+        "loopAge": 300,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ],
+        "visibleRow": "old"
+      },
+      {
+        "case": {
+          "condition": "bolus-uncertain",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "closed/both/bolus-uncertain/prior/60",
+          "plan": "both",
+          "prior": true
+        },
+        "extended": [
+          null,
+          null
+        ],
+        "failure": true,
+        "horizon": [
+          "returned",
+          "uncertainDelivery"
+        ],
+        "link": "same",
+        "loopAge": 300,
+        "outcome": "driverFailed",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "status": [
+          null,
+          null
+        ],
+        "truth": [
+          "returned",
+          "uncertainDelivery"
+        ],
+        "visibleRow": "old"
+      }
+    ],
+    "scores": {
+      "extended": {
+        "complete": 40,
+        "correct": 80,
+        "questions": 96,
+        "runs": 48,
+        "unknown": 16,
+        "wrong": 0
+      },
+      "horizon": {
+        "complete": 48,
+        "correct": 96,
+        "questions": 96,
+        "runs": 48,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": {
+        "complete": 32,
+        "correct": 64,
+        "questions": 96,
+        "runs": 48,
+        "unknown": 32,
+        "wrong": 0
+      }
+    }
+  },
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485",
+  "shapes": {
+    "cases": [
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "low-bg-falling",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "high-bg-rising-smb",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "post-meal-cob-active",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "temp-target-active",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "override-active",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "dynamic-isf-logarithmic",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "dynamic-isf-sigmoid",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "autosens-resistance",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "autosens-sensitivity",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "smb-disabled-temp-only",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "suspend-resume",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "dense-pump-history-24h",
+          "plan": "basal",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "notCalled"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "notCalled"
+        ],
+        "visibleRow": "new"
+      },
+      {
+        "case": {
+          "condition": "invalid-cgm",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "stale-bg-error",
+          "plan": "idle",
+          "prior": false
+        },
+        "failure": true,
+        "horizon": [
+          "notCalled",
+          "notCalled"
+        ],
+        "link": "notRead",
+        "loopAge": null,
+        "outcome": "calculationFailed",
+        "reported": "new",
+        "ring": "secondary",
+        "saveFailed": false,
+        "selected": null,
+        "truth": [
+          "notCalled",
+          "notCalled"
+        ],
+        "visibleRow": null
+      },
+      {
+        "case": {
+          "condition": "ok",
+          "elapsed": 60,
+          "mode": "closed",
+          "name": "winter-standard-time",
+          "plan": "both",
+          "prior": false
+        },
+        "failure": false,
+        "horizon": [
+          "returned",
+          "returned"
+        ],
+        "link": "same",
+        "loopAge": 60,
+        "outcome": "returned",
+        "reported": "new",
+        "ring": "loopGreen",
+        "saveFailed": false,
+        "selected": "new",
+        "truth": [
+          "returned",
+          "returned"
+        ],
+        "visibleRow": "new"
+      }
+    ],
+    "scores": {
+      "horizon": {
+        "complete": 14,
+        "correct": 28,
+        "questions": 28,
+        "runs": 14,
+        "unknown": 0,
+        "wrong": 0
+      }
+    }
+  }
+}

@@ -47,3 +47,15 @@ python3 Horizon/Lab/test_frosty.py
 [Die Fallmatrix](matrix.py) besteht aus 48 Primärfällen (24 Pfade jeweils mit und ohne vorherigen Erfolg). 40 gezielte Stör- und Randfälle und die 14 Planformen werden getrennt geprüft. Unter den künstlichen Annahmen enden die vorigen erfolgreichen Läufe 240 Sekunden vor dem getesteten Laufende, die primäre Ansicht öffnet 60 Sekunden danach. Dieselbe Eingabe lässt sich anhand von `name` reproduzieren. Die einzelnen Fälle sind gleich gewichtet, Ergebnisse stellen keine Inzidenz dar. Die Tests enthalten auch gezielte, im Modell erzeugte Speicherfehler. Sie sind keine Reproduktion eines iOS-Fehlers.
 
 Das Programm schreibt in kein Benutzerprofil und sendet nichts an Geräte oder Server. Der Testprozess verarbeitet ausschließlich die im Quellcode erzeugten Fälle. Die Extraktion prüft den beobachteten Ablauf an der Treibergrenze und gibt keine Auskunft über Thread-Laufzeiten oder ein mögliches Ausbleiben des Rückrufs auf Hardware.
+
+## Paarweiser Vergleich
+
+```bash
+python3 Horizon/Lab/replay.py
+```
+
+Der Befehl erzeugt drei unabhängige Swift-Programme mit denselben Laborgrenzen. Er verarbeitet die Referenz, den aktuellen Stand ohne Schalter und den aktuellen Stand mit `-DTRIO_HORIZON`. Der Beobachter und das Journal stammen direkt aus dem App-Verzeichnis. Für die zwei instrumentierten APS-Dateien muss der Quelltext außerhalb des aktivierten Schalters mit der Referenz übereinstimmen. Änderungen müssen für eine neue Untersuchung bewusst bewertet werden.
+
+Die Prüfung vergleicht jeden einzelnen Testfall einschließlich Aufrufreihenfolge und Argumenten, eingegangenen Fehlern, gespeicherten Markierungen, Ringfarbe, ausgewählter Zeile und Spy-Aufrufen an den Grenzen. Die App- und Betriebssystemwirkung hinter diesen Grenzen ist ungetestet. Verglichen wird auch das maschinenlesbare Ergebnis mit [H1.json](../Results/H1.json). `--write` dient der gezielten Aktualisierung dieser Ergebnisdatei. Die Felder `status`, `extended`, `horizon` und `truth` sind Paare in der Reihenfolge Basal, Bolus. `null` in den Antwortpaaren ist eine Enthaltung. `error` ist ein allgemeiner Rückgabefehler, `uncertainDelivery` die explizite Ungewissheit des Treibers.
+
+In der App ist der Aufzeichnungspfad nur im Forschungsbuild aktiv. Der Schalter ist für die iOS-Simulation vorgesehen. Es wird keine Zielkonfiguration im Xcode-Projekt geändert.

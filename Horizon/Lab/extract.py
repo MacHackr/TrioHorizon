@@ -8,6 +8,7 @@ from frosty import BASE, LAB, ROOT, source
 MANAGER = "Trio/Sources/APS/APSManager.swift"
 OPEN_APS = "Trio/Sources/APS/OpenAPS/OpenAPS.swift"
 RING = "Trio/Sources/Modules/Home/View/Header/LoopView.swift"
+APP = ROOT / "Trio/Sources/Horizon"
 
 
 def between(text, begin, end):
@@ -41,7 +42,6 @@ def assemble(release=True):
         "finalize": member(aps, "private func finalizeLoop("),
         "enact": between(aps, "private func enactDetermination()", "    private func roundDouble("),
         "loop": between(aps, "var loopStatRecord = LoopStats(", "            // End the background task"),
-        "trace": "",
     }
     template = (LAB / "Boundary.swift.in").read_text()
     for name, body in code.items():
@@ -54,12 +54,17 @@ def assemble(release=True):
     return template
 
 
-def run_cases(work: Path, cases, release=True):
-    label = "Frosty" if release else "Horizon"
+def run_cases(work: Path, cases, release=True, enabled=False):
+    if enabled and release:
+        raise ValueError("the reference has no recorder")
+    label = "Frosty" if release else ("Horizon" if enabled else "Control")
     program = work / (label + ".swift")
     program.write_text(assemble(release))
     binary = work / label
-    subprocess.run(["swiftc", "-swift-version", "5", "-parse-as-library", program, "-o", binary], check=True)
+    flags = ["-DTRIO_HORIZON"] if enabled else []
+    files = [] if release else [*sorted((APP / "Core").glob("*.swift")), APP / "HorizonMonitor.swift"]
+    subprocess.run(["swiftc", "-swift-version", "5", "-parse-as-library", "-warnings-as-errors",
+                    *flags, *files, program, "-o", binary], check=True)
     data = subprocess.check_output([binary], input=json.dumps(cases), text=True)
     results = json.loads(data)
     if len(cases) != len(results):

@@ -399,7 +399,16 @@ final class BaseAPSManager: APSManager, Injectable {
             )
 
             do {
+                #if TRIO_HORIZON
+                    let enacted = try await HorizonMonitor.recorder.observe(
+                        at: loopStartDate,
+                        uncertain: HorizonMonitor.uncertain
+                    ) {
+                        try await self.executeLoop(loopStatRecord: &loopStatRecord)
+                    }
+                #else
                 let enacted = try await executeLoop(loopStatRecord: &loopStatRecord)
+                #endif
                 requestNightscoutUpload(
                     [.carbs, .pumpHistory, .overrides, .tempTargets, .profiles],
                     source: "APSManager"
@@ -424,6 +433,9 @@ final class BaseAPSManager: APSManager, Injectable {
     /// Returns whether the determination was enacted.
     private func executeLoop(loopStatRecord: inout LoopStats) async throws -> Bool {
         try await determineBasal()
+        #if TRIO_HORIZON
+            HorizonRun.current?.note(.calculationReady)
+        #endif
 
         // Closed loop: also enact the determination.
         var enacted = false
@@ -840,6 +852,9 @@ final class BaseAPSManager: APSManager, Injectable {
 
     /// Returns false when the determination is skipped because the pump is suspended.
     private func enactDetermination() async throws -> Bool {
+        #if TRIO_HORIZON
+            HorizonRun.current?.note(.automatic)
+        #endif
         guard let determinationID = try await determinationStorage
             .fetchLastDeterminationObjectID(predicate: NSPredicate.predicateFor30MinAgoForDetermination).first
         else {
@@ -851,12 +866,18 @@ final class BaseAPSManager: APSManager, Injectable {
         }
 
         if pump.status.pumpStatus.suspended {
+            #if TRIO_HORIZON
+                HorizonRun.current?.note(.suspended)
+            #endif
             info(.loop, "Determination not enacted: pump suspended")
             return false
         }
 
         // Unable to do temp basal during manual temp basal 😁
         if isManualTempBasal {
+            #if TRIO_HORIZON
+                HorizonRun.current?.note(.manual)
+            #endif
             throw APSError.manualBasalTemp(message: "Loop not possible during the manual basal temp")
         }
 
@@ -880,9 +901,15 @@ final class BaseAPSManager: APSManager, Injectable {
     {
         let context = CoreDataStack.shared.newTaskContext()
         context.name = "setValues"
+        #if TRIO_HORIZON
+            let observation = HorizonRun.current
+        #endif
         return try await context.perform {
             do {
                 let determination = try context.existingObject(with: determinationID) as? OrefDetermination
+                #if TRIO_HORIZON
+                    observation?.selected(determination?.id)
+                #endif
 
                 let rate = determination?.rate
                 let duration = determination?.duration.flatMap { TimeInterval(truncating: $0) * 60 }
@@ -902,11 +929,23 @@ final class BaseAPSManager: APSManager, Injectable {
         if pump.roundToSupportedBasalRate(unitsPerHour: unitsPerHour) != unitsPerHour {
             debug(.pump, "Temp basal \(unitsPerHour) U/h is not on the pump's rate table")
         }
+        #if TRIO_HORIZON
+            HorizonRun.current?.note(.calling(.basal))
+        #endif
         try await pump.enactTempBasal(unitsPerHour: unitsPerHour, for: duration)
+        #if TRIO_HORIZON
+            HorizonRun.current?.note(.returned(.basal))
+        #endif
     }
 
     private func performBolus(pump: PumpManager, smbToDeliver: NSDecimalNumber) async throws {
+        #if TRIO_HORIZON
+            HorizonRun.current?.note(.calling(.bolus))
+        #endif
         try await pump.enactBolus(units: smbToDeliver.decimalValue.nearestDouble, automatic: true)
+        #if TRIO_HORIZON
+            HorizonRun.current?.note(.returned(.bolus))
+        #endif
         bolusProgress.send(0)
     }
 

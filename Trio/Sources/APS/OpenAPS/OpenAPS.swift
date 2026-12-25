@@ -33,9 +33,15 @@ final class OpenAPS {
 
     // Use the helper function for cleaner code
     func processDetermination(_ determination: Determination, on context: NSManagedObjectContext) async {
+        #if TRIO_HORIZON
+            let observation = HorizonRun.current
+        #endif
         await context.perform {
             let newOrefDetermination = OrefDetermination(context: context)
             newOrefDetermination.id = UUID()
+            #if TRIO_HORIZON
+                observation?.created(newOrefDetermination.id)
+            #endif
             newOrefDetermination.insulinSensitivity = self.decimalToNSDecimalNumber(determination.isf)
             newOrefDetermination.currentTarget = self.decimalToNSDecimalNumber(determination.current_target)
             newOrefDetermination.eventualBG = determination.eventualBG.map(NSDecimalNumber.init)
@@ -85,11 +91,17 @@ final class OpenAPS {
     }
 
     func attemptToSaveContext(on context: NSManagedObjectContext) async {
+        #if TRIO_HORIZON
+            let observation = HorizonRun.current
+        #endif
         await context.perform {
             do {
                 guard context.hasChanges else { return }
                 try context.save()
             } catch {
+                #if TRIO_HORIZON
+                    observation?.note(.saveFailed)
+                #endif
                 warning(.storage, "Saving the determination failed", error: error)
             }
         }

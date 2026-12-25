@@ -118,3 +118,7 @@ Neuer Sitzungsbereich für den letzten ausdrücklich ungewissen Treiberfehler un
 ## 2026-12-25 · H5 · Verbundener Replay mit unveränderter Swift-Pipeline
 
 [14 Release-Szenarien](Horizon/Results/H5.md) über die echte Laufzeitberechnung, Validierung und die Swift-Ausführungsausschnitte bis zum Treiberdouble verbunden. Zweimal 70 Eingaben und 100 geprüfte Aufrufe je Fassung ohne Abweichung an den modellierten Grenzen. Im Teilvergleich 112 von 112 für Horizon und die erweiterte Auswertung mit vollständig zugeordneter Infozeile. Der Fall alter Glukosedaten legt anders als der vereinfachte H1-Abbruch keine neue Zeile an. Mit Vorgeschichte markiert das Modell die frühere Zeile um. H1 und die 14 Planformen zusätzlich reproduziert. Reale Geräte und klinische Wirkung ungetestet.
+
+## 2026-12-25 · Reproduzierbare Daten für die Abschlusswebsite
+
+[Zehn synthetische Abläufe](Horizon/Site/README.md) mit denselben Swift-Typen und deutschen Texten wie im Simulator erzeugt. Sieben Endzustände gegen H1 und H2 einschließlich der Zuordnung geprüft. Drei weitere Lehrbeispiele für fehlende Antwort, Lücke und separates Signal. Die lokale Webdatei enthält alle 48 primären Fälle sowie Vergleichszähler ohne Dosierungswerte. Zweimal identischer Export unter Swift 6, JavaScript-Syntaxprüfung bestanden. Gestaltung und Interaktion folgen.

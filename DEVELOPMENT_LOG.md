@@ -336,3 +336,11 @@ Der [Versuchsplan](Horizon/Research/NEGATIVE_EVIDENCE.md) präzisiert die Grenze
 ## 2026-12-25 · Historische Kontrollen für H10 bis H12 eingefroren
 
 Die erste Zweigkontrolle und die zusätzliche Kontrolle im Fehlerrückruf werden wie die früheren Varianten aus den archivierten Git-Objekten aufgebaut. Die Arbeitsfassung lässt sich dadurch verbessern, ohne die Kontrollversuche umzudeuten. Die [Laboranleitung](Horizon/Lab/README.md) nennt die jeweiligen Commits. Die Python-Aufrufe für H10, H11 und H12 bestanden erneut, einschließlich H5 mit der echten Szenarioberechnung. Sämtliche Ergebnisdateien blieben unverändert. Die unvollständigen H14-Labordateien gehören zum nächsten Schritt.
+
+## 2026-12-25 · H14 · Übersprungene Zweige positiv belegen
+
+[Prüfergebnis](Horizon/Results/H14.md) und [Entscheidung](Horizon/Research/DECISIONS.md). Dreizustandsbeleg direkt aus den beiden Entscheidungen. Eine fehlende Meldung ersetzt keine ausdrückliche Angabe „übersprungen“. Beide Quelltextfassungen im Ausführungsabschnitt werden gegen den Release geprüft. Vier Kontrolltests einschließlich sechs absichtlich abweichender Quelltexte bestanden. Die neue Schutzprüfung gehört zu `--quick`. Ein Prüfaufruf in Xcode ist damit nicht verbunden.
+
+H1 und H5 mit 1.396 und 5.550 Varianten ausgeführt. Die Testzahlen aus den Aufrufantworten getrennt nachgerechnet. 1.144 und 4.764 Verlustfälle an den untersuchten Stellen, alle Antworten offen, kein falscher Ausschluss. In den H12-Teilmengen mit völlig verdecktem Aufruf gingen damit auch 12 bzw. 58 richtige Antworten verloren. Ein absichtlich falscher Beleg zum Überspringen täuschte den Beobachter in 12 von 28 bzw. 58 von 100 Varianten. Die Vertauschungsfehler aus H12 bleiben reproduzierbar.
+
+44 Swift-Tests, drei Prüfungen der Versuchsabdeckung und die acht Gruppen mit Schnell-, Browser- und Verweisprüfung bestanden. H1, H4, H5, H6, H8 und H13 nach der Umstellung unverändert reproduziert. Xcode nicht vorhanden. Keine Aussage über die Ausfallwahrscheinlichkeit. Die Abschlussverarbeitung und die Beobachtung der Datensatzauswahl sind in dieser Auslassungsreihe als intakt vorausgesetzt.

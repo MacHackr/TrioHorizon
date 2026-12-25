@@ -1,0 +1,560 @@
+{
+  "H1": {
+    "active": 1396,
+    "controls": 48,
+    "counterexamples": [
+      {
+        "defects": [
+          "basal.returned",
+          "bolus.calling",
+          "bolus.branch",
+          "swapped"
+        ],
+        "group": "swapped",
+        "name": "closed/both/bolus-error/first/60",
+        "response": [
+          "error",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "defects": [
+          "basal.returned",
+          "bolus.calling",
+          "bolus.branch",
+          "swapped"
+        ],
+        "group": "swapped",
+        "name": "closed/both/bolus-uncertain/first/60",
+        "response": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "defects": [
+          "basal.falseSkip",
+          "basal.calling",
+          "basal.returned"
+        ],
+        "group": "falseSkip",
+        "name": "closed/basal/ok/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "defects": [
+          "bolus.falseSkip",
+          "bolus.calling",
+          "bolus.returned"
+        ],
+        "group": "falseSkip",
+        "name": "closed/bolus/ok/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "returned"
+        ]
+      },
+      {
+        "defects": [
+          "basal.falseSkip",
+          "basal.calling",
+          "basal.returned"
+        ],
+        "group": "falseSkip",
+        "name": "closed/both/ok/first/60",
+        "response": [
+          "notCalled",
+          "returned"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "defects": [
+          "bolus.falseSkip",
+          "bolus.calling",
+          "bolus.returned"
+        ],
+        "group": "falseSkip",
+        "name": "closed/both/ok/first/60",
+        "response": [
+          "returned",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "defects": [
+          "basal.falseSkip",
+          "basal.calling",
+          "basal.returned"
+        ],
+        "group": "falseSkip",
+        "name": "closed/both/bolus-error/first/60",
+        "response": [
+          "notCalled",
+          "error"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "defects": [
+          "basal.falseSkip",
+          "basal.calling",
+          "basal.returned"
+        ],
+        "group": "falseSkip",
+        "name": "closed/both/bolus-uncertain/first/60",
+        "response": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "truth": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      }
+    ],
+    "groups": {
+      "absent": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 88,
+        "questions": 352,
+        "runs": 176,
+        "unknown": 352,
+        "unverified": 88,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "before": {
+        "complete": 24,
+        "correct": 48,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 0,
+        "questions": 48,
+        "runs": 24,
+        "unknown": 0,
+        "unverified": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "complete": {
+        "complete": 24,
+        "correct": 48,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 8,
+        "questions": 48,
+        "runs": 24,
+        "unknown": 0,
+        "unverified": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "falseSkip": {
+        "complete": 0,
+        "correct": 12,
+        "falseNotCalled": 12,
+        "incomingUncertainty": 10,
+        "questions": 56,
+        "runs": 28,
+        "unknown": 32,
+        "unverified": 8,
+        "wrong": 12,
+        "wrongErrorSite": 0,
+        "wrongRuns": 12,
+        "wrongUncertainty": 0
+      },
+      "hiddenCall": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 28,
+        "questions": 180,
+        "runs": 90,
+        "unknown": 180,
+        "unverified": 28,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "noRecord": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 192,
+        "questions": 1168,
+        "runs": 584,
+        "unknown": 1168,
+        "unverified": 192,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "noSkip": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 16,
+        "questions": 140,
+        "runs": 70,
+        "unknown": 140,
+        "unverified": 16,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "partial": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 52,
+        "questions": 448,
+        "runs": 224,
+        "unknown": 448,
+        "unverified": 52,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "swapped": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 4,
+        "incomingUncertainty": 88,
+        "questions": 352,
+        "runs": 176,
+        "unknown": 344,
+        "unverified": 86,
+        "wrong": 8,
+        "wrongErrorSite": 4,
+        "wrongRuns": 4,
+        "wrongUncertainty": 2
+      }
+    },
+    "omissions": {
+      "complete": 0,
+      "correct": 0,
+      "falseNotCalled": 0,
+      "incomingUncertainty": 376,
+      "questions": 2288,
+      "runs": 1144,
+      "unknown": 2288,
+      "unverified": 376,
+      "wrong": 0,
+      "wrongErrorSite": 0,
+      "wrongRuns": 0,
+      "wrongUncertainty": 0
+    }
+  },
+  "H5": {
+    "active": 5550,
+    "controls": 70,
+    "counterexamples": [
+      {
+        "defects": [
+          "basal.returned",
+          "bolus.calling",
+          "bolus.branch",
+          "swapped"
+        ],
+        "group": "swapped",
+        "name": "closed/high-bg-rising-smb/bolus-error/first/60",
+        "response": [
+          "error",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "defects": [
+          "basal.returned",
+          "bolus.calling",
+          "bolus.branch",
+          "swapped"
+        ],
+        "group": "swapped",
+        "name": "closed/high-bg-rising-smb/bolus-uncertain/first/60",
+        "response": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "defects": [
+          "basal.falseSkip",
+          "basal.calling",
+          "basal.returned"
+        ],
+        "group": "falseSkip",
+        "name": "closed/low-bg-falling/ok/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "defects": [
+          "basal.falseSkip",
+          "basal.calling",
+          "basal.returned"
+        ],
+        "group": "falseSkip",
+        "name": "closed/high-bg-rising-smb/ok/first/60",
+        "response": [
+          "notCalled",
+          "returned"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "defects": [
+          "bolus.falseSkip",
+          "bolus.calling",
+          "bolus.returned"
+        ],
+        "group": "falseSkip",
+        "name": "closed/high-bg-rising-smb/ok/first/60",
+        "response": [
+          "returned",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "defects": [
+          "basal.falseSkip",
+          "basal.calling",
+          "basal.returned"
+        ],
+        "group": "falseSkip",
+        "name": "closed/high-bg-rising-smb/bolus-error/first/60",
+        "response": [
+          "notCalled",
+          "error"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "defects": [
+          "basal.falseSkip",
+          "basal.calling",
+          "basal.returned"
+        ],
+        "group": "falseSkip",
+        "name": "closed/high-bg-rising-smb/bolus-uncertain/first/60",
+        "response": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "truth": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      }
+    ],
+    "groups": {
+      "absent": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 308,
+        "questions": 1232,
+        "runs": 616,
+        "unknown": 1232,
+        "unverified": 308,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "before": {
+        "complete": 2,
+        "correct": 4,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 0,
+        "questions": 4,
+        "runs": 2,
+        "unknown": 0,
+        "unverified": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "complete": {
+        "complete": 68,
+        "correct": 136,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 21,
+        "questions": 136,
+        "runs": 68,
+        "unknown": 0,
+        "unverified": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "falseSkip": {
+        "complete": 0,
+        "correct": 58,
+        "falseNotCalled": 58,
+        "incomingUncertainty": 29,
+        "questions": 200,
+        "runs": 100,
+        "unknown": 84,
+        "unverified": 21,
+        "wrong": 58,
+        "wrongErrorSite": 0,
+        "wrongRuns": 58,
+        "wrongUncertainty": 0
+      },
+      "hiddenCall": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 101,
+        "questions": 904,
+        "runs": 452,
+        "unknown": 904,
+        "unverified": 101,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "noRecord": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 616,
+        "questions": 4832,
+        "runs": 2416,
+        "unknown": 4832,
+        "unverified": 616,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "noSkip": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 0,
+        "questions": 160,
+        "runs": 80,
+        "unknown": 160,
+        "unverified": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "partial": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 186,
+        "questions": 2400,
+        "runs": 1200,
+        "unknown": 2400,
+        "unverified": 186,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "swapped": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 16,
+        "incomingUncertainty": 308,
+        "questions": 1232,
+        "runs": 616,
+        "unknown": 1200,
+        "unverified": 300,
+        "wrong": 32,
+        "wrongErrorSite": 16,
+        "wrongRuns": 16,
+        "wrongUncertainty": 8
+      }
+    },
+    "omissions": {
+      "complete": 0,
+      "correct": 0,
+      "falseNotCalled": 0,
+      "incomingUncertainty": 1211,
+      "questions": 9528,
+      "runs": 4764,
+      "unknown": 9528,
+      "unverified": 1211,
+      "wrong": 0,
+      "wrongErrorSite": 0,
+      "wrongRuns": 0,
+      "wrongUncertainty": 0
+    }
+  },
+  "executionDifferences": 0,
+  "previous": "509db83cbc0070f1ceeefd0ad91116f79609c2f5",
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

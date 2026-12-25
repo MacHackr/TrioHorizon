@@ -895,28 +895,40 @@ final class BaseAPSManager: APSManager, Injectable {
 
         let (rateDecimal, durationInSeconds, smbToDeliver) = try await setValues(determinationID: determinationID)
         #if TRIO_HORIZON
-            // A second observation site records only which branches ran. It does not evaluate dosing conditions.
-            let horizon = HorizonRun.current
-            var entered = HorizonInvocations()
-            defer { horizon?.recordBranches(entered) }
-        #endif
+        // Both decisions below must match the release, checked by Horizon/Lab/branch_source.py.
+        let horizon = HorizonRun.current
+        var entered = HorizonBranches()
+        defer { horizon?.recordBranches(entered) }
 
         if let rate = rateDecimal, let duration = durationInSeconds {
-            #if TRIO_HORIZON
-                entered.basal = true
-            #endif
+            entered.basal = true
+            try await performBasal(pump: pump, rate: rate, duration: duration)
+            info(.loop, "Temp basal enacted: \(rate) U/h for \(Int(duration / 60)) min")
+        } else {
+            entered.basal = false
+        }
+
+        // only perform a bolus if smbToDeliver is > 0
+        if let smb = smbToDeliver, smb.compare(NSDecimalNumber(value: 0)) == .orderedDescending {
+            entered.bolus = true
+            try await performBolus(pump: pump, smbToDeliver: smb)
+            info(.loop, "SMB enacted: \(smb) U")
+        } else {
+            entered.bolus = false
+        }
+        #else
+
+        if let rate = rateDecimal, let duration = durationInSeconds {
             try await performBasal(pump: pump, rate: rate, duration: duration)
             info(.loop, "Temp basal enacted: \(rate) U/h for \(Int(duration / 60)) min")
         }
 
         // only perform a bolus if smbToDeliver is > 0
         if let smb = smbToDeliver, smb.compare(NSDecimalNumber(value: 0)) == .orderedDescending {
-            #if TRIO_HORIZON
-                entered.bolus = true
-            #endif
             try await performBolus(pump: pump, smbToDeliver: smb)
             info(.loop, "SMB enacted: \(smb) U")
         }
+        #endif
         return true
     }
 

@@ -27,6 +27,13 @@ struct HorizonInvocations: Equatable, Sendable {
     var bolus = false
 }
 
+/// A negative decision needs an explicit observation in the other arm.
+/// nil means no observation, including the unreachable step after a basal error.
+struct HorizonBranches: Equatable, Sendable {
+    var basal: Bool?
+    var bolus: Bool?
+}
+
 final class HorizonRun: @unchecked Sendable {
     @TaskLocal static var current: HorizonRun?
     @TaskLocal static var reporting: HorizonRun?
@@ -36,7 +43,7 @@ final class HorizonRun: @unchecked Sendable {
     private let lock = NSLock()
     private var next = 0
     private var observed = HorizonInvocations()
-    private var branches: HorizonInvocations?
+    private var branches: HorizonBranches?
     private var repeatedBranches = false
     private var failureSite: HorizonCommand?
     private var repeatedFailure = false
@@ -67,7 +74,7 @@ final class HorizonRun: @unchecked Sendable {
     }
 
     /// Captured by the caller's defer on both normal and throwing exits.
-    func recordBranches(_ value: HorizonInvocations) {
+    func recordBranches(_ value: HorizonBranches) {
         lock.withLock {
             if branches != nil { repeatedBranches = true }
             branches = value
@@ -96,7 +103,12 @@ final class HorizonRun: @unchecked Sendable {
             guard let branches else {
                 return terminal != .finished(enacted: true) && observed == HorizonInvocations()
             }
-            return !repeatedBranches && branches == observed
+            guard !repeatedBranches, branches.basal == observed.basal else { return false }
+            if failureSite == .basal {
+                // A throwing first call exits before the second decision.
+                return branches.bolus == nil && !observed.bolus
+            }
+            return branches.bolus == observed.bolus
         }
         if !agrees { note(.unconfirmedCalls) }
         // Even after invalidation an uncertainty signal must survive without attribution.

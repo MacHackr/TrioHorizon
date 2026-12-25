@@ -3,6 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from branch_source import check_active
 from extract import APP, MANAGER, OPEN_APS
 from frosty import BASE, BUILD, ROOT, git
 from replay import DEVICE, STATUS_VIEW, verify_disabled_source
@@ -30,6 +31,7 @@ def revision():
         raise RuntimeError("unreviewed changes to release inputs: " + ", ".join(sorted(unexpected)))
     for path in ORIGINAL:
         verify_disabled_source(path)
+    check_active((ROOT / MANAGER).read_bytes())
     if (ROOT / "Horizon/Sources/HorizonCore").resolve() != APP / "Core":
         raise RuntimeError("Swift package does not use the app's research files")
     for path in additions:
@@ -68,5 +70,5 @@ def compile_guard(additions):
 
 if __name__ == "__main__":
     compile_guard(revision())
-    print("Release inputs, four disabled files, simulator syntax and six isolated guard checks passed.")
+    print("Release inputs, four disabled files, active branch sources, syntax and six isolated guard checks passed.")
     print("No iOS SDK or whole-app build is exercised by these checks.")

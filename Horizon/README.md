@@ -51,8 +51,9 @@ Gezählt sind eindeutige richtige Antworten. In diesen Vergleichen blieben die �
 | [H9 · Vorhandene Diagnosedaten](Results/H9.md) | Drei Meldungsarten reichen in einem Modell mit höchstens einer fehlenden oder zusätzlichen Zeile. Bei beidem zugleich bleiben Fragen offen. |
 | [H10 · Ausfall vor Nummerierung](Results/H10.md) | Zweig und beobachteter Aufruf werden abgeglichen. Gemeinsamer Verlust bleibt möglich. |
 | [H11 · Mehrere Erklärungen](Results/H11.md) | Zwei Schlussregeln auf 192 Beobachtungen geprüft. Ein verborgenes Ereignis kann den Fehlerort verändern. |
-| [H12 · Direkter Fehlerbeleg](Results/H12.md) | Keine falschen Fehlerorte unter den geprüften Auslassungen. In 14 von 90 gezielt gestörten H1-Läufen übersah die neue Fassung dennoch Aufrufe. Falsche Belege können täuschen. |
+| [H12 · Direkter Fehlerbeleg](Results/H12.md) | Keine falschen Fehlerorte unter den geprüften Auslassungen. In 14 von 90 gezielt gestörten H1-Läufen übersah die damalige Fassung dennoch Aufrufe. Falsche Belege können täuschen. |
 | [H13 · Benachrichtigungsplanung](Results/H13.md) | Zwei verschiedene Fehler können dieselbe Alarmkennung tragen. In 36 von 160 gezielt konstruierten Paaren gab es für die zweite Anforderung keinen neuen Planungsaufruf. Weder Zustellung noch Wahrnehmung geprüft. |
+| [H14 · Überspringen belegen](Results/H14.md) | Im selben H1-Versuch mit 90 verdeckten Aufrufen zog die nächste Fassung alle 180 Antworten zurück. Kein falscher Ausschluss in dieser Gruppe. Eine erfundene Negativmeldung kann weiterhin täuschen. |
 
 Die Messreihen überschneiden sich. Fallzahlen nicht addieren und keine Häufigkeiten im Alltag ableiten. Die Berichte verlinken Daten und Programme. Ältere negative Befunde bleiben in der Entwicklungshistorie nachvollziehbar.
 

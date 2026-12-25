@@ -24,7 +24,7 @@ struct HorizonRecorderTests {
             HorizonRun.current?.note(.automatic)
             await Task.yield()
             HorizonRun.current?.selected(id)
-            HorizonRun.current?.recordBranches(.init())
+            HorizonRun.current?.recordBranches(.init(basal: false, bolus: false))
             return true
         }
         #expect(value)
@@ -83,7 +83,7 @@ struct HorizonRecorderTests {
                         HorizonRun.current?.note(.calculationReady)
                         HorizonRun.current?.note(.automatic)
                         HorizonRun.current?.selected(index.isMultiple(of: 2) ? id : UUID())
-                        HorizonRun.current?.recordBranches(.init())
+                        HorizonRun.current?.recordBranches(.init(basal: false, bolus: false))
                         return true
                     }
                 }
@@ -112,7 +112,9 @@ struct HorizonRecorderTests {
         let paths = [HorizonInvocations(), HorizonInvocations(basal: true),
                      HorizonInvocations(bolus: true), HorizonInvocations(basal: true, bolus: true)]
         for observed in paths {
-            for reported in paths.map(Optional.some) + [nil] {
+            let marks: [Bool?] = [nil, false, true]
+            let decisions = marks.flatMap { first in marks.map { HorizonBranches(basal: first, bolus: $0) } }
+            for reported in decisions.map(Optional.some) + [nil] {
                 for repeated in [false, true] {
                     let spy = FrameSpy()
                     let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
@@ -138,11 +140,54 @@ struct HorizonRecorderTests {
                     }
                     #expect(value)
                     let record = spy.frames.reduce(into: HorizonRecord(id: 1)) { $0.receive($1) }
-                    if observed == reported && !repeated {
+                    if reported == HorizonBranches(basal: observed.basal, bolus: observed.bolus) && !repeated {
                         #expect(record.basal == (observed.basal ? .returned : .notCalled))
                         #expect(record.bolus == (observed.bolus ? .returned : .notCalled))
                     } else {
                         #expect(record.outcome == .incomplete)
+                        #expect(record.basal == .unknown && record.bolus == .unknown)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func onlyTheFailingFirstCallLeavesTheSecondDecisionUnreached() async {
+        let marks: [Bool?] = [nil, false, true]
+        for expected in [HorizonBranches(basal: true, bolus: nil),
+                         HorizonBranches(basal: false, bolus: true),
+                         HorizonBranches(basal: true, bolus: true)] {
+            let failed: HorizonCommand = expected.bolus == nil ? .basal : .bolus
+            for first in marks {
+                for second in marks {
+                    let reported = HorizonBranches(basal: first, bolus: second)
+                    let spy = FrameSpy()
+                    let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
+                    let failure = Failure()
+                    do {
+                        _ = try await run.observe(uncertain: { _ in true }) {
+                            let id = UUID()
+                            run.created(id)
+                            run.note(.calculationReady)
+                            run.note(.automatic)
+                            run.selected(id)
+                            defer { run.recordBranches(reported) }
+                            if expected.basal == true && failed == .bolus {
+                                run.note(.calling(.basal))
+                                run.note(.returned(.basal))
+                            }
+                            run.note(.calling(failed))
+                            run.recordFailure(failed)
+                            throw failure
+                        }
+                        Issue.record("Expected original failure")
+                    } catch { #expect(error as? Failure === failure) }
+                    let record = spy.frames.reduce(into: HorizonRecord(id: 1)) { $0.receive($1) }
+                    if reported == expected {
+                        #expect(record.reply(to: failed) == .uncertainDelivery)
+                        #expect(record.outcome == .driverFailed)
+                    } else {
+                        #expect(record.hasUnverifiedSignal)
                         #expect(record.basal == .unknown && record.bolus == .unknown)
                     }
                 }
@@ -199,7 +244,7 @@ struct HorizonRecorderTests {
                                 #expect(HorizonRun.current == nil)
                                 for site in sites { captured?.recordFailure(site) }
                             }.value
-                            run.recordBranches(.init(basal: last == .basal, bolus: last == .bolus))
+                            run.recordBranches(.init(basal: last == .basal, bolus: last == .bolus ? true : nil))
                             throw failure
                         }
                         Issue.record("Expected original failure")
@@ -232,7 +277,7 @@ struct HorizonRecorderTests {
                 run.selected(id)
                 run.note(.calling(.basal))
                 run.note(.returned(.basal))
-                run.recordBranches(.init(basal: true))
+                run.recordBranches(.init(basal: true, bolus: false))
                 throw Failure()
             }
             Issue.record("Expected an error after the call")
@@ -258,7 +303,7 @@ struct HorizonRecorderTests {
                 if index == 2 { first.recordFailure(.bolus) }
                 if index == 3 { run.recordFailure(.bolus) }
                 run.note(.returned(.bolus))
-                run.recordBranches(.init(bolus: true))
+                run.recordBranches(.init(basal: false, bolus: true))
                 return true
             }
             #expect(result)
@@ -284,7 +329,7 @@ struct HorizonFinalizationTests {
             retained = key
             HorizonRun.current?.created(id)
             HorizonRun.current?.selected(id, objectID: key)
-            HorizonRun.current?.recordBranches(.init())
+            HorizonRun.current?.recordBranches(.init(basal: false, bolus: false))
             return true
         }
         #expect(retained != nil)
@@ -308,7 +353,7 @@ struct HorizonFinalizationTests {
         _ = await first.observe(uncertain: { _ in false }) {
             HorizonRun.current?.created(id)
             HorizonRun.current?.selected(id, objectID: 1)
-            HorizonRun.current?.recordBranches(.init())
+            HorizonRun.current?.recordBranches(.init(basal: false, bolus: false))
             return true
         }
         await first.observeReport {

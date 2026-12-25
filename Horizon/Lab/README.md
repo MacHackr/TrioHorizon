@@ -17,7 +17,7 @@ python3 Horizon/verify.py
 python3 Horizon/verify.py --release --web --links
 ```
 
-- `--quick` prüft die Trennung von App und Forschungscode, den Swift-Kern, die Aufgabenzuordnung und den Webexport einschließlich der 48 Vergleichsfälle. Der vollständige Lauf prüft zusätzlich die Release-Szenarien, die Charakterisierung und H1 bis H13. Die Zeitwerte in H7 werden aus den hinterlegten Blöcken nachgerechnet.
+- `--quick` prüft die Trennung von App und Forschungscode, den Swift-Kern, die Aufgabenzuordnung und den Webexport einschließlich der 48 Vergleichsfälle. Der vollständige Lauf prüft zusätzlich die Release-Szenarien, die Charakterisierung und H1 bis H14. Die Zeitwerte in H7 werden aus den hinterlegten Blöcken nachgerechnet.
 - `--release` aktiviert die Optimierung für die Swift-Pakettests. `--web` ergänzt die [Browsertests](../Site/README.md). Die Prüfung für das Apple-SDK ist bei fehlendem Xcode ausdrücklich als übersprungen markiert. Details stehen in `build/horizon/verify/`.
 - `--links` prüft die statischen Verweise und Codezitate offline. Dazu werden zusätzlich die fünf in der [Treiberanalyse](../Research/DRIVERS.md) zitierten Pumpen-Submodule benötigt.
 - `--reference` startet zusätzlich die **beiden ursprünglichen Testsuiten**. Der [separate Läufer](legacy.py) entpackt hierzu die benötigten Pfade aus dem exakt fixierten Git-Objekt mit `git archive` und `tar` in ein temporäres Verzeichnis unter `build/horizon/`. Er setzt die Testoptionen aus dem [Referenzprotokoll](../../DEVELOPMENT_LOG.md#referenztests-unter-linux), deaktiviert die Aufzeichnung neuer Referenzwerte und stellt unter Linux den lokalen Kompatibilitätsadapter bereit. Ein fehlgeschlagener Test bleibt ein Fehler mit Exitcode 1, auch bei den vier bekannten Abweichungen. Die Zusammenfassung liegt in `build/horizon/reference-status.json`.
@@ -194,3 +194,12 @@ python3 Horizon/Lab/notifications.py
 ```
 
 [H13](../Results/H13.md) benötigt das fixierte LoopKit-Submodul. Das Programm führt zunächst die H8-Abschnitte für die drei Varianten aus. Es übergibt die tatsächlichen Anforderungen jeweils einem zweiten Swift-Programm mit den [stillen Ersatzempfängern](NotificationBoundary.swift.in). Die Ergebnisse enthalten die 160 Paare und die 32 Einstellungskontrollen. Die 24 Prüfungen der Loop-Zulassung laufen getrennt. Es wird kein Dienst für Benachrichtigungen oder Audio importiert. Das Labor prüft Aufrufe bis zur Systemgrenze, keine Zustellung.
+
+## H14 · Ein Beleg für den übersprungenen Schritt
+
+```bash
+python3 Horizon/Lab/test_negative_evidence.py
+python3 Horizon/Lab/negative_evidence.py
+```
+
+[H14](../Results/H14.md) führt zuerst dieselben Verlust- und Vertauschungsvarianten wie [H12](../Results/H12.md) auf dem neuen Entwurf aus. Hinzu kommen alle weiteren Auslassungen der jeweiligen Zweigentscheidung und der gesamten Übermittlung sowie gezielte verfälschte Inhalte. Die Klasse der reinen Auslassungen wird für jeden Grundfall auf Vollständigkeit geprüft. Die aktive Fassung enthält für zwei sehr kurze Verzweigungen jeweils auch den negativen Fall. [branch_source.py](branch_source.py) leitet den zulässigen aktiven Quelltext und die unveränderte Variante ohne Schalter direkt aus dem Release ab. Die Prüfung gehört zu `--quick` und wird in H14 wiederholt. Sie ist kein in Xcode eingebauter Build-Schritt.

@@ -1,0 +1,131 @@
+import Foundation
+import Testing
+@testable import HorizonCore
+
+private enum Sample: CaseIterable {
+    case open, idle, basal, bolus, both
+    case error, uncertain, waiting, paused, manual, broken, unsaved, copied, late, reportPending, reportFailed
+
+    var events: [HorizonEvent] {
+        let ready: [HorizonEvent] = [.created, .calculationReady]
+        let automatic = ready + [.automatic]
+        let plan = automatic + [.selected(.same)]
+        let first = plan + [.calling(.basal), .returned(.basal)]
+        let second: [HorizonEvent] = [.calling(.bolus), .returned(.bolus)]
+        let finish: HorizonEvent = .finished(enacted: true)
+        let success: [HorizonEvent] = [finish, .reported(.same, readToWrite: .same)]
+        let mark: HorizonEvent = .reported(.same, readToWrite: .notRead)
+        switch self {
+        case .open: return ready + [.finished(enacted: false), .reported(.notObserved, readToWrite: .notRead)]
+        case .idle: return plan + success
+        case .basal: return first + success
+        case .bolus: return plan + second + success
+        case .both: return first + second + success
+        case .error, .uncertain:
+            return first + [.calling(.bolus), .failed(uncertain: self == .uncertain), .reported(.same, readToWrite: .same)]
+        case .waiting: return first + [.calling(.bolus)]
+        case .paused: return automatic + [.suspended, .finished(enacted: false), mark]
+        case .manual: return automatic + [.manual, .failed(uncertain: false), mark]
+        case .broken: return plan + [.returned(.basal)]
+        case .unsaved:
+            return [.created, .saveFailed, .calculationReady, .automatic, .selected(.different),
+                    finish, .reported(.different, readToWrite: .same)]
+        case .copied: return plan + [finish, .reported(.same, readToWrite: .different)]
+        case .late: return plan + [finish, .reported(.different, readToWrite: .different)]
+        case .reportPending: return plan + [finish]
+        case .reportFailed: return plan + [finish, .reported(.failed, readToWrite: .notRead)]
+        }
+    }
+}
+
+private func history(_ samples: [Sample], ids: [UInt64]? = nil, step: Double = 300) -> HorizonJournal {
+    var journal = HorizonJournal()
+    for (offset, sample) in samples.enumerated() {
+        let date = Date(timeIntervalSince1970: 1_800_000_000 + Double(offset) * step)
+        let events: [HorizonEvent] = [.began(date)] + sample.events
+        for (index, event) in events.enumerated() {
+            journal.receive(.init(run: ids?[offset] ?? UInt64(offset + 1), index: index, event: event))
+        }
+    }
+    return journal
+}
+
+@Suite("Optional history grouping")
+struct HorizonOverviewTests {
+    @Test func allOrderedPairsKeepAllEvidence() {
+        let allowed: Set<Sample> = [.open, .idle, .basal, .bolus, .both]
+        for first in Sample.allCases {
+            for second in Sample.allCases {
+                let source = history([first, second, .both])
+                let view = HorizonOverview(source, groupRepeats: true)
+                let merge = first == second && allowed.contains(first)
+                #expect(view.earlier.count == (merge ? 1 : 2))
+                #expect(view.latest?.id == 3)
+                #expect(view.earlier.flatMap(\.records) == Array(source.records.dropFirst()))
+                #expect(view.earlierUncertainty == (first == .uncertain || second == .uncertain))
+                #expect(HorizonOverview(source).earlier.count == 2)
+            }
+        }
+    }
+
+    @Test func breaksAcrossClockChangesEqualTimeAndNumberGaps() {
+        let examples = [
+            history([.both, .both, .both], ids: [1, 3, 4]),
+            history([.both, .both, .both], step: -1),
+            history([.both, .both, .both], step: 0)
+        ]
+        for journal in examples { #expect(HorizonOverview(journal, groupRepeats: true).earlier.count == 2) }
+        #expect(HorizonOverview(examples[0]).hasOmissions)
+        #expect(HorizonOverview(examples[1]).clockMovedBackwards)
+    }
+
+    @Test func firstEvictionAndRestart() {
+        let routine = Array(repeating: Sample.idle, count: 11)
+        let retained = HorizonOverview(history([.uncertain] + routine), groupRepeats: true)
+        #expect(retained.earlierUncertainty && !retained.hasOmissions)
+        #expect(retained.earlier.map { $0.records.count } == [10, 1])
+        let evicted = HorizonOverview(history([.uncertain] + routine + [.idle]), groupRepeats: true)
+        #expect(!evicted.earlierUncertainty && evicted.hasOmissions)
+        #expect(evicted.earlier.map { $0.records.count } == [11])
+        let empty = HorizonOverview(HorizonJournal())
+        #expect(empty.latest == nil && empty.earlier.isEmpty && !empty.earlierUncertainty)
+    }
+}
+
+@Suite("Legibility of uncertainty")
+struct HorizonTextTests {
+    @Test func germanAndEnglishFallbacks() {
+        #expect(HorizonText(locale: Locale(identifier: "de_AT")) == .german)
+        #expect(HorizonText(locale: Locale(identifier: "de-CH")) == .german)
+        #expect(HorizonText(locale: Locale(identifier: "en_US")) == .english)
+        #expect(HorizonText(locale: Locale(identifier: "fr")) == .english)
+    }
+
+    @Test func everyReplyHasItsOwnWords() {
+        let replies: [HorizonReply] = [.unknown, .pending, .notCalled, .returned, .error, .uncertainDelivery]
+        for copy in HorizonText.allCases {
+            #expect(Set(replies.map(copy.reply)).count == replies.count)
+            for condition in Sample.allCases {
+                let row = history([condition]).records[0]
+                let summary = copy.summary(row)
+                #expect(summary.basal == copy.reply(row.basal))
+                #expect(summary.bolus == copy.reply(row.bolus))
+                #expect((summary.caveat != nil) == (row.hasLinkProblem || row.hasReportProblem))
+                #expect(!summary.headline.isEmpty && !summary.details.isEmpty)
+            }
+        }
+    }
+
+    @Test func distinguishesDriverOutcomesFromDelivery() {
+        let de = HorizonText.german
+        let now = de.summary(history([.uncertain]).records[0])
+        #expect(now.basal == "Rückkehr ohne Fehler" && now.bolus == "Abgabe laut Treiber ungewiss")
+        #expect(de.boundary.contains("weder eine Insulinabgabe noch deren Ausbleiben"))
+        let en = HorizonText.english
+        let interrupted = en.summary(history([.waiting]).records[0])
+        #expect(interrupted.bolus == "Call started, no reply observed")
+        #expect(en.boundary.contains("cannot confirm or rule out insulin delivery"))
+        let mismatch = de.summary(history([.copied]).records[0])
+        #expect(mismatch.caveat != nil && mismatch.details.last?.contains("verschiedene Zeilen") == true)
+    }
+}

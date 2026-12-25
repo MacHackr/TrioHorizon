@@ -43,3 +43,13 @@ Bis zur Rückkehr bleiben die neue UUID und gegebenenfalls die unveränderliche 
 ## 05 · Warum nach dem Gleichstand weiterforschen?
 
 Für ausschließlich abgeschlossene Aufruffragen mit einem sicher bekannten Plan ist der kompaktere Ansatz aus [H3a](../Results/H3a.md) ausreichend. Die bestehende Logzeile verdient als Diagnosequelle Beachtung. Eine produktive Funktion allein für diesen Endpunkt rechtfertigt den zusätzlichen Beobachter nicht. Der Forschungsprototyp bleibt für die weitergehenden Fragen interessant. Er kann bereits während des Wartens die offene Rückkehr darstellen, nachträglich zwei Speicherzugriffe vergleichen und eine begrenzte Historie ohne Auslesen umfassender Diagnoseprotokolle anbieten. Diese Fähigkeiten werden separat überprüft. Eine künftige Vergleichsstudie soll die vereinfachte Alternative ausdrücklich enthalten.
+
+## 06 · Auf Wunsch gruppieren, Ungewissheit einzeln zeigen
+
+Der letzte beobachtete Versuch bleibt separat. Der Rückblick öffnet sich auf Wunsch, zunächst in zeitlicher Reihenfolge. Eine zusätzliche Option bündelt benachbarte Wiederholungen mit identischen Rückmeldungen. Eine Gruppe sagt nichts über gleiche Mengen oder gleiche Berechnungen aus. Jeder Datensatz bleibt einzeln erreichbar. Die Entscheidung gilt nur für die Ansicht, der Sitzungsspeicher ändert sich dabei nicht.
+
+Voraussetzungen sind aufeinanderfolgende Laufnummern, streng steigende Startzeit, derselbe Abschlusstyp und identische Aufrufergebnisse. Bei automatischer Ausführung müssen die Kennungen beim Lesen und Markieren übereinstimmen. Reine Berechnungen ohne beobachtete Markierung dürfen ebenfalls zusammengefasst werden. Pausen, manuelle Sperren, Fehler, fehlende Antworten, abweichende Kennungen und verdrängte Läufe werden nicht zusammengezogen. Bei rückwärts laufender Uhr entfällt die Gruppierung für die Sitzung.
+
+Die [Swift-Tests](../Tests/HorizonCoreTests/HorizonOverviewTests.swift) prüfen die 256 geordneten Paare aus 16 synthetischen Mustern jeweils vor einem separaten jüngsten Lauf. Nur die fünf erwarteten identischen Routinepaare werden gebündelt. Die ursprüngliche Reihenfolge und der Inhalt bleiben nach dem Aufklappen erhalten. Ein früherer ungewisser Versuch vor elf Wiederholungen bleibt als Einzeleintrag sichtbar. Der zwölfte nachfolgende Lauf verdrängt ihn wie in H3a. Keine Messung der empfundenen Belastung oder des Zeitgewinns.
+
+Die Texte für die Simulatoransicht und die Demonstration werden als reine Swift-Funktionen getestet. Deutsch richtet sich nach der Sprache der Ansicht. Für andere Sprachen ist Englisch die vorläufige Rückfallsprache. Es gibt keine Übersetzung durch einen Netzwerkdienst. Die Verständlichkeit der Fachbegriffe und Übersetzungen muss mit Nutzenden geprüft werden.

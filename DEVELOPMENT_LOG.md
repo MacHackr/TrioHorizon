@@ -98,3 +98,7 @@ Getrennte Beobachtung des Markierens in `APSManager`, temporärer ID-Vergleich i
 ## 2026-12-25 · H3b · Systematische Störungen am Eingang des Journals
 
 [20 Swift-Pfade und ihre 7.672 Teilfolgen](Horizon/Results/H3b.md). 7.501 erkennbare Lücken führten zur Enthaltung. 3.420 Überlagerungen bei der späten Meldung blieben korrekt zugeordnet. Sechs inhaltlich veränderte, weiter gültig nummerierte Fehlermeldungen wurden sämtlich akzeptiert. Diese negative Kontrolle begrenzt die Aussagekraft des Protokolls. Optimiert in Swift-5-Sprache zweimal und unoptimiert in Swift-6-Sprache einmal identische Zählwerte. Die Pfade sind vorgegeben, keine endlose oder reale Gerätekommunikation.
+
+## 2026-12-25 · Zweisprachige Kurzfassung und aufklappbare Wiederholungen
+
+Neuer [Überblick](Trio/Sources/Horizon/Core/HorizonOverview.swift) und [Textgenerierung](Trio/Sources/Horizon/Core/HorizonText.swift) für Simulator und Webbeispiele. 26 strikte Swift-Tests bestanden, darunter 256 geordnete Musterpaare, Uhrsprung und erste Verdrängung. Die Fallreihen H3a und H3b bleiben unverändert. Deutsch und englische Rückfallsprache, Gruppierung standardmäßig aus. Technische Eigenschaften der Texte geprüft. Menschliche Lesbarkeit und native Ansicht noch offen.

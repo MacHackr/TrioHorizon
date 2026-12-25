@@ -146,3 +146,7 @@ Im bisherigen Double kehrt der Treiber unmittelbar zurück. Der [Folgeplan H6 un
 ## 2026-12-25 · H6 · Wartende Aufrufe und kooperativer Task-Abbruch
 
 [Vergleich mit Haltepunkten](Horizon/Results/H6.md) in den Speicher- und Treiberdoubles. Die 52 Durchläufe pro Build ergaben 68 Wartepunkte am Treiber, alle als begonnen mit offener Antwort erkannt. 22 Paare hatten vor und während des ersten Aufrufs gleiche Bestandsdaten einschließlich der bisherigen Logmarke. In sechs der 16 Varianten mit Abbruchflag am Basalaufruf folgte ein weiterer Aufruf, in allen drei Fassungen gleich. Kein Nachweis eines Abbruchwegs in der tatsächlichen App oder einer physischen Abgabe. Beim ersten Rücklesen verglich Python Tupel mit JSON-Listen. Typ im Export angeglichen, unveränderte H6-Datei zweimal reproduziert, H1 erneut bestanden.
+
+## 2026-12-25 · H7 · Übergaben an die Ansicht zusammengefasst
+
+Die [Messung an der Warteschlange](Horizon/Results/H7.md) vergleicht den Monitor aus `fbd44a2c6` mit einem begrenzten Sitzungsspeicher. In zwölf Vergleichen waren die Bestände nach jeder Abholung identisch. Bei vollständigem Anhalten der Mischfolge warteten zuvor 6.848 Übergaben und danach eine. Kurze Zwischenstände können entfallen. Die Reduktion erfolgt nun unter kurzer Sperre auf der aufrufenden Seite. Kosten und Verhalten im echten iOS-Scheduler offen. 32 Swift-Tests mit strikter Nebenläufigkeitsprüfung bestanden. H7 zweimal, H1, H2, H3a, H3b, H4, H5 und H6 erneut bestanden.

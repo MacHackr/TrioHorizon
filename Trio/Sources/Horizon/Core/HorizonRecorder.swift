@@ -1,7 +1,7 @@
 #if TRIO_HORIZON
 import Foundation
 
-/// Serial numbers, not timestamps, bind observations to a loop. The sink must only enqueue frames.
+/// Serial numbers, not timestamps, bind observations to a loop. The sink must not wait for the UI.
 /// Locks protect the small counters and temporary IDs. No callback or await under either lock.
 final class HorizonRecorder: @unchecked Sendable {
     typealias Sink = @Sendable (HorizonFrame) -> Void

@@ -1,0 +1,293 @@
+{
+  "bursts": [
+    {
+      "batch": 1,
+      "coalesced": {
+        "inputs": 11,
+        "jobs": 11,
+        "peakQueued": 1,
+        "pendingSnapshots": 2,
+        "runsRetained": 1,
+        "signalsRetained": 0,
+        "turns": 11
+      },
+      "initial": {
+        "inputs": 11,
+        "jobs": 11,
+        "peakQueued": 1,
+        "pendingSnapshots": 2,
+        "runsRetained": 1,
+        "signalsRetained": 0,
+        "turns": 11
+      },
+      "loops": 1,
+      "messages": 0,
+      "workload": "single"
+    },
+    {
+      "batch": 7,
+      "coalesced": {
+        "inputs": 11,
+        "jobs": 2,
+        "peakQueued": 1,
+        "pendingSnapshots": 0,
+        "runsRetained": 1,
+        "signalsRetained": 0,
+        "turns": 2
+      },
+      "initial": {
+        "inputs": 11,
+        "jobs": 11,
+        "peakQueued": 7,
+        "pendingSnapshots": 2,
+        "runsRetained": 1,
+        "signalsRetained": 0,
+        "turns": 2
+      },
+      "loops": 1,
+      "messages": 0,
+      "workload": "single"
+    },
+    {
+      "batch": 0,
+      "coalesced": {
+        "inputs": 11,
+        "jobs": 1,
+        "peakQueued": 1,
+        "pendingSnapshots": 0,
+        "runsRetained": 1,
+        "signalsRetained": 0,
+        "turns": 1
+      },
+      "initial": {
+        "inputs": 11,
+        "jobs": 11,
+        "peakQueued": 11,
+        "pendingSnapshots": 2,
+        "runsRetained": 1,
+        "signalsRetained": 0,
+        "turns": 1
+      },
+      "loops": 1,
+      "messages": 0,
+      "workload": "single"
+    },
+    {
+      "batch": 1,
+      "coalesced": {
+        "inputs": 2752,
+        "jobs": 2752,
+        "peakQueued": 1,
+        "pendingSnapshots": 512,
+        "runsRetained": 12,
+        "signalsRetained": 0,
+        "turns": 2752
+      },
+      "initial": {
+        "inputs": 2752,
+        "jobs": 2752,
+        "peakQueued": 1,
+        "pendingSnapshots": 512,
+        "runsRetained": 12,
+        "signalsRetained": 0,
+        "turns": 2752
+      },
+      "loops": 256,
+      "messages": 0,
+      "workload": "loops"
+    },
+    {
+      "batch": 7,
+      "coalesced": {
+        "inputs": 2752,
+        "jobs": 394,
+        "peakQueued": 1,
+        "pendingSnapshots": 73,
+        "runsRetained": 12,
+        "signalsRetained": 0,
+        "turns": 394
+      },
+      "initial": {
+        "inputs": 2752,
+        "jobs": 2752,
+        "peakQueued": 7,
+        "pendingSnapshots": 512,
+        "runsRetained": 12,
+        "signalsRetained": 0,
+        "turns": 394
+      },
+      "loops": 256,
+      "messages": 0,
+      "workload": "loops"
+    },
+    {
+      "batch": 0,
+      "coalesced": {
+        "inputs": 2752,
+        "jobs": 1,
+        "peakQueued": 1,
+        "pendingSnapshots": 0,
+        "runsRetained": 12,
+        "signalsRetained": 0,
+        "turns": 1
+      },
+      "initial": {
+        "inputs": 2752,
+        "jobs": 2752,
+        "peakQueued": 2752,
+        "pendingSnapshots": 512,
+        "runsRetained": 12,
+        "signalsRetained": 0,
+        "turns": 1
+      },
+      "loops": 256,
+      "messages": 0,
+      "workload": "loops"
+    },
+    {
+      "batch": 1,
+      "coalesced": {
+        "inputs": 4096,
+        "jobs": 4096,
+        "peakQueued": 1,
+        "pendingSnapshots": 0,
+        "runsRetained": 0,
+        "signalsRetained": 2,
+        "turns": 4096
+      },
+      "initial": {
+        "inputs": 4096,
+        "jobs": 4096,
+        "peakQueued": 1,
+        "pendingSnapshots": 0,
+        "runsRetained": 0,
+        "signalsRetained": 2,
+        "turns": 4096
+      },
+      "loops": 0,
+      "messages": 4096,
+      "workload": "signals"
+    },
+    {
+      "batch": 7,
+      "coalesced": {
+        "inputs": 4096,
+        "jobs": 586,
+        "peakQueued": 1,
+        "pendingSnapshots": 0,
+        "runsRetained": 0,
+        "signalsRetained": 2,
+        "turns": 586
+      },
+      "initial": {
+        "inputs": 4096,
+        "jobs": 4096,
+        "peakQueued": 7,
+        "pendingSnapshots": 0,
+        "runsRetained": 0,
+        "signalsRetained": 2,
+        "turns": 586
+      },
+      "loops": 0,
+      "messages": 4096,
+      "workload": "signals"
+    },
+    {
+      "batch": 0,
+      "coalesced": {
+        "inputs": 4096,
+        "jobs": 1,
+        "peakQueued": 1,
+        "pendingSnapshots": 0,
+        "runsRetained": 0,
+        "signalsRetained": 2,
+        "turns": 1
+      },
+      "initial": {
+        "inputs": 4096,
+        "jobs": 4096,
+        "peakQueued": 4096,
+        "pendingSnapshots": 0,
+        "runsRetained": 0,
+        "signalsRetained": 2,
+        "turns": 1
+      },
+      "loops": 0,
+      "messages": 4096,
+      "workload": "signals"
+    },
+    {
+      "batch": 1,
+      "coalesced": {
+        "inputs": 6848,
+        "jobs": 6848,
+        "peakQueued": 1,
+        "pendingSnapshots": 512,
+        "runsRetained": 12,
+        "signalsRetained": 2,
+        "turns": 6848
+      },
+      "initial": {
+        "inputs": 6848,
+        "jobs": 6848,
+        "peakQueued": 1,
+        "pendingSnapshots": 512,
+        "runsRetained": 12,
+        "signalsRetained": 2,
+        "turns": 6848
+      },
+      "loops": 256,
+      "messages": 4096,
+      "workload": "mixed"
+    },
+    {
+      "batch": 7,
+      "coalesced": {
+        "inputs": 6848,
+        "jobs": 979,
+        "peakQueued": 1,
+        "pendingSnapshots": 73,
+        "runsRetained": 12,
+        "signalsRetained": 2,
+        "turns": 979
+      },
+      "initial": {
+        "inputs": 6848,
+        "jobs": 6848,
+        "peakQueued": 7,
+        "pendingSnapshots": 512,
+        "runsRetained": 12,
+        "signalsRetained": 2,
+        "turns": 979
+      },
+      "loops": 256,
+      "messages": 4096,
+      "workload": "mixed"
+    },
+    {
+      "batch": 0,
+      "coalesced": {
+        "inputs": 6848,
+        "jobs": 1,
+        "peakQueued": 1,
+        "pendingSnapshots": 0,
+        "runsRetained": 12,
+        "signalsRetained": 2,
+        "turns": 1
+      },
+      "initial": {
+        "inputs": 6848,
+        "jobs": 6848,
+        "peakQueued": 6848,
+        "pendingSnapshots": 512,
+        "runsRetained": 12,
+        "signalsRetained": 2,
+        "turns": 1
+      },
+      "loops": 256,
+      "messages": 4096,
+      "workload": "mixed"
+    }
+  ],
+  "initialMonitor": "fbd44a2c651400c0c4007f1005a78158c82e5acd"
+}

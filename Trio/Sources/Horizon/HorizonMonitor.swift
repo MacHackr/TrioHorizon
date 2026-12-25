@@ -11,26 +11,30 @@ import LoopKit
 /// Delivery to the view is asynchronous and one-way. No access to APSManager, devices or storage.
 @MainActor @Observable final class HorizonHistory {
     static let session = HorizonHistory()
-    private(set) var journal = HorizonJournal()
-    private(set) var signals = HorizonSignals()
+    private var snapshot = HorizonSnapshot()
+    var journal: HorizonJournal { snapshot.journal }
+    var signals: HorizonSignals { snapshot.signals }
 
-    fileprivate func receive(_ frame: HorizonFrame) {
-        journal.receive(frame)
-    }
-
-    fileprivate func receive(_ signal: HorizonSignal) {
-        signals.receive(signal)
+    fileprivate func publish(_ value: HorizonSnapshot) {
+        snapshot = value
     }
 }
 
 enum HorizonMonitor {
+    private static let mailbox = HorizonMailbox()
+
     static let recorder = HorizonRecorder { frame in
-        DispatchQueue.main.async { HorizonHistory.session.receive(frame) }
+        if mailbox.offer(frame) { scheduleUpdate() }
     }
 
     static func observe(_ source: HorizonSignal.Source, at date: Date) {
         let signal = HorizonSignal(source, at: date)
-        DispatchQueue.main.async { HorizonHistory.session.receive(signal) }
+        if mailbox.offer(signal) { scheduleUpdate() }
+    }
+
+    private static func scheduleUpdate() {
+        // Never capture an event or a stale snapshot in an outstanding main-queue operation.
+        DispatchQueue.main.async { HorizonHistory.session.publish(mailbox.take()) }
     }
 
     static func uncertain(_ error: Error) -> Bool {

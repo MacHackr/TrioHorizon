@@ -107,3 +107,11 @@ python3 Horizon/Lab/interruptions.py
 ```
 
 [H6](../Results/H6.md) fügt mit dem reinen Laborflag `HORIZON_DEFERRED` Haltepunkte in die Doubles ein. [CallbackGate.swift](CallbackGate.swift) hält genau eine Freigabe pro Stopp. Der Vergleich leitet die erreichbaren Aufrufe aus dem sofort antwortenden Release-Durchlauf ab und vergleicht 52 verzögerte Fälle pro Build mit [H6.json](../Results/H6.json). Ein hängen gebliebenes Testprogramm führt nach 120 Sekunden zu einem Fehler. Die Stoppfolge misst keine Latenz.
+
+## Verzögerte Aktualisierung der Ansicht
+
+```bash
+python3 Horizon/Lab/pressure.py
+```
+
+[H7](../Results/H7.md) benötigt zusätzlich das lokale Git-Objekt `fbd44a2c651400c0c4007f1005a78158c82e5acd` aus der Entwicklungshistorie. Der Test ersetzt in zwei Versionen des Monitors ausschließlich die Einreihung auf der Hauptwarteschlange. Die tatsächlichen Übergabeaufträge werden in einem [steuerbaren Empfänger](Pressure.swift) gezählt und ausgeführt. Zwölf Reihen je Version mit Abgleich gegen [H7.json](../Results/H7.json). `batch: 0` bezeichnet eine einzige Abholung nach der vollständigen Folge.

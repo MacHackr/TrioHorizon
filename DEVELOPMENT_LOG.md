@@ -202,3 +202,9 @@ Alle sieben Charakterisierungstests bestanden. In den 102 H1-Eingaben stimmt die
 [Auswertung mit Gegenbeispiel](Horizon/Results/H9.md) für alle 16 Teilmengen und sechs Störannahmen. Je 48 + 70 Ausführungen pro Programm stimmen einschließlich der beobachteten Logger-Aufrufe überein. Mit den erweiterten Feldern von B genügen drei Meldungsarten im Raster selbst bei einer Auslassung oder einer Einfügung für 96 von 96 bzw. 112 von 112 eindeutige Fragen. Dürfen beide Störungen zusammen vorkommen, sinkt die in allen Varianten belegbare Zahl auf 80 bzw. 48. Fälle 21 und 23 zeigen den Grund. Die einfachen Logdaten verdienen mehr Gewicht als nach dem Ein-Zeilen-Versuch.
 
 Sechs Kontrolltests bestanden, direkte Enumeration und getrennte Abstandskontrolle stimmen überein. Messung nach Ergänzung der konkreten Entscheidungsregel wiederholt und [H9.json](Horizon/Results/H9.json) reproduziert. Aufnahme in den vollständigen Prüflauf. Keine Auswertung realer Logs und keine Aussage zu deren Zuverlässigkeit, zum Therapieverlauf oder zu menschlichem Verständnis.
+
+## 2026-12-25 · Datenlabor · Welche Informationen sind verzichtbar?
+
+[H9 interaktiv](docs/labor.html#protokoll) kombiniert die beiden Fallgruppen, zwei Informationsstände, sechs mögliche Störungen und vier einzeln wählbare Meldungsarten. Wo die Antwort mehrdeutig ist, zeigt das Labor zwei tatsächlich verschiedene Verläufe und eine für beide mögliche Empfangsfolge. Keine Eingabe persönlicher Daten. Der [Export](Horizon/Site/export.py) prüft 384 Konfigurationen und die H1-Gruppen gegen den erneut ausgeführten Release-Ausschnitt.
+
+14 Browsertests je Engine bestanden. Nach der sprachlichen Überarbeitung wurden Großschrift, Laborzugänglichkeit und alle 384 H9-Auswahlen erneut in Chromium, Firefox und WebKit geprüft. Lokale Sichtprüfung auf schmalem und breitem Bildschirm. Keine Studie zur Verständlichkeit.

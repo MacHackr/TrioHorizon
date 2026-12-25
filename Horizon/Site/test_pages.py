@@ -226,6 +226,46 @@ class Pages(unittest.TestCase):
             self.assertTrue(p.locator("#alert-context").inner_text())
             self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
 
+    def test_log_information_limits(self):
+        p = self.start("labor.html#protokoll", width=360)
+        self.assertTrue(p.locator("#log-data").is_visible())
+        self.assertEqual(p.locator("#log-score").inner_text(), "80 von 96")
+        self.assertEqual(p.locator(".log-witness strong").all_text_contents(), ["H1 · Fall 21", "H1 · Fall 23"])
+        self.assertEqual(p.locator("#log-received").inner_text(), "Basal ohne Fehlermeldung")
+        p.select_option("#log-model", "either")
+        p.locator('#log-controls [value="2"]').press("Space")
+        self.assertEqual(p.locator("#log-score").inner_text(), "96 von 96")
+        self.assertFalse(p.locator("#log-example").is_visible())
+        p.locator('#log-controls [value="4"]').click()
+        self.assertEqual(p.locator("#log-score").inner_text(), "80 von 96")
+        data = json.loads((DOCS.parent / "Horizon/Results/H9.json").read_text())
+        snapshots = p.evaluate("""() => {
+            const node = id => document.getElementById("log-" + id);
+            const items = [...node("controls").querySelectorAll('input[type="checkbox"]')];
+            const values = id => [...node(id).options].map(opt => opt.value);
+            const results = [];
+            for (const group of values("data")) for (const layer of values("layer"))
+              for (const model of values("model")) for (let mask = 0; mask < 16; ++mask) {
+                node("data").value = group;
+                node("layer").value = layer;
+                node("model").value = model;
+                items.forEach(item => item.checked = Boolean(Number(item.value) & mask));
+                node("model").dispatchEvent(new Event("change", {bubbles: true}));
+                results.push([group, layer, model, mask, node("bar").value, node("bar").max,
+                    node("score").textContent, node("pairs").textContent, node("example").hidden]);
+              }
+            return results;
+        }""")
+        self.assertEqual(len(snapshots), 384)
+        for group, layer, model, mask, n, total, score, complete, hidden in snapshots:
+            with self.subTest(group=group, layer=layer, model=model, mask=mask):
+                result = data[group]["scores"][layer][model]
+                self.assertEqual(total, data[group]["questions"])
+                self.assertEqual(n, result["guaranteed"][mask])
+                self.assertEqual(complete, f"{result['complete'][mask]} von {total // 2}")
+                self.assertEqual(score, f"{n} von {total}")
+                self.assertEqual(hidden, n == total)
+
     def test_mobile_menu_and_local_anchors(self):
         p = self.start(width=360)
         toggle = p.locator(".menu-button")

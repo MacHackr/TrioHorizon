@@ -59,7 +59,7 @@
   <main id="inhalt" tabindex="-1">
     <div class="wrap lab-heading">
       <a class="text-link" href="index.html#ergebnisse"><svg class="icon back" aria-hidden="true" focusable="false"><use href="#arrow"></use></svg> Zur Projektseite</a>
-      <div class="chapter"><span>H1–H8</span> Datenlabor</div>
+      <div class="chapter"><span>H1–H9</span> Datenlabor</div>
       <h1>Welcher Ablauf <em>passt dazu?</em></h1>
       <p>Was lässt sich aus einem Status wirklich ablesen? Im Labor kannst du den Informationsstand verändern und sehen, welche der 48 synthetischen Abläufe dann noch möglich sind.</p>
     </div>
@@ -181,6 +181,7 @@
           <strong>96 von 96</strong>
           <div><p>Mit den erweiterten Daten genügt die vollständig verfügbare, eindeutig zugeordnete Infozeile nach erfolgreichem Basalaufruf für das gesamte Hauptfeld. Auch ein einzelnes zusätzliches Signal über einen Fehler beim Bolus genügt.</p>
           <p>In acht Gegenproben wurde die vorhandene Zeile gezielt entfernt. Eine auf vollständige Daten ausgelegte Tabelle lieferte acht falsche und acht offene Antworten. Das misst die Schwäche dieser Tabelle. Es ist kein Befund über tatsächliche Logverluste in Trio.</p>
+          <p>Mit weiteren vorhandenen Meldungen lässt sich in diesen Fällen mehr erkennen. <a href="#protokoll">Fehlende Zeilen in H9 untersuchen</a></p>
           <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H3a.md">Vergleich, Wiederanlauf und Gegenproben <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a></div>
         </div>
       </details>
@@ -289,6 +290,70 @@
           </div>
         </div>
       </details>
+      <details class="simple" id="protokoll">
+        <summary><span>H9 · Was bleibt erkennbar, wenn Logzeilen fehlen?</span></summary>
+        <div class="measure">
+          <strong>3 von 4</strong>
+          <div>
+            <p>Trio 1.1.0 erzeugt schon vier Arten von Meldungen zu den beiden Aufrufen. Zusammen mit den erweiterten Daten genügen drei davon für alle 96 Fragen im Hauptfeld. Das gilt sogar, wenn pro Lauf eine Zeile fehlen oder eine fremde hinzukommen kann.</p>
+            <p>Was ändert sich, wenn beides zugleich möglich ist? Wähle die verfügbaren Quellen. Eine Frage zählt nur dann, wenn die Antwort bei <strong>jeder erlaubten Veränderung</strong> eindeutig bleibt.</p>
+            <div class="probe js-only" id="log-controls">
+              <div class="probe-inputs">
+                <label>Testfeld
+                  <span class="select"><select id="log-data">
+                    <option value="H1">H1 · 48 Hauptfälle</option>
+                    <option value="H5">H5 · 56 mit Algorithmus</option>
+                  </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+                </label>
+                <label>Bekannte Daten
+                  <span class="select"><select id="log-layer">
+                    <option value="status">Statusmodell</option>
+                    <option value="extended" selected>Erweiterte Daten</option>
+                  </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+                </label>
+              </div>
+              <label>Was kann pro Lauf passieren?
+                <span class="select"><select id="log-model">
+                  <option value="exact">Alle Zeilen stimmen</option>
+                  <option value="omit">Eine Zeile kann fehlen</option>
+                  <option value="insert">Eine fremde Zeile kann hinzukommen</option>
+                  <option value="either">Eine fehlende oder eine fremde Zeile</option>
+                  <option value="oneEach" selected>Eine fehlende und eine fremde Zeile zugleich</option>
+                  <option value="anyLoss">Beliebig viele Zeilen können fehlen</option>
+                </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+              </label>
+              <fieldset>
+                <legend>Verfügbare Meldungsarten</legend>
+                <div class="log-choices">
+                  <label><input type="checkbox" checked value="1">Basal ohne Fehlermeldung</label>
+                  <label><input type="checkbox" checked value="2">Bolus ohne Fehlermeldung</label>
+                  <label><input type="checkbox" checked value="4">Fehler beim Basalaufruf</label>
+                  <label><input type="checkbox" checked value="8">Fehler beim Bolusaufruf</label>
+                </div>
+              </fieldset>
+              <div role="status" aria-atomic="true">
+                <dl>
+                  <div><dt>Fragen eindeutig</dt><dd id="log-score"></dd></div>
+                  <div><dt>Läufe mit beiden Antworten</dt><dd id="log-pairs"></dd></div>
+                </dl>
+                <progress id="log-bar" aria-label="Eindeutige Aufruffragen" max="96" value="80"></progress>
+                <p id="log-comment"></p>
+                <div id="log-example" hidden>
+                  <div class="log-witness">
+                    <div><strong id="log-a"></strong><p id="log-outcome-a"></p></div>
+                    <div><strong id="log-b"></strong><p id="log-outcome-b"></p></div>
+                  </div>
+                  <p>Bei beiden könnte man dieselben Zeilen sehen.</p>
+                  <p id="log-received"></p>
+                </div>
+              </div>
+            </div>
+            <p>In Fall 21 aus H1 scheitert der Basalaufruf. Ersetzt eine fremde Zeile „Basal ohne Fehlermeldung“ den Hinweis darauf, sieht das genauso aus wie Fall 23, wenn dort der Bolusfehler fehlt. Ohne sichere Zuordnung bleiben beide Fragen offen.</p>
+            <p>„Ohne Fehlermeldung“ steht für eine Antwort des Treibers. Sie bestätigt keine körperliche Abgabe. Wie oft echte Logzeilen fehlen oder falsch zugeordnet werden, wissen wir nicht.</p>
+            <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H9.md">Rechenweg und Gegenbeispiele <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+          </div>
+        </div>
+      </details>
     </section>
 
     <section id="grenzen" class="wrap section limit" aria-labelledby="limits-title" tabindex="-1">
@@ -296,7 +361,7 @@
       <h2 id="limits-title">Was wurde <em>nicht geprüft?</em></h2>
       <div class="finding">
         <div><h3>Ausgeführt unter Linux</h3>
-          <p>Swift-Kerntests, ausgewählte Release-Funktionen mit Testdoubles und die Versuche H1 bis H8. Die Vergleiche mit Trio verwenden die festgeschriebene Basis <a href="https://github.com/MacHackr/TrioHorizon/tree/3491b2b12894cabc5701f9b036be00e25c685485">3491b2b</a>. Die ursprünglichen Dateien werden ohne Forschungsschalter auf Übereinstimmung geprüft.</p>
+          <p>Swift-Kerntests, ausgewählte Release-Funktionen mit Testdoubles und die Versuche H1 bis H9. Die Vergleiche mit Trio verwenden die festgeschriebene Basis <a href="https://github.com/MacHackr/TrioHorizon/tree/3491b2b12894cabc5701f9b036be00e25c685485">3491b2b</a>. Die ursprünglichen Dateien werden ohne Forschungsschalter auf Übereinstimmung geprüft.</p>
           <p>Im unveränderten Algorithmuspaket weicht ein parametrisierter Vergleich bei vier Szenarien von den hinterlegten Erwartungen ab. Die Rundung der Basalrate erklärt die Abweichungen im Codevergleich. Referenzwerte und Algorithmus blieben unangetastet.</p>
         </div>
         <div><h3>Ausstehend</h3>

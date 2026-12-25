@@ -169,6 +169,43 @@
   for (const id of ["alert-call", "alert-start", "alert-fault"]) byId(id).addEventListener("change", showAlert);
   showAlert();
 
+  const markerName = {
+    basalReturned: "Basal ohne Fehlermeldung", bolusReturned: "Bolus ohne Fehlermeldung",
+    basalFailed: "Fehler beim Basalaufruf", bolusFailed: "Fehler beim Bolusaufruf"
+  };
+  function showEvidence() {
+    const dataset = byId("log-data").value;
+    const sample = data.diagnostics[dataset];
+    const mask = [...byId("log-controls").querySelectorAll('input:checked')]
+      .reduce((n, opt) => n | Number(opt.value), 0);
+    const result = sample[byId("log-layer").value][byId("log-model").value][mask];
+    const total = sample.replies.length;
+    const count = result.correct + " von " + total * 2;
+    write("log-score", count);
+    write("log-pairs", result.complete + " von " + total);
+    const progress = byId("log-bar");
+    progress.max = total * 2;
+    progress.value = result.correct;
+    progress.setAttribute("aria-valuetext", count + " Fragen eindeutig");
+    byId("log-example").hidden = !result.pair;
+    if (!result.pair) {
+      write("log-comment", "Die gewählten Daten reichen im Testfeld für alle Aufruffragen aus.");
+      return;
+    }
+    write("log-comment", "Diese beiden Läufe können gleich aussehen. Der Testtreiber hat Folgendes aufgezeichnet.");
+    const example = (id, index) => {
+      const [basal, bolus] = sample.replies[index - 1];
+      write("log-" + id, dataset + " · Fall " + index);
+      write("log-outcome-" + id, "Basal · " + replies[basal] + "\nBolus · " + replies[bolus]);
+    };
+    example("a", result.pair.first);
+    example("b", result.pair.second);
+    const received = result.pair.received.map(m => markerName[m]);
+    write("log-received", received.length ? received.join(" → ") : "Keine sichtbare Meldung");
+  }
+  byId("log-controls").addEventListener("change", showEvidence);
+  showEvidence();
+
   function revealExperiment() {
     const target = byId(location.hash.slice(1));
     if (target?.matches(".experiments details")) target.open = true;

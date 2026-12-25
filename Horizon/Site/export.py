@@ -16,6 +16,7 @@ REFERENCE = "3491b2b12894cabc5701f9b036be00e25c685485"
 sys.path.insert(0, str(SITE.parent / "Lab"))
 sys.dont_write_bytecode = True
 from extract import run_cases
+from diagnostics import SUBSETS, examine
 from matrix import primary as primary_cases, truth, view
 from replay import normalized
 
@@ -85,6 +86,38 @@ def exhibit(h1, h2, h6):
     return demo
 
 
+def diagnostics(original, rows):
+    """Rebuild the witnesses for any marker selection and check all H9 counters."""
+    data = report("H9")
+    if data["markerOrder"] != list(SUBSETS[-1]):
+        raise ValueError("unexpected marker order")
+    for run, row, evidence in zip(original, rows, data["H1"]["cases"], strict=True):
+        if (row["name"] != evidence["name"] or run["markers"] != evidence["markers"]
+                or row["truth"] != evidence["replies"] or
+                any(evidence["groups"][k] != row["groups"][k] + 1 for k in ("status", "extended"))):
+            raise ValueError("diagnostic report no longer agrees with release observations")
+    result = {}
+    for group in ("H1", "H5"):
+        cases = data[group]["cases"]
+        replies = [case["replies"] for case in cases]
+        result[group] = dict(replies=replies)
+        for layer, scores in data[group]["scores"].items():
+            groups = [case["groups"][layer] for case in cases]
+            result[group][layer] = {}
+            for model, series in scores.items():
+                options = []
+                for mask, alphabet in enumerate(SUBSETS):
+                    words = [tuple(m for m in r["markers"] if m in alphabet) for r in cases]
+                    counts, witness = examine(groups, replies, words, alphabet, model)
+                    if any(series[k][mask] != n for k, n in counts.items()):
+                        raise ValueError(f"{group}/{layer}/{model}/{mask}: unexpected counts")
+                    if mask == 15 and witness != series["allMarkersWitness"]:
+                        raise ValueError("incorrect counterexample for the full selection")
+                    options.append(dict(correct=counts["guaranteed"], complete=counts["complete"], pair=witness))
+                result[group][layer][model] = options
+    return result
+
+
 def payload():
     h1, h2, h3a, h3b, h4, h5 = (report(k) for k in ("H1", "H2", "H3a", "H3b", "H4", "H5"))
     h6, h7, h8 = (report(k) for k in ("H6", "H7", "H8"))
@@ -119,6 +152,7 @@ def payload():
     return dict(
         reference=REFERENCE, demo=exhibit(h1, h2, h6), cases=rows, primary=primary,
         waits=h6["counts"], alerts=h8["variants"]["details"],
+        diagnostics=diagnostics(original, rows),
         backlog=[row for row in h7["bursts"] if row["workload"] == "mixed"],
         connected=h5["noPriorScores"], recovery=h3a["recovery"], damaged=h3b,
         storage=dict(original=h2["h1"]["rows"], additional=h2["extra"]["rows"]),
@@ -144,4 +178,4 @@ if __name__ == "__main__":
         OUT.write_text(rendered)
     if not OUT.exists() or OUT.read_text() != rendered:
         raise SystemExit("Exhibit data is stale. Review the lab reports and regenerate the site data.")
-    print("Verified 10 Swift sequences, 7 compared endpoints, 2 delayed calls and 48 primary results.")
+    print("Verified 10 Swift sequences, 7 compared endpoints, 2 delayed calls, 48 primary runs and 384 H9 selections.")

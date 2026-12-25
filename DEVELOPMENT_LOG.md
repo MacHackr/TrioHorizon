@@ -106,3 +106,7 @@ Neuer [Überblick](Trio/Sources/Horizon/Core/HorizonOverview.swift) und [Textgen
 ## 2026-12-25 · Simulatoransicht im Loop-Status
 
 Der eingeklappte [SwiftUI-Abschnitt](Trio/Sources/Horizon/HorizonLoopPanel.swift) liegt nach der bestehenden Fehleranzeige. Er erhält einen Journalauszug ohne Verweis auf Manager oder Geräte. Originalansicht bei ausgeschaltetem Schalter bytegenau rekonstruiert und H1 mit 102 Fällen erneut bestanden. Syntax für arm64-iOS-Simulator in beiden Modi geprüft. Neue Dateien ohne Schalter unter Linux typgeprüft. [Apple-SDK-Prüfung](Horizon/IOS.md) mit Code 77 übersprungen. Der neue native Größen- und Sprachtest, App-Build, VoiceOver, iOS-Scheduling und die Gerätebuild-Sperre im Apple-Compiler sind nicht ausgeführt.
+
+## 2026-12-25 · Treiberanalyse · Lücke zwischen Rückruf und späterem Gerätezustand
+
+In fünf fixierten Implementierungen [konkrete Meldewege geprüft](Horizon/Research/DRIVERS.md). Unterschiedliche innere Zustände können denselben Kommunikationsfehler liefern. Ein späterer Delegate-Fehler und ein Statusflag können getrennt von der ursprünglichen Rückkehr auftreten. Debugzeilen sind eine zusätzliche vorhandene Informationsquelle. H4 vor der Umsetzung als getrennte Beobachtung geplant. Statische Quellcodelektüre und Prüfung der Submodul-Commits, keine Hardwaretests.

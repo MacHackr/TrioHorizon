@@ -1,0 +1,3921 @@
+{
+  "H1": {
+    "examples": [
+      {
+        "E": [
+          null,
+          null
+        ],
+        "H10": [
+          "notCalled",
+          "notCalled"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "returned",
+          "notCalled"
+        ],
+        "name": "closed/basal/ok/first/60",
+        "observed": "+S",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          null
+        ],
+        "H10": [
+          "notCalled",
+          "notCalled"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "notCalled",
+          "returned"
+        ],
+        "name": "closed/bolus/ok/first/60",
+        "observed": "+S",
+        "omit": [
+          "bolus.calling",
+          "bolus.returned",
+          "bolus.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          "returned"
+        ],
+        "H10": [
+          "notCalled",
+          "returned"
+        ],
+        "W": [
+          null,
+          "returned"
+        ],
+        "actual": [
+          "returned",
+          "returned"
+        ],
+        "name": "closed/both/ok/first/60",
+        "observed": "+oOyS",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ]
+      },
+      {
+        "E": [
+          "returned",
+          null
+        ],
+        "H10": [
+          "returned",
+          "notCalled"
+        ],
+        "W": [
+          "returned",
+          null
+        ],
+        "actual": [
+          "returned",
+          "returned"
+        ],
+        "name": "closed/both/ok/first/60",
+        "observed": "+bBxS",
+        "omit": [
+          "bolus.calling",
+          "bolus.returned",
+          "bolus.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          null
+        ],
+        "H10": [
+          "notCalled",
+          "notCalled"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "returned",
+          "returned"
+        ],
+        "name": "closed/both/ok/first/60",
+        "observed": "+S",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "bolus.calling",
+          "bolus.returned",
+          "basal.branch",
+          "bolus.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          "error"
+        ],
+        "H10": [
+          "notCalled",
+          "error"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "returned",
+          "error"
+        ],
+        "name": "closed/both/bolus-error/first/60",
+        "observed": "+oyE",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          null
+        ],
+        "H10": [
+          "error",
+          "notCalled"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "returned",
+          "error"
+        ],
+        "name": "closed/both/bolus-error/first/60",
+        "observed": "+bxE",
+        "omit": [
+          "basal.returned",
+          "bolus.calling",
+          "bolus.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          "uncertainDelivery"
+        ],
+        "H10": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "returned",
+          "uncertainDelivery"
+        ],
+        "name": "closed/both/bolus-uncertain/first/60",
+        "observed": "+oyU",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          null
+        ],
+        "H10": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "returned",
+          "uncertainDelivery"
+        ],
+        "name": "closed/both/bolus-uncertain/first/60",
+        "observed": "+bxU",
+        "omit": [
+          "basal.returned",
+          "bolus.calling",
+          "bolus.branch"
+        ]
+      }
+    ],
+    "groups": {
+      "complete": {
+        "E": {
+          "complete": 6,
+          "correct": 20,
+          "falseNotCalled": 0,
+          "questions": 48,
+          "runs": 24,
+          "unknown": 28,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "H10": {
+          "complete": 24,
+          "correct": 48,
+          "falseNotCalled": 0,
+          "questions": 48,
+          "runs": 24,
+          "unknown": 0,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "W": {
+          "complete": 2,
+          "correct": 12,
+          "falseNotCalled": 0,
+          "questions": 48,
+          "runs": 24,
+          "unknown": 36,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "direct": {
+          "complete": 2,
+          "correct": 12,
+          "falseNotCalled": 0,
+          "questions": 48,
+          "runs": 24,
+          "unknown": 36,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        }
+      },
+      "hiddenCall": {
+        "E": {
+          "complete": 16,
+          "correct": 72,
+          "falseNotCalled": 0,
+          "questions": 180,
+          "runs": 90,
+          "unknown": 108,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "H10": {
+          "complete": 0,
+          "correct": 12,
+          "falseNotCalled": 20,
+          "questions": 180,
+          "runs": 90,
+          "unknown": 144,
+          "wrong": 24,
+          "wrongRuns": 18,
+          "wrongUncertainty": 2
+        },
+        "W": {
+          "complete": 0,
+          "correct": 44,
+          "falseNotCalled": 0,
+          "questions": 180,
+          "runs": 90,
+          "unknown": 136,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "direct": {
+          "complete": 0,
+          "correct": 32,
+          "falseNotCalled": 0,
+          "questions": 180,
+          "runs": 90,
+          "unknown": 148,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        }
+      },
+      "partial": {
+        "E": {
+          "complete": 176,
+          "correct": 384,
+          "falseNotCalled": 0,
+          "questions": 448,
+          "runs": 224,
+          "unknown": 64,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "H10": {
+          "complete": 0,
+          "correct": 0,
+          "falseNotCalled": 0,
+          "questions": 448,
+          "runs": 224,
+          "unknown": 448,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "W": {
+          "complete": 96,
+          "correct": 296,
+          "falseNotCalled": 0,
+          "questions": 448,
+          "runs": 224,
+          "unknown": 152,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "direct": {
+          "complete": 30,
+          "correct": 164,
+          "falseNotCalled": 0,
+          "questions": 448,
+          "runs": 224,
+          "unknown": 284,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        }
+      }
+    },
+    "preselection": 24,
+    "referenceRuns": 48,
+    "variants": 362,
+    "words": 128
+  },
+  "H5": {
+    "examples": [
+      {
+        "E": [
+          null,
+          null
+        ],
+        "H10": [
+          "notCalled",
+          "notCalled"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "returned",
+          "notCalled"
+        ],
+        "name": "closed/low-bg-falling/ok/first/60",
+        "observed": "+S",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          "returned"
+        ],
+        "H10": [
+          "notCalled",
+          "returned"
+        ],
+        "W": [
+          null,
+          "returned"
+        ],
+        "actual": [
+          "returned",
+          "returned"
+        ],
+        "name": "closed/high-bg-rising-smb/ok/first/60",
+        "observed": "+oOyS",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ]
+      },
+      {
+        "E": [
+          "returned",
+          null
+        ],
+        "H10": [
+          "returned",
+          "notCalled"
+        ],
+        "W": [
+          "returned",
+          null
+        ],
+        "actual": [
+          "returned",
+          "returned"
+        ],
+        "name": "closed/high-bg-rising-smb/ok/first/60",
+        "observed": "+bBxS",
+        "omit": [
+          "bolus.calling",
+          "bolus.returned",
+          "bolus.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          null
+        ],
+        "H10": [
+          "notCalled",
+          "notCalled"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "returned",
+          "returned"
+        ],
+        "name": "closed/high-bg-rising-smb/ok/first/60",
+        "observed": "+S",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "bolus.calling",
+          "bolus.returned",
+          "basal.branch",
+          "bolus.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          "error"
+        ],
+        "H10": [
+          "notCalled",
+          "error"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "returned",
+          "error"
+        ],
+        "name": "closed/high-bg-rising-smb/bolus-error/first/60",
+        "observed": "+oyE",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          null
+        ],
+        "H10": [
+          "error",
+          "notCalled"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "returned",
+          "error"
+        ],
+        "name": "closed/high-bg-rising-smb/bolus-error/first/60",
+        "observed": "+bxE",
+        "omit": [
+          "basal.returned",
+          "bolus.calling",
+          "bolus.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          "uncertainDelivery"
+        ],
+        "H10": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "returned",
+          "uncertainDelivery"
+        ],
+        "name": "closed/high-bg-rising-smb/bolus-uncertain/first/60",
+        "observed": "+oyU",
+        "omit": [
+          "basal.calling",
+          "basal.returned",
+          "basal.branch"
+        ]
+      },
+      {
+        "E": [
+          null,
+          null
+        ],
+        "H10": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "W": [
+          null,
+          null
+        ],
+        "actual": [
+          "returned",
+          "uncertainDelivery"
+        ],
+        "name": "closed/high-bg-rising-smb/bolus-uncertain/first/60",
+        "observed": "+bxU",
+        "omit": [
+          "basal.returned",
+          "bolus.calling",
+          "bolus.branch"
+        ]
+      }
+    ],
+    "groups": {
+      "complete": {
+        "E": {
+          "complete": 32,
+          "correct": 74,
+          "falseNotCalled": 0,
+          "questions": 136,
+          "runs": 68,
+          "unknown": 62,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "H10": {
+          "complete": 68,
+          "correct": 136,
+          "falseNotCalled": 0,
+          "questions": 136,
+          "runs": 68,
+          "unknown": 0,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "W": {
+          "complete": 16,
+          "correct": 58,
+          "falseNotCalled": 0,
+          "questions": 136,
+          "runs": 68,
+          "unknown": 78,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "direct": {
+          "complete": 16,
+          "correct": 58,
+          "falseNotCalled": 0,
+          "questions": 136,
+          "runs": 68,
+          "unknown": 78,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        }
+      },
+      "hiddenCall": {
+        "E": {
+          "complete": 64,
+          "correct": 400,
+          "falseNotCalled": 0,
+          "questions": 904,
+          "runs": 452,
+          "unknown": 504,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "H10": {
+          "complete": 0,
+          "correct": 58,
+          "falseNotCalled": 106,
+          "questions": 904,
+          "runs": 452,
+          "unknown": 724,
+          "wrong": 122,
+          "wrongRuns": 90,
+          "wrongUncertainty": 8
+        },
+        "W": {
+          "complete": 0,
+          "correct": 288,
+          "falseNotCalled": 0,
+          "questions": 904,
+          "runs": 452,
+          "unknown": 616,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "direct": {
+          "complete": 0,
+          "correct": 192,
+          "falseNotCalled": 0,
+          "questions": 904,
+          "runs": 452,
+          "unknown": 712,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        }
+      },
+      "partial": {
+        "E": {
+          "complete": 1088,
+          "correct": 2236,
+          "falseNotCalled": 0,
+          "questions": 2400,
+          "runs": 1200,
+          "unknown": 164,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "H10": {
+          "complete": 0,
+          "correct": 0,
+          "falseNotCalled": 0,
+          "questions": 2400,
+          "runs": 1200,
+          "unknown": 2400,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "W": {
+          "complete": 768,
+          "correct": 1916,
+          "falseNotCalled": 0,
+          "questions": 2400,
+          "runs": 1200,
+          "unknown": 484,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        },
+        "direct": {
+          "complete": 240,
+          "correct": 1070,
+          "falseNotCalled": 0,
+          "questions": 2400,
+          "runs": 1200,
+          "unknown": 1330,
+          "wrong": 0,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        }
+      }
+    },
+    "preselection": 2,
+    "referenceRuns": 70,
+    "variants": 1722,
+    "words": 128
+  },
+  "executionDifferences": 0,
+  "model": {
+    "nonCallFailures": {
+      "complete": {
+        "E": {
+          "incompatible": 4,
+          "runs": 8,
+          "wrongRuns": 2,
+          "wrongUncertainty": 1
+        },
+        "W": {
+          "incompatible": 0,
+          "runs": 8,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        }
+      },
+      "omissions": {
+        "E": {
+          "incompatible": 68,
+          "runs": 154,
+          "wrongRuns": 68,
+          "wrongUncertainty": 34
+        },
+        "W": {
+          "incompatible": 0,
+          "runs": 154,
+          "wrongRuns": 0,
+          "wrongUncertainty": 0
+        }
+      }
+    },
+    "wordCounts": {
+      "E": 128,
+      "W": 192
+    },
+    "words": [
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BE"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BOE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BOS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BOU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BOxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BOxS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BOxU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BOxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BOxyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BOxyU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BOyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BOyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BOyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+BU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoE"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoOE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoOS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoOU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoOxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoOxS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoOxU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoOxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoOxyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoOxyU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoOyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoOyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoOyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+BoU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoxS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+BoxU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoxyS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+BoxyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BoyS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+BoyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BxS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+BxU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+BxyS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+BxyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+ByE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+ByS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+ByU"
+      },
+      {
+        "E": [
+          [
+            "error",
+            "notCalled"
+          ],
+          [
+            "notCalled",
+            "error"
+          ],
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "error",
+            "notCalled"
+          ],
+          [
+            "notCalled",
+            "error"
+          ],
+          [
+            "notCalled",
+            "notCalled"
+          ],
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+E"
+      },
+      {
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+OE"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+OS"
+      },
+      {
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+OU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+OxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+OxS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+OxU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+OxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+OxyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+OxyU"
+      },
+      {
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+OyE"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+OyS"
+      },
+      {
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+OyU"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "notCalled"
+          ],
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "notCalled"
+          ],
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+S"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "uncertainDelivery"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ],
+          [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "notCalled"
+          ],
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "notCalled",
+            "uncertainDelivery"
+          ],
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ],
+          [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        ],
+        "observed": "+U"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBE"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBOE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBOS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBOU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBOxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBOxS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBOxU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBOxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBOxyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBOxyU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBOyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBOyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBOyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+bBU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoE"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoOE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoOS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoOU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoOxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoOxS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoOxU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoOxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoOxyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoOxyU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoOyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoOyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoOyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+bBoU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoxS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+bBoxU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoxyS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+bBoxyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBoyS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+bBoyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBxS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+bBxU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bBxyS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+bBxyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bByE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bByS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+bByU"
+      },
+      {
+        "E": [
+          [
+            "error",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "error",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bE"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bOE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bOS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bOU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bOxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bOxS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bOxU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bOxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bOxyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bOxyU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bOyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bOyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bOyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ],
+          [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ],
+          [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        ],
+        "observed": "+bU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boE"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boOE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boOS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boOU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boOxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boOxS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boOxU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boOxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boOxyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boOxyU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boOyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boOyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boOyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+boU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boxS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+boxU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boxyS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+boxyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+boyS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+boyU"
+      },
+      {
+        "E": [
+          [
+            "error",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "error",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bxS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ],
+          [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ],
+          [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        ],
+        "observed": "+bxU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+bxyS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+bxyU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+byE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+byS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+byU"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "error"
+          ],
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "error"
+          ],
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oE"
+      },
+      {
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oOE"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oOS"
+      },
+      {
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oOU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oOxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oOxS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oOxU"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oOxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oOxyS"
+      },
+      {
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oOxyU"
+      },
+      {
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oOyE"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oOyS"
+      },
+      {
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oOyU"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oS"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "uncertainDelivery"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "notCalled",
+            "uncertainDelivery"
+          ],
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+oU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oxE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oxS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+oxU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oxyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oxyS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+oxyU"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "error"
+          ],
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "error"
+          ],
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oyE"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+oyS"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "uncertainDelivery"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "notCalled",
+            "uncertainDelivery"
+          ],
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+oyU"
+      },
+      {
+        "E": [
+          [
+            "error",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "error",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+xE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+xS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ],
+          [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "notCalled"
+          ],
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ],
+          [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        ],
+        "observed": "+xU"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+xyE"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+xyS"
+      },
+      {
+        "E": [
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+xyU"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "error"
+          ],
+          [
+            "returned",
+            "error"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "error"
+          ],
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "error"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+yE"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "returned",
+            "returned"
+          ]
+        ],
+        "observed": "+yS"
+      },
+      {
+        "E": [
+          [
+            "notCalled",
+            "uncertainDelivery"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "W": [
+          [
+            "notCalled",
+            "returned"
+          ],
+          [
+            "notCalled",
+            "uncertainDelivery"
+          ],
+          [
+            "returned",
+            "returned"
+          ],
+          [
+            "returned",
+            "uncertainDelivery"
+          ]
+        ],
+        "observed": "+yU"
+      }
+    ]
+  },
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

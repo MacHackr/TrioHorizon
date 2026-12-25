@@ -96,8 +96,11 @@ def run_cases(work: Path, cases, release=True, enabled=False, linked=None, defer
         flags.append("-DHORIZON_ALERTS")
     subprocess.run(["swiftc", "-module-name", "LoopBoundary", *setup, "-warnings-as-errors",
                     *flags, *files, program, *fixtures, *libraries, "-o", binary], check=True)
+    # Each linked variant runs the complete scenario pipeline, including repeated
+    # controls. Larger omission campaigns should also work on slower hosts.
+    timeout = max(120, len(cases) * 0.25) if linked else 120
     data = subprocess.check_output([binary], input=json.dumps(cases), text=True,
-                                   env={**os.environ, "TZ": "Europe/Berlin"}, timeout=120)
+                                   env={**os.environ, "TZ": "Europe/Berlin"}, timeout=timeout)
     results = json.loads(data)
     if len(cases) != len(results):
         raise RuntimeError(f"incomplete replay of {BASE}")

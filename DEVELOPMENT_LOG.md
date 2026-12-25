@@ -260,3 +260,11 @@ Der vollständige optimierte Lauf mit Webtests nach der letzten Textänderung en
 ## 2026-12-25 · H11 · Grenze der Zuordnung vorab festgelegt
 
 [Versuchsplan](Horizon/Research/PARTIAL.md) für alle Kombinationen fehlender Aufruf- und Zweigmeldungen. Nur bei gleicher Antwort aller noch möglichen Verläufe soll eine Aussage zulässig sein. Eine zweite Auswertung lockert die Annahme, dass jeder Fehler nach dem Lesen vom Treiber kommt. Keine Änderung am App-Code oder bisherigen Messwerten. Vor dem Versuch die sechs erreichbaren Beobachtungsstellen und den Fehlerpfad im Quellcode abgeglichen.
+
+## 2026-12-25 · H11 · Eindeutigkeit bei fehlenden Beobachtungen
+
+[Messung und Gegenbeispiele](Horizon/Results/H11.md) nach Plan `ee69cd723`. Je Kontroll- und Forschungsbuild 362 Varianten aus H1 und 1.722 aus H5. Die beiden Swift-Regeln stimmen für alle 128 bzw. 192 Beobachtungen mit der vollständigen Aufzählung in Python überein. Tabellenwerte separat gegen die Messdatei geprüft. Die Grenze des Wartezeitlimits im Labor wächst für große verbundene Felder mit der Fallzahl.
+
+Der erweiterte gemeinsame Verlust verdeckt in 90 bzw. 452 Varianten mindestens einen ganzen Aufruf. Bei zwei bzw. acht Varianten schreibt H10 eine Ungewissheit dem falschen Schritt zu. Der weitere Ansatz W vermeidet im Modell falsche Aussagen, enthält sich aber auch bei 36 von 48 bzw. 78 von 136 eigentlich vollständig beobachteten Antworten. Das engere Modell E versagt bei zusätzlichen Fehlerquellen. Beide bleiben Laborvarianten. Nächste Frage ist ein positiver Beleg direkt am Fehlerrückruf.
+
+Die separat aus dem unveränderten Release exportierten Tests meldeten erneut 28 bestandene Glättungstests und vier Probleme in einem parametrisierten Test unter 234 Tests des Algorithmuspakets. Gleiche Szenarien und Felder wie zu Beginn, Exitcode 1 unverändert.

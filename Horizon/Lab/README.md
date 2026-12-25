@@ -17,7 +17,7 @@ python3 Horizon/verify.py
 python3 Horizon/verify.py --release --web --links
 ```
 
-- `--quick` prüft die Trennung von App und Forschungscode, den Swift-Kern, die Aufgabenzuordnung und den Webexport einschließlich der 48 Vergleichsfälle. Der vollständige Lauf prüft zusätzlich die Release-Szenarien, die Charakterisierung und H1 bis H10. Die Zeitwerte in H7 werden aus den hinterlegten Blöcken nachgerechnet.
+- `--quick` prüft die Trennung von App und Forschungscode, den Swift-Kern, die Aufgabenzuordnung und den Webexport einschließlich der 48 Vergleichsfälle. Der vollständige Lauf prüft zusätzlich die Release-Szenarien, die Charakterisierung und H1 bis H11. Die Zeitwerte in H7 werden aus den hinterlegten Blöcken nachgerechnet.
 - `--release` aktiviert die Optimierung für die Swift-Pakettests. `--web` ergänzt die [Browsertests](../Site/README.md). Die Prüfung für das Apple-SDK ist bei fehlendem Xcode ausdrücklich als übersprungen markiert. Details stehen in `build/horizon/verify/`.
 - `--links` prüft die statischen Verweise und Codezitate offline. Dazu werden zusätzlich die fünf in der [Treiberanalyse](../Research/DRIVERS.md) zitierten Pumpen-Submodule benötigt.
 - `--reference` startet zusätzlich die **beiden ursprünglichen Testsuiten**. Der [separate Läufer](legacy.py) entpackt hierzu die benötigten Pfade aus dem exakt fixierten Git-Objekt mit `git archive` und `tar` in ein temporäres Verzeichnis unter `build/horizon/`. Er setzt die Testoptionen aus dem [Referenzprotokoll](../../DEVELOPMENT_LOG.md#referenztests-unter-linux), deaktiviert die Aufzeichnung neuer Referenzwerte und stellt unter Linux den lokalen Kompatibilitätsadapter bereit. Ein fehlgeschlagener Test bleibt ein Fehler mit Exitcode 1, auch bei den vier bekannten Abweichungen. Die Zusammenfassung liegt in `build/horizon/reference-status.json`.
@@ -159,6 +159,16 @@ python3 Horizon/Lab/omissions.py
 ```
 
 [H10](../Results/H10.md) benötigt das frühere Git-Objekt `a721139eec8868e6824b45cb316d1b6c0b6ab644`. Der Versuch kompiliert für H1 und H5 je eine Referenz, eine deaktivierte und zwei aktive Fassungen. Nur in den temporären aktiven Fassungen gibt es die gezielten Auslassungen. Der [Vorhervergleich](../Results/H10-before.json) bleibt als Negativkontrolle eingefroren und muss vor jeder Auswertung der [aktuell geprüften Fassung](../Results/H10.json) reproduziert werden. Keine Änderung der Referenz mit `--write`.
+
+## H11 · Gegenprobe mit unvollständigen Belegen
+
+```bash
+python3 Horizon/Lab/partial.py
+```
+
+[H11](../Results/H11.md) unterdrückt im temporären Swift-Programm alle Teilmengen der tatsächlich erreichbaren Eingänge, Rückkehrmeldungen und gesetzten Zweigmerkmale. Die Erfassung in [PartialEvidence.swift](PartialEvidence.swift) sieht erst das, was tatsächlich beim Beobachter eingeht. Die beiden Regeln werden in einem separaten Swift-Prozess berechnet, unabhängig von Testbezeichnung und Störerzeugung. Überprüft werden alle 192 zulässigen Empfangsmuster im weiteren Modell, darunter die 128 im engeren Modell, anhand einer Aufzählung aller vereinbaren Ursprünge in Python. Anschließend wird die Verteilung der Antworten über die beiden Versuchsreihen mit den Angaben des Treiberdoubles verglichen.
+
+Für den verbundenen Teil wird die Szenarioberechnung bei jeder Variante tatsächlich wiederholt. Die zeitliche Obergrenze des Laborprozesses steigt deshalb bei großen verbundenen Testfeldern mit deren Umfang. Sie hat keinen Bezug zu einem Zeitlimit in Trio. Die beiden Regeln sind ausschließlich im Labor enthalten.
 
 ## Trennung von App und Experiment
 

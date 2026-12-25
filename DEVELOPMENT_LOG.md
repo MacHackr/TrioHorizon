@@ -158,3 +158,7 @@ Ergänzende [Zeitmessung](Horizon/Results/H7.md#explorative-zeitmessung-des-tran
 ## 2026-12-25 · Hinweise bei widersprüchlicher Spur
 
 [Entscheidung 08](Horizon/Research/DECISIONS.md#08--qualität-der-spur-von-der-zuordnung-trennen) trennt einen unbestätigten Hinweis von einem verlässlich erfassten Aufrufergebnis. Die ältere Historie nennt auch allgemeine Aufruffehler und Lücken. Die Web-Demo zeigt eine ausgelassene und eine später eingehende Meldung. 35 Swift-Tests einschließlich 2.048 Teilfolgen der Kontextprüfung, H3b, H7, Swift-Simulator-Syntax und alle neun Browserprüfungen einschließlich axe-core bestanden. Native Darstellung und menschliche Interpretation bleiben ungeprüft.
+
+## 2026-12-25 · H8 · Den Alarmpfad genauer vergleichen
+
+Die frühe Ausführungsprüfung erfasste nur den Aufruf von `processError`. Der [Prüfplan](Horizon/Research/INTERRUPTIONS.md#h8--bis-zur-anforderung-eines-alarms) erweitert diese Grenze bis zur Anforderung am Alarmmanager. Quelltext von Klassifikation, Wartebedingung, Alarmaufbau und nachgelagerten Filtern überprüft. Die Durchführung steht aus. Keine Veränderung der Alarme.

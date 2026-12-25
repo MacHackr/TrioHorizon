@@ -18,7 +18,7 @@ struct HorizonRecorderTests {
         let recorder = HorizonRecorder { spy.append($0) }
         let id = UUID()
         let now = Date()
-        let value = await recorder.begin(at: now).observe(uncertain: { _ in false }) {
+        let value = await recorder.begin(at: now).observe(classify: { _ in .other }) {
             HorizonRun.current?.created(id)
             HorizonRun.current?.note(.calculationReady)
             HorizonRun.current?.note(.automatic)
@@ -40,22 +40,68 @@ struct HorizonRecorderTests {
         let recorder = HorizonRecorder { spy.append($0) }
         let failure = Failure()
         do {
-            _ = try await recorder.begin(at: Date()).observe(uncertain: { $0 is Failure }) {
+            _ = try await recorder.begin(at: Date()).observe(classify: { $0 is Failure ? .uncertainDelivery : .other }) {
                 throw failure
             }
             Issue.record("Observation swallowed an error")
         } catch {
             #expect(error as? Failure === failure)
         }
-        #expect(spy.frames.last?.event == .failed(uncertain: true))
+        #expect(spy.frames.last?.event == .unconfirmedCalls(uncertain: true))
         #expect(HorizonRun.current == nil)
+    }
+
+    @Test func missingSelectionCannotMakeAPumpFailureLookLikeNoCall() async {
+        for kind in [HorizonFailure.other, .pump, .uncertainDelivery] {
+            let spy = FrameSpy()
+            let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
+            let failure = Failure()
+            do {
+                _ = try await run.observe(classify: { _ in kind }) {
+                    run.created(UUID())
+                    run.note(.calculationReady)
+                    run.note(.automatic)
+                    throw failure
+                }
+                Issue.record("Expected original failure")
+            } catch { #expect(error as? Failure === failure) }
+            #expect(spy.frames.count == 5)
+            let record = spy.frames.reduce(into: HorizonRecord(id: 1)) { $0.receive($1) }
+            if kind == .other {
+                #expect(record.outcome == .preparationFailed)
+                #expect(record.basal == .notCalled && record.bolus == .notCalled)
+            } else {
+                #expect(spy.frames.last?.event == .unconfirmedCalls(uncertain: kind == .uncertainDelivery))
+                #expect(record.outcome == .incomplete)
+                #expect(record.basal == .unknown && record.bolus == .unknown)
+                #expect(record.hasUnverifiedSignal == (kind == .uncertainDelivery))
+            }
+        }
+    }
+
+    @Test func disagreementHasExactlyOneExitEvenOnRegularReturn() async {
+        let spy = FrameSpy()
+        let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
+        let id = UUID()
+        let result = await run.observe(classify: { _ in .other }) {
+            run.created(id)
+            run.note(.calculationReady)
+            run.note(.automatic)
+            run.selected(id)
+            run.recordBranches(.init(basal: true, bolus: false))
+            return true
+        }
+        #expect(result)
+        #expect(spy.frames.count == 6)
+        #expect(spy.frames.last?.event == .unconfirmedCalls(uncertain: false))
+        #expect(!spy.frames.contains { $0.event == .finished(enacted: true) })
     }
 
     @Test func cancellationStillEscapes() async {
         let spy = FrameSpy()
         let recorder = HorizonRecorder { spy.append($0) }
         let task = Task {
-            try await recorder.begin(at: Date()).observe(uncertain: { _ in false }) {
+            try await recorder.begin(at: Date()).observe(classify: { _ in .other }) {
                 withUnsafeCurrentTask { $0?.cancel() }
                 try Task.checkCancellation()
                 return true
@@ -77,7 +123,7 @@ struct HorizonRecorderTests {
             for index in 0 ..< 128 {
                 tasks.addTask {
                     let id = UUID()
-                    _ = await recorder.begin(at: Date()).observe(uncertain: { _ in false }) {
+                    _ = await recorder.begin(at: Date()).observe(classify: { _ in .other }) {
                         HorizonRun.current?.created(id)
                         await Task.yield()
                         HorizonRun.current?.note(.calculationReady)
@@ -99,7 +145,7 @@ struct HorizonRecorderTests {
     @Test func nilIDCannotMatchNilID() async {
         let spy = FrameSpy()
         let recorder = HorizonRecorder { spy.append($0) }
-        _ = await recorder.begin(at: Date()).observe(uncertain: { _ in false }) {
+        _ = await recorder.begin(at: Date()).observe(classify: { _ in .other }) {
             HorizonRun.current?.created(nil)
             HorizonRun.current?.selected(nil)
             return false
@@ -118,7 +164,7 @@ struct HorizonRecorderTests {
                 for repeated in [false, true] {
                     let spy = FrameSpy()
                     let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
-                    let value = await run.observe(uncertain: { _ in false }) {
+                    let value = await run.observe(classify: { _ in .other }) {
                         let id = UUID()
                         run.created(id)
                         run.note(.calculationReady)
@@ -165,7 +211,7 @@ struct HorizonRecorderTests {
                     let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
                     let failure = Failure()
                     do {
-                        _ = try await run.observe(uncertain: { _ in true }) {
+                        _ = try await run.observe(classify: { _ in .uncertainDelivery }) {
                             let id = UUID()
                             run.created(id)
                             run.note(.calculationReady)
@@ -200,7 +246,7 @@ struct HorizonRecorderTests {
         let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
         let failure = Failure()
         do {
-            _ = try await run.observe(uncertain: { _ in true }) {
+            _ = try await run.observe(classify: { _ in .uncertainDelivery }) {
                 let id = UUID()
                 run.created(id)
                 run.note(.calculationReady)
@@ -232,7 +278,7 @@ struct HorizonRecorderTests {
                     let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
                     let failure = Failure()
                     do {
-                        _ = try await run.observe(uncertain: { _ in uncertain }) {
+                        _ = try await run.observe(classify: { _ in uncertain ? .uncertainDelivery : .pump }) {
                             let id = UUID()
                             run.created(id)
                             run.note(.calculationReady)
@@ -269,7 +315,7 @@ struct HorizonRecorderTests {
         let spy = FrameSpy()
         let run = HorizonRecorder { spy.append($0) }.begin(at: Date())
         do {
-            _ = try await run.observe(uncertain: { _ in true }) {
+            _ = try await run.observe(classify: { _ in .uncertainDelivery }) {
                 let id = UUID()
                 run.created(id)
                 run.note(.calculationReady)
@@ -293,7 +339,7 @@ struct HorizonRecorderTests {
         let first = recorder.begin(at: Date())
         for index in 1 ... 3 {
             let run = index == 1 ? first : recorder.begin(at: Date())
-            let result = await run.observe(uncertain: { _ in false }) {
+            let result = await run.observe(classify: { _ in .other }) {
                 let id = UUID()
                 run.created(id)
                 run.note(.calculationReady)
@@ -324,7 +370,7 @@ struct HorizonFinalizationTests {
         let run = recorder.begin(at: Date())
         let id = UUID()
         weak var retained: NSObject?
-        _ = await run.observe(uncertain: { _ in false }) {
+        _ = await run.observe(classify: { _ in .other }) {
             let key = NSObject()
             retained = key
             HorizonRun.current?.created(id)
@@ -350,7 +396,7 @@ struct HorizonFinalizationTests {
         let recorder = HorizonRecorder { spy.append($0) }
         let first = recorder.begin(at: Date())
         let id = UUID()
-        _ = await first.observe(uncertain: { _ in false }) {
+        _ = await first.observe(classify: { _ in .other }) {
             HorizonRun.current?.created(id)
             HorizonRun.current?.selected(id, objectID: 1)
             HorizonRun.current?.recordBranches(.init(basal: false, bolus: false))
@@ -358,7 +404,7 @@ struct HorizonFinalizationTests {
         }
         await first.observeReport {
             let second = recorder.begin(at: Date())
-            _ = await second.observe(uncertain: { _ in false }) {
+            _ = await second.observe(classify: { _ in .other }) {
                 #expect(HorizonRun.current === second && HorizonRun.reporting === first)
                 HorizonRun.current?.created(UUID())
                 return false

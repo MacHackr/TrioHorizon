@@ -1,0 +1,189 @@
+{
+  "H1": {
+    "active": 7032,
+    "controls": 48,
+    "counterexamples": [],
+    "groups": {
+      "before": {
+        "complete": 24,
+        "correct": 48,
+        "falseNotCalled": 0,
+        "questions": 48,
+        "runs": 24,
+        "uncertainty": {
+          "lost": 0,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "first": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "questions": 2336,
+        "runs": 1168,
+        "uncertainty": {
+          "lost": 384,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 2336,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "intactExit": {
+        "complete": 24,
+        "correct": 48,
+        "falseNotCalled": 0,
+        "questions": 2336,
+        "runs": 1168,
+        "uncertainty": {
+          "lost": 0,
+          "right": 8,
+          "unassigned": 376,
+          "wrong": 0
+        },
+        "unknown": 2288,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "last": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "questions": 2336,
+        "runs": 1168,
+        "uncertainty": {
+          "lost": 384,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 2336,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "selection": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "questions": 2336,
+        "runs": 1168,
+        "uncertainty": {
+          "lost": 0,
+          "right": 0,
+          "unassigned": 384,
+          "wrong": 0
+        },
+        "unknown": 2336,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "selection+first": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "questions": 2336,
+        "runs": 1168,
+        "uncertainty": {
+          "lost": 384,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 2336,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "selection+last": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "questions": 2336,
+        "runs": 1168,
+        "uncertainty": {
+          "lost": 384,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 2336,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      }
+    }
+  },
+  "H5": {
+    "active": 206,
+    "controls": 70,
+    "counterexamples": [],
+    "groups": {
+      "complete": {
+        "complete": 70,
+        "correct": 140,
+        "falseNotCalled": 0,
+        "questions": 140,
+        "runs": 70,
+        "uncertainty": {
+          "lost": 0,
+          "right": 21,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "first": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "questions": 136,
+        "runs": 68,
+        "uncertainty": {
+          "lost": 21,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 136,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "selection": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "questions": 136,
+        "runs": 68,
+        "uncertainty": {
+          "lost": 0,
+          "right": 0,
+          "unassigned": 21,
+          "wrong": 0
+        },
+        "unknown": 136,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      }
+    }
+  },
+  "executionDifferences": 0,
+  "previous": "10377ccf25328b4fc1cc4f953fefca9afaa0748f",
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

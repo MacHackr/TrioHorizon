@@ -32,7 +32,7 @@ enum HorizonEvent: Equatable, Sendable {
     case selected(HorizonLink)
     case calling(HorizonCommand)
     case returned(HorizonCommand)
-    case unconfirmedCalls
+    case unconfirmedCalls(uncertain: Bool)
     case finished(enacted: Bool)
     case failed(uncertain: Bool)
     case reported(HorizonMark, readToWrite: HorizonLink)
@@ -91,7 +91,8 @@ struct HorizonRecord: Identifiable, Equatable, Sendable {
     mutating func receive(_ frame: HorizonFrame) {
         guard frame.run == id else { return }
         if case .failed(uncertain: true) = frame.event { receivedUncertainty = true }
-        if case .unconfirmedCalls = frame.event {
+        if case let .unconfirmedCalls(uncertain) = frame.event {
+            if uncertain { receivedUncertainty = true }
             invalidate()
             return
         }

@@ -54,6 +54,7 @@ Gezählt sind eindeutige richtige Antworten. In diesen Vergleichen blieben die �
 | [H12 · Direkter Fehlerbeleg](Results/H12.md) | Keine falschen Fehlerorte unter den geprüften Auslassungen. In 14 von 90 gezielt gestörten H1-Läufen übersah die damalige Fassung dennoch Aufrufe. Falsche Belege können täuschen. |
 | [H13 · Benachrichtigungsplanung](Results/H13.md) | Zwei verschiedene Fehler können dieselbe Alarmkennung tragen. In 36 von 160 gezielt konstruierten Paaren gab es für die zweite Anforderung keinen neuen Planungsaufruf. Weder Zustellung noch Wahrnehmung geprüft. |
 | [H14 · Überspringen belegen](Results/H14.md) | Im selben H1-Versuch mit 90 verdeckten Aufrufen zog die nächste Fassung alle 180 Antworten zurück. Kein falscher Ausschluss in dieser Gruppe. Eine erfundene Negativmeldung kann weiterhin täuschen. |
+| [H15 · Abschluss](Results/H15.md) | Ein gemeinsam mit der Gültigkeit übermittelter Abschluss verhindert im Versuch falsche Antworten. Bei seinem Entzug geht auch die Ungewissheit verloren. |
 
 Die Messreihen überschneiden sich. Fallzahlen nicht addieren und keine Häufigkeiten im Alltag ableiten. Die Berichte verlinken Daten und Programme. Ältere negative Befunde bleiben in der Entwicklungshistorie nachvollziehbar.
 

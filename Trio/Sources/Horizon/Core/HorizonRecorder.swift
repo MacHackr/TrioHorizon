@@ -34,6 +34,10 @@ struct HorizonBranches: Equatable, Sendable {
     var bolus: Bool?
 }
 
+/// A pump error rules out treating a missing observation as proof of a pre-call failure.
+/// The type alone cannot identify a call.
+enum HorizonFailure: Sendable { case other, pump, uncertainDelivery }
+
 final class HorizonRun: @unchecked Sendable {
     @TaskLocal static var current: HorizonRun?
     @TaskLocal static var reporting: HorizonRun?
@@ -60,7 +64,7 @@ final class HorizonRun: @unchecked Sendable {
     }
 
     func observe(
-        uncertain: (Error) -> Bool,
+        classify: (Error) -> HorizonFailure,
         operation: () async throws -> Bool
     ) async rethrows -> Bool {
         do {
@@ -68,7 +72,8 @@ final class HorizonRun: @unchecked Sendable {
             finish(.finished(enacted: enacted))
             return enacted
         } catch {
-            finish(.failed(uncertain: uncertain(error)))
+            let failure = classify(error)
+            finish(.failed(uncertain: failure == .uncertainDelivery), failure: failure)
             throw error
         }
     }
@@ -90,8 +95,9 @@ final class HorizonRun: @unchecked Sendable {
         }
     }
 
-    private func finish(_ terminal: HorizonEvent) {
+    private func finish(_ terminal: HorizonEvent, failure: HorizonFailure? = nil) {
         let agrees = lock.withLock {
+            if let failure, failure != .other, !sawSelection { return false }
             if case .failed = terminal, sawSelection {
                 let last: HorizonCommand? = observed.bolus ? .bolus : (observed.basal ? .basal : nil)
                 guard let last, failureSite == last, !repeatedFailure else { return false }
@@ -110,9 +116,9 @@ final class HorizonRun: @unchecked Sendable {
             }
             return branches.bolus == observed.bolus
         }
-        if !agrees { note(.unconfirmedCalls) }
-        // Even after invalidation an uncertainty signal must survive without attribution.
-        note(terminal)
+        // Never send an ordinary result after a separate invalidation that could go missing.
+        let outcome = agrees ? terminal : .unconfirmedCalls(uncertain: failure == .uncertainDelivery)
+        note(outcome)
     }
 
     /// Finalization can overlap a newer loop. Do not recover this scope by asking for the latest run.

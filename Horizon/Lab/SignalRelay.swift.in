@@ -82,7 +82,7 @@ struct Exercise {
             let at = Date(timeIntervalSince1970: Double(1000 + 300 * run))
             let item = HorizonMonitor.recorder.begin(at: at)
             let id = UUID()
-            _ = await item.observe(uncertain: HorizonMonitor.uncertain) {
+            _ = await item.observe(classify: HorizonMonitor.classify) {
                 item.created(id)
                 item.note(.calculationReady)
                 item.note(.automatic)
@@ -135,7 +135,8 @@ struct Exercise {
             }
             snapshots.append(Snapshot(
                 effects: Spy.effects, signals: signatures, reversed: history.signals.clockMovedBackwards,
-                classifier: error.map { [HorizonMonitor.uncertain($0), HorizonMonitor.uncertain(APSError.pumpError($0))] },
+                classifier: error.map { [HorizonMonitor.classify($0) == .uncertainDelivery,
+                                         HorizonMonitor.classify(APSError.pumpError($0)) == .uncertainDelivery] },
                 recordsUnchanged: history.journal == baseline
             ))
             #else

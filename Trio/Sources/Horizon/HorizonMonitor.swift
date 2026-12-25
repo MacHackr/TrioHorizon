@@ -37,10 +37,13 @@ enum HorizonMonitor {
         DispatchQueue.main.async { HorizonHistory.session.publish(mailbox.take()) }
     }
 
-    static func uncertain(_ error: Error) -> Bool {
-        if case PumpManagerError.uncertainDelivery = error { return true }
-        if case let APSError.pumpError(inner) = error, case PumpManagerError.uncertainDelivery = inner { return true }
-        return false
+    static func classify(_ error: Error) -> HorizonFailure {
+        if case PumpManagerError.uncertainDelivery = error { return .uncertainDelivery }
+        if case let APSError.pumpError(inner) = error {
+            if case PumpManagerError.uncertainDelivery = inner { return .uncertainDelivery }
+            return .pump
+        }
+        return error is PumpManagerError ? .pump : .other
     }
 }
 #endif

@@ -403,7 +403,7 @@ final class BaseAPSManager: APSManager, Injectable {
 
             do {
                 #if TRIO_HORIZON
-                    let enacted = try await observation.observe(uncertain: HorizonMonitor.uncertain) {
+                    let enacted = try await observation.observe(classify: HorizonMonitor.classify) {
                         try await self.executeLoop(loopStatRecord: &loopStatRecord)
                     }
                 #else

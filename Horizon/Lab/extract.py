@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 
-from frosty import BASE, LAB, ROOT, source
+from frosty import BASE, LAB, ROOT, git, source
 
 MANAGER = "Trio/Sources/APS/APSManager.swift"
 OPEN_APS = "Trio/Sources/APS/OpenAPS/OpenAPS.swift"
@@ -24,8 +24,13 @@ def member(text, begin):
     return between(text, begin, "\n    }\n") + "\n    }"
 
 
-def assemble(release=True, integrated=False):
+def assemble(release=True, integrated=False, revision=None):
+    if revision and release:
+        raise ValueError("the reference is pinned")
+
     def read(rel):
+        if revision:
+            return git("show", f"{revision}:{rel}")
         return source(rel) if release else (ROOT / rel).read_text()
 
     aps, storage, ring = [read(f) for f in (MANAGER, OPEN_APS, RING)]
@@ -65,15 +70,22 @@ def assemble(release=True, integrated=False):
     return template
 
 
-def run_cases(work: Path, cases, release=True, enabled=False, linked=None, deferred=False, alert_code=None):
+def run_cases(work: Path, cases, release=True, enabled=False, linked=None, deferred=False, alert_code=None,
+              *, observer_variant=None):
     if enabled and release:
         raise ValueError("the reference has no recorder")
     label = "Frosty" if release else ("Horizon" if enabled else "Control")
     program = work / (label + ".swift")
-    program.write_text(assemble(release, linked is not None) + (alert_code or ""))
     binary = work / label
     flags = ["-DTRIO_HORIZON"] if enabled else []
     files = [] if release else [*sorted((APP / "Core").glob("*.swift")), APP / "HorizonMonitor.swift"]
+    if observer_variant:
+        if not enabled or deferred or alert_code:
+            raise ValueError("source omissions are restricted to the active observation experiment")
+        code, files = observer_variant(work, linked is not None)
+    else:
+        code = assemble(release, linked is not None)
+    program.write_text(code + (alert_code or ""))
     setup, fixtures, libraries = linked or (["-swift-version", "5", "-parse-as-library"], [], [])
     if linked:
         flags.append("-DHORIZON_PIPELINE")

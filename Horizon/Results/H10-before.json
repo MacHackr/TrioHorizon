@@ -1,0 +1,1731 @@
+{
+  "H1": {
+    "complete": {
+      "counts": {
+        "complete": 48,
+        "correct": 96,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 8,
+        "questions": 96,
+        "runs": 48,
+        "unknown": 0,
+        "unverifiedWarnings": 0,
+        "wrong": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "wrong": []
+    },
+    "omissions": {
+      "counts": {
+        "complete": 0,
+        "correct": 12,
+        "falseNotCalled": 20,
+        "incomingUncertainty": 20,
+        "questions": 164,
+        "runs": 82,
+        "unknown": 128,
+        "unverifiedWarnings": 16,
+        "wrong": 24,
+        "wrongRuns": 18,
+        "wrongUncertainty": 2
+      },
+      "wrong": [
+        {
+          "expected": [
+            "returned",
+            "notCalled"
+          ],
+          "name": "closed/basal/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "notCalled",
+            "returned"
+          ],
+          "name": "closed/bolus/ok/first/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/both/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/both/ok/first/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/both/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/both/bolus-error/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "error"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/both/bolus-error/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "error",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/both/bolus-uncertain/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "uncertainDelivery"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/both/bolus-uncertain/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "notCalled"
+          ],
+          "name": "closed/basal/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "notCalled",
+            "returned"
+          ],
+          "name": "closed/bolus/ok/prior/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/both/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/both/ok/prior/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/both/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/both/bolus-error/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "error"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/both/bolus-error/prior/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "error",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/both/bolus-uncertain/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "uncertainDelivery"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/both/bolus-uncertain/prior/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        }
+      ]
+    }
+  },
+  "H5": {
+    "complete": {
+      "counts": {
+        "complete": 70,
+        "correct": 140,
+        "falseNotCalled": 0,
+        "incomingUncertainty": 21,
+        "questions": 140,
+        "runs": 70,
+        "unknown": 0,
+        "unverifiedWarnings": 0,
+        "wrong": 0,
+        "wrongRuns": 0,
+        "wrongUncertainty": 0
+      },
+      "wrong": []
+    },
+    "omissions": {
+      "counts": {
+        "complete": 0,
+        "correct": 58,
+        "falseNotCalled": 106,
+        "incomingUncertainty": 69,
+        "questions": 816,
+        "runs": 408,
+        "unknown": 636,
+        "unverifiedWarnings": 53,
+        "wrong": 122,
+        "wrongRuns": 90,
+        "wrongUncertainty": 8
+      },
+      "wrong": [
+        {
+          "expected": [
+            "returned",
+            "notCalled"
+          ],
+          "name": "closed/low-bg-falling/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "notCalled"
+          ],
+          "name": "closed/low-bg-falling/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/high-bg-rising-smb/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/high-bg-rising-smb/ok/first/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/high-bg-rising-smb/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/high-bg-rising-smb/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/high-bg-rising-smb/ok/prior/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/high-bg-rising-smb/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/high-bg-rising-smb/bolus-error/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "error"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/high-bg-rising-smb/bolus-error/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "error",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/high-bg-rising-smb/bolus-uncertain/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "uncertainDelivery"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/high-bg-rising-smb/bolus-uncertain/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/post-meal-cob-active/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/post-meal-cob-active/ok/first/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/post-meal-cob-active/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/post-meal-cob-active/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/post-meal-cob-active/ok/prior/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/post-meal-cob-active/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/post-meal-cob-active/bolus-error/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "error"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/post-meal-cob-active/bolus-error/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "error",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/post-meal-cob-active/bolus-uncertain/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "uncertainDelivery"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/post-meal-cob-active/bolus-uncertain/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "notCalled"
+          ],
+          "name": "closed/temp-target-active/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "notCalled"
+          ],
+          "name": "closed/temp-target-active/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/override-active/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/override-active/ok/first/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/override-active/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/override-active/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/override-active/ok/prior/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/override-active/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/override-active/bolus-error/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "error"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/override-active/bolus-error/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "error",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/override-active/bolus-uncertain/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "uncertainDelivery"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/override-active/bolus-uncertain/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/dynamic-isf-logarithmic/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/dynamic-isf-logarithmic/ok/first/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/dynamic-isf-logarithmic/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/dynamic-isf-logarithmic/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/dynamic-isf-logarithmic/ok/prior/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/dynamic-isf-logarithmic/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/dynamic-isf-logarithmic/bolus-error/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "error"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/dynamic-isf-logarithmic/bolus-error/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "error",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/dynamic-isf-logarithmic/bolus-uncertain/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "uncertainDelivery"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/dynamic-isf-logarithmic/bolus-uncertain/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/dynamic-isf-sigmoid/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/dynamic-isf-sigmoid/ok/first/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/dynamic-isf-sigmoid/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/dynamic-isf-sigmoid/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/dynamic-isf-sigmoid/ok/prior/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/dynamic-isf-sigmoid/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/dynamic-isf-sigmoid/bolus-error/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "error"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/dynamic-isf-sigmoid/bolus-error/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "error",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/dynamic-isf-sigmoid/bolus-uncertain/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "uncertainDelivery"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/dynamic-isf-sigmoid/bolus-uncertain/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/autosens-resistance/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/autosens-resistance/ok/first/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/autosens-resistance/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/autosens-resistance/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/autosens-resistance/ok/prior/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/autosens-resistance/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/autosens-resistance/bolus-error/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "error"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/autosens-resistance/bolus-error/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "error",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/autosens-resistance/bolus-uncertain/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "uncertainDelivery"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/autosens-resistance/bolus-uncertain/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "notCalled"
+          ],
+          "name": "closed/autosens-sensitivity/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "notCalled"
+          ],
+          "name": "closed/autosens-sensitivity/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "notCalled"
+          ],
+          "name": "closed/smb-disabled-temp-only/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "notCalled"
+          ],
+          "name": "closed/smb-disabled-temp-only/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/suspend-resume/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/suspend-resume/ok/first/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/suspend-resume/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/suspend-resume/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/suspend-resume/ok/prior/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/suspend-resume/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/suspend-resume/bolus-error/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "error"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/suspend-resume/bolus-error/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "error",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/suspend-resume/bolus-uncertain/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "uncertainDelivery"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/suspend-resume/bolus-uncertain/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "notCalled"
+          ],
+          "name": "closed/dense-pump-history-24h/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "notCalled"
+          ],
+          "name": "closed/dense-pump-history-24h/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/winter-standard-time/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/winter-standard-time/ok/first/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/winter-standard-time/ok/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/winter-standard-time/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "returned"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/winter-standard-time/ok/prior/60",
+          "omit": [
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "returned",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "returned"
+          ],
+          "name": "closed/winter-standard-time/ok/prior/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned",
+            "bolus.calling",
+            "bolus.returned"
+          ],
+          "received": [
+            "notCalled",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/winter-standard-time/bolus-error/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "error"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "error"
+          ],
+          "name": "closed/winter-standard-time/bolus-error/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "error",
+            "notCalled"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/winter-standard-time/bolus-uncertain/first/60",
+          "omit": [
+            "basal.calling",
+            "basal.returned"
+          ],
+          "received": [
+            "notCalled",
+            "uncertainDelivery"
+          ]
+        },
+        {
+          "expected": [
+            "returned",
+            "uncertainDelivery"
+          ],
+          "name": "closed/winter-standard-time/bolus-uncertain/first/60",
+          "omit": [
+            "basal.returned",
+            "bolus.calling"
+          ],
+          "received": [
+            "uncertainDelivery",
+            "notCalled"
+          ]
+        }
+      ]
+    }
+  },
+  "executionDifferences": 0,
+  "previous": "a721139eec8868e6824b45cb316d1b6c0b6ab644",
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

@@ -230,3 +230,9 @@ Prüflauf unter Linux bestanden. Kontrolliert wurden das Plist-Manifest, die ach
 ## 2026-12-25 · H10 vorab festgelegt
 
 [Prüfplan](Horizon/Research/BEFORE_NUMBERING.md) für den Ausfall direkt an einer Beobachtungsstelle vor der Vergabe von Ereignisnummern. Aus der bisherigen Grammatik ergibt sich der Verdacht, dass ein fehlendes Paar eine Aussage „kein Aufruf“ erzeugen kann. Der Stand `a721139ee` ist für den Vorhervergleich fixiert. Noch keine neuen Messergebnisse. Keine Störung des Treibers oder der Original-App vorgesehen.
+
+## 2026-12-25 · H10 · Ausfall vor der Nummerierung bestätigt
+
+Der am Commit `a721139ee` festgehaltene Beobachter gab in [der gezielten Störung](Horizon/Results/H10-before.json) bei 18 von 82 H1-Varianten und 90 von 408 H5-Varianten mindestens eine falsche Antwort. In 20 bzw. 106 einzelnen Antworten hieß es fälschlich „kein Aufruf“. In zwei bzw. acht Fällen wurde eine ausdrücklich ungewisse Antwort dem falschen Aufruf zugeordnet. Die ungestörten Kontrollen waren 48/48 und 70/70 vollständig richtig. Die gemessenen Ausführungsmerkmale stimmten mit der unveränderten Referenz überein.
+
+Die [Auslassungen](Horizon/Lab/omissions.py) betreffen nur die vier Stellen zur Beobachtung in temporär kompilierten Kopien. Dies ist ein konkreter Mangel des frühen Forschungsentwurfs unter dieser angenommenen Störung. Keine Aussage über die Häufigkeit und kein beobachteter Fehler des offiziellen Trio. Eine Gegenprüfung am aufrufenden Zweig ist erforderlich.

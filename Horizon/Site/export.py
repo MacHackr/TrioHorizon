@@ -270,6 +270,45 @@ def ring_pairs():
     return selections
 
 
+def status_times(demo, rows):
+    history = report("H18")
+    if (history["primaryElapsed"], history["inclusiveEnd"], history["clock"], history["timeZone"]) != (
+            60, 660, 1_800_000_000, "Europe/Berlin"):
+        raise ValueError("review the H18 time axis")
+    de = history["locales"]["de_DE"]
+    by_name = {}
+    for row, test, view in zip(rows, history["cases"], de["primary"], strict=True):
+        if (row["name"] != test["name"] or row["truth"] != test["calls"] or view["color"] != test["ring"]):
+            raise ValueError("review the H1 and H18 case mapping")
+        by_name[row["name"]] = (test, view)
+    for key, reference in demo["reference"].items():
+        if key == "changed":  # An H1 edge case, outside the 48 main cases in H18.
+            continue
+        test, view = by_name[reference["name"]]
+        if (test["last"], test["visible"], test["error"], view["color"]) != (
+                reference["age"], reference["visible"], reference["failure"], reference["ring"]):
+            raise ValueError("the demo endpoint differs from H18")
+        reference["ringLabel"] = view["label"]
+        reference["title"] = view["sheet"]["title"]
+    paths = {}
+    for number, path in de["paths"].items():
+        case = history["cases"][int(number) - 1]
+        changes = []
+        at = 0
+        for segment in path["intervals"]:
+            value = segment["view"]
+            if segment["start"] != at or segment["end"] < at or value["sheet"]["badge"] != value["color"]:
+                raise ValueError("review time segments and colors")
+            changes.append(dict(at=at, color=value["color"], title=value["sheet"]["title"], label=value["label"]))
+            at = segment["end"] + 1
+        if at != 661 or case["number"] != int(number):
+            raise ValueError("incomplete H18 timeline")
+        paths[number] = dict(changes=changes, error=case["error"], calls=case["calls"], visible=case["visible"])
+    if sorted(map(int, paths)) != [17, 18, 22, 24, 41, 42, 46, 48]:
+        raise ValueError("review time series selection")
+    return paths
+
+
 def payload():
     h1, h2, h3a, h3b, h4, h5 = (report(k) for k in ("H1", "H2", "H3a", "H3b", "H4", "H5"))
     h6, h7, h8 = (report(k) for k in ("H6", "H7", "H8"))
@@ -302,8 +341,9 @@ def payload():
                 raise ValueError(f"equivalence class disagrees with {key} for {row['name']}")
             row[key] = inferred
     demo = exhibit(h1, h2, h6)
+    times = status_times(demo, rows)
     return dict(
-        reference=REFERENCE, demo=demo, cases=rows, primary=primary,
+        reference=REFERENCE, demo=demo, cases=rows, primary=primary, times=times,
         waits=h6["counts"], alerts=h8["variants"]["details"],
         diagnostics=diagnostics(original, rows), omissions=omissions(rows), possibilities=possibilities(),
         callbacks=callbacks(), notifications=notifications(), loss=missing_evidence(demo, rows), rings=ring_pairs(),
@@ -333,4 +373,5 @@ if __name__ == "__main__":
     if not OUT.exists() or OUT.read_text() != rendered:
         raise SystemExit("Exhibit data is stale. Review the lab reports and regenerate the site data.")
     print("Verified 10 Swift sequences, 7 compared endpoints, 2 delayed calls, 48 primary runs, "
-          "384 H9 selections, 192 H11 patterns, 160 H13 pairs, H14/H15 comparisons, 4 H16 endings and 12 H17 pairs.")
+          "384 H9 selections, 192 H11 patterns, 160 H13 pairs, H14/H15 comparisons, 4 H16 endings, "
+          "12 H17 pairs and 8 H18 time courses.")

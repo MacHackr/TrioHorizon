@@ -144,6 +144,11 @@ class Pages(unittest.TestCase):
         p = self.start()
         examples = p.evaluate("window.HorizonData.demo.samples")
         self.assertEqual(len(examples), 10)
+        references = p.evaluate("window.HorizonData.demo.reference")
+        series = json.loads((DOCS.parent / "Horizon/Results/H18.json").read_text())
+        readings = {case["name"]: view for case, view in
+                    zip(series["cases"], series["locales"]["de_DE"]["primary"], strict=True)}
+        measured = 0
         before = {}
         for slug, frames in examples.items():
             if slug in ("basal", "bolus"):
@@ -151,6 +156,11 @@ class Pages(unittest.TestCase):
                 before[slug] = p.locator("#old-status").inner_text()
             else:
                 p.select_option("#other-case", slug)
+            view = readings.get(references.get(slug, {}).get("name"))
+            self.assertEqual(p.locator("#status-words").evaluate("el => el.hidden"), view is None)
+            self.assertEqual(p.locator("#release-label").text_content(), view["label"] if view else "")
+            self.assertEqual(p.locator("#release-title").text_content(), view["sheet"]["title"] if view else "")
+            measured += int(view is not None)
             self.assertEqual(p.locator("#phase").input_value(), str(len(frames)))
             p.locator("#restart").click()
             self.assertTrue(p.locator("#back").is_disabled())
@@ -168,6 +178,7 @@ class Pages(unittest.TestCase):
             self.assertTrue(p.locator("#next").is_disabled())
             p.locator("#phase").press("ArrowLeft")
             self.assertEqual(p.locator("#phase").input_value(), str(len(frames) - 1))
+        self.assertEqual(measured, 6)
         self.assertEqual(before["basal"], before["bolus"])
         p.select_option("#other-case", "gap")
         self.assertIn("Unbestätigter Hinweis", p.locator("#caveat").inner_text())
@@ -489,6 +500,67 @@ class Pages(unittest.TestCase):
                         self.assertEqual(p.locator("#ending-" + target).inner_text(), f"{count} {suffix[result]}")
                     self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 375)
 
+    def test_status_timeline(self):
+        p = self.start("labor.html#zeitbezug", width=375)
+        point = p.locator("#time-point")
+        self.assertEqual(point.input_value(), "60")
+        for expected in (61, 90, 91):
+            p.locator("#time-forward").click()
+            self.assertEqual(point.input_value(), str(expected))
+        self.assertIn("gelb", p.locator("#time-color").inner_text())
+        p.locator("#time-back").click()
+        self.assertEqual(point.input_value(), "90")
+        self.assertIn("grün", p.locator("#time-color").inner_text())
+        point.press("End")
+        self.assertTrue(p.locator("#time-forward").is_disabled())
+        point.press("Home")
+        self.assertTrue(p.locator("#time-back").is_disabled())
+        point.press("ArrowRight")
+        self.assertEqual(point.get_attribute("aria-valuetext"), "1 Sekunde seit Abschluss")
+        p.select_option("#time-prior", "0")
+        self.assertTrue(p.locator("#time-back").is_disabled())
+        self.assertTrue(p.locator("#time-forward").is_disabled())
+        measured = p.evaluate("""() => {
+          const el = key => document.getElementById("time-" + key);
+          const paths = {};
+          for (const test of el("case").options) {
+            el("case").value = test.value;
+            el("case").dispatchEvent(new Event("change"));
+            for (const prior of el("prior").options) {
+              el("prior").value = prior.value;
+              el("prior").dispatchEvent(new Event("change"));
+              const changes = [];
+              let previous;
+              for (let t = 0; t <= 660; t++) {
+                el("point").value = t;
+                el("point").dispatchEvent(new Event("input"));
+                if (el("readout").textContent !== String(t)) throw new Error("Time readout drift");
+                const now = [el("ring").textContent, el("title").textContent, el("color").dataset.color];
+                if (JSON.stringify(now) !== previous) changes.push([t, ...now]);
+                previous = JSON.stringify(now);
+              }
+              paths[el("run").textContent] = {
+                changes, origin: el("origin").textContent, error: el("error").textContent,
+                replies: [el("basal").textContent, el("bolus").textContent]
+              };
+            }
+          }
+          return paths;
+        }""")
+        report = json.loads((DOCS.parent / "Horizon/Results/H18.json").read_text())
+        phrases = p.evaluate("window.HorizonData.demo.phrases")
+        self.assertEqual(len(measured), 8)
+        for number, path in report["locales"]["de_DE"]["paths"].items():
+            with self.subTest(case=number):
+                row = measured[f"H1 · Fall {number}"]
+                case = report["cases"][int(number) - 1]
+                self.assertEqual(row["replies"], [phrases[c] for c in case["calls"]])
+                self.assertIn({None: "Keine", "new": "08:59:59", "old": "08:56"}[case["visible"]], row["origin"])
+                self.assertIn("ein Fehler separat" if case["error"] else "kein Fehler", row["error"])
+                self.assertEqual(row["changes"], [
+                    [s["start"], s["view"]["label"], s["view"]["sheet"]["title"], s["view"]["color"]]
+                    for s in path["intervals"]])
+
     def test_mobile_menu_and_local_anchors(self):
         p = self.start(width=360)
         toggle = p.locator(".menu-button")
@@ -513,6 +585,14 @@ class Pages(unittest.TestCase):
         self.assertFalse(p.locator(".case-picker").is_visible())
         self.assertEqual(p.locator("progress").count(), 4)
         self.assertIn("kein", p.locator("#bolus").inner_text().lower())
+        # If JavaScript is unavailable the first demonstration must still be accurate.
+        selector = ("#old-label,#old-status p,#release-label,#release-title,#horizon-step,.reply strong,"
+                    "#caveat,#details p,#demo-takeaway,#boundary,#source-note")
+        self.assertTrue(p.locator("#caveat").is_visible())
+        static = p.locator(selector).all_text_contents()
+        self.assertEqual(self.errors, [])
+        p = self.start(width=360)
+        self.assertEqual(static, p.locator(selector).all_text_contents())
 
     def test_lab_static_case_matches_default(self):
         selector = "#case-name,#case-plan,#possible,#peer-numbers,#answers td"

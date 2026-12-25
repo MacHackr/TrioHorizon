@@ -104,7 +104,7 @@
         <div class="compare">
           <article class="before">
             <h3><span class="version-mark">1.1</span> Trio 1.1.0</h3>
-            <p class="caption" id="old-label">Modellierter Status am Ende des Falls</p>
+            <p class="caption" id="old-label">Statusmodell · 60 Sekunden nach Abschluss</p>
             <div class="before-body" id="old-status">
               <div class="ring-row">
                 <span class="loop-ring" aria-hidden="true"></span>
@@ -115,6 +115,11 @@
             <details>
               <summary>Was zeigt der Ring?</summary>
               <p>In den gezeigten Fällen hängt seine Farbe unter anderem davon ab, wie lange der letzte erfolgreiche Loop zurückliegt. Der Ring kann grün bleiben, obwohl ein neuer Versuch mit einem Fehler endet. Das Modell bildet ausgewählte Daten der Ansicht nach.</p>
+              <div id="status-words">
+                <p><strong>Ringtext im Labor</strong><br><span id="release-label">Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten</span></p>
+                <p><strong>Titel im Statusblatt</strong><br><span id="release-title">Zuletzt durchgeführt um 08:56</span></p>
+              </div>
+              <a class="text-link" href="labor.html#zeitbezug">Zeitpunkte im Labor vergleichen <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
             </details>
           </article>
           <article class="after">
@@ -124,10 +129,10 @@
               <div class="reply" id="basal"><span class="reply-icon uncertainDelivery"><svg class="icon " aria-hidden="true" focusable="false"><use href="#question"></use></svg></span><div><span>Temporäre Basalrate</span><strong>Abgabe laut Treiber ungewiss</strong></div></div>
               <div class="reply" id="bolus"><span class="reply-icon notCalled"><svg class="icon " aria-hidden="true" focusable="false"><use href="#minus"></use></svg></span><div><span>Automatischer Bolus</span><strong>Kein Aufruf erfasst</strong></div></div>
             </div>
-            <p class="caveat" id="caveat" hidden></p>
+            <p class="caveat" id="caveat">Ob eine Warnung ankam, ist hier nicht erfasst.</p>
             <details id="linkage">
               <summary>Zuordnung der Berechnung</summary>
-              <div id="details"><p>Die Berechnungs-ID stimmte beim Lesen und Markieren überein.</p></div>
+              <div id="details"><p>Beim Lesen stimmte die Berechnungs-ID überein.</p><p>Beim Markieren stimmte die Berechnungs-ID überein.</p><p>Gelesen und markiert wurde dieselbe Zeile.</p></div>
             </details>
           </article>
         </div>
@@ -151,7 +156,7 @@
       </div>
 
       <div class="demo-meta">
-        <p id="source-note">Synthetischer Fall aus H1 und H2. Schritte sind zur Erklärung zusammengefasst.</p>
+        <p id="source-note">Synthetischer Fall aus H1 und H2 mit Ringtext und Titel aus H18. Die Schritte sind zusammengefasst.</p>
         <a href="labor.html#aufbau">Versuchsaufbau <svg class="icon " aria-hidden="true" focusable="false"><use href="#arrow"></use></svg></a>
       </div>
       <details class="glossary">
@@ -410,6 +415,7 @@
               <li><a href="labor.html#abschluss">Eine Lücke am Ende</a>. Der neue Abschluss verhinderte falsche Zuordnungen im Test. Bei seinem Verlust fehlten auch alle Hinweise auf Ungewissheit.</li>
               <li><a href="labor.html#hinweis">Ein Hinweis ohne Zuordnung</a>. Am selben Beispiel ausprobieren, was mit einer oder zwei fehlenden Meldungen übrig bleibt.</li>
               <li><a href="#ringtext">Den Unterschied auch lesen</a>. Der Text für die Sprachausgabe übernimmt den Gerätehinweis des offenen Rings.</li>
+              <li><a href="labor.html#zeitbezug">Welche Zeit ist gemeint?</a> Nach einem neuen Fehler kann der Ring noch den vorherigen Erfolg beschreiben.</li>
             </ol>
           </details>
           <details class="simple">

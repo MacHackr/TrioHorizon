@@ -59,7 +59,7 @@
   <main id="inhalt" tabindex="-1">
     <div class="wrap lab-heading">
       <a class="text-link" href="index.html#ergebnisse"><svg class="icon back" aria-hidden="true" focusable="false"><use href="#arrow"></use></svg> Zur Projektseite</a>
-      <div class="chapter"><span>H1–H17</span> Datenlabor</div>
+      <div class="chapter"><span>H1–H18</span> Datenlabor</div>
       <h1>Welcher Ablauf <em>passt dazu?</em></h1>
       <p>Was lässt sich aus einem Status wirklich ablesen? Im Labor kannst du den Informationsstand verändern und sehen, welche der 48 synthetischen Abläufe dann noch möglich sind.</p>
     </div>
@@ -665,6 +665,62 @@
           </div>
         </div>
       </details>
+      <details class="simple" id="zeitbezug">
+        <summary><span>H18 · Welchen Versuch meint „Loop läuft normal“?</span></summary>
+        <div class="measure">
+          <strong>8 von 16</strong>
+          <div>
+            <p>In 16 Fällen endete ein automatischer Aufruf mit einem Fehler. Eine Minute später enthielt der Ringtext in acht Fällen „Loop läuft normal“. Das waren alle Fälle mit einem vier Minuten vor dem neuen Abschluss gespeicherten Erfolg. In den acht Fällen ohne vorigen Erfolg kam das nicht vor.</p>
+            <p><strong>Der Ring zeigt die Zeit seit dem letzten Erfolg.</strong> Der Titel im Blatt richtet sich nach der ausgewählten Berechnung. Der neuere Fehler hat eine eigene Anzeige. Schiebe die Zeit ab dem Abschluss weiter oder springe direkt zur nächsten Änderung.</p>
+            <div class="probe js-only" id="clocks">
+              <div class="probe-inputs">
+                <label>Neuerer Versuch
+                  <span class="select"><select id="time-case">
+                    <option value="24">Bolusantwort ungewiss</option>
+                    <option value="22">Basalantwort ungewiss</option>
+                    <option value="18">Pumpe pausiert</option>
+                    <option value="17">Beide Antworten regulär</option>
+                  </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+                </label>
+                <label>Voriger Erfolg
+                  <span class="select"><select id="time-prior">
+                    <option value="24">Um 08:56 Uhr</option>
+                    <option value="0">Keiner erfasst</option>
+                  </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+                </label>
+              </div>
+              <div class="history-range">
+                <label for="time-point">Sekunden seit Abschluss</label>
+                <output for="time-point" id="time-readout">60</output>
+                <input id="time-point" type="range" min="0" max="660" step="1" value="60">
+                <div class="range-ends" aria-hidden="true"><span>0</span><span>660</span></div>
+              </div>
+              <div class="time-jumps">
+                <button type="button" id="time-back"><svg class="icon back" aria-hidden="true"><use href="#arrow"></use></svg>Vorige Änderung</button>
+                <button type="button" id="time-forward">Nächste Änderung<svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></button>
+              </div>
+              <div class="time-values" role="status" aria-atomic="true">
+                <div class="log-witness">
+                  <div><strong id="time-color"></strong><p id="time-ring"></p></div>
+                  <div><strong>Titel im Statusblatt</strong><p id="time-title"></p></div>
+                </div>
+                <p id="time-origin"></p>
+                <p id="time-error"></p>
+              </div>
+              <dl class="time-latest">
+                <div><dt id="time-run">Neuerer Versuch</dt><dd>Start 08:59:58</dd></div>
+                <div><dt>Abschluss</dt><dd>09:00:00</dd></div>
+                <div><dt>Temporäre Basalrate</dt><dd id="time-basal"></dd></div>
+                <div><dt>Automatischer Bolus</dt><dd id="time-bolus"></dd></div>
+              </dl>
+              <p>Die Aufrufantworten dieses Versuchs ändern sich beim Verschieben der Zeit nicht.</p>
+            </div>
+            <p>Im Beispiel mit ungewisser Bolusantwort und vorigem Erfolg wechselt der Titel bei Sekunde 61. Der Ring wird bei Sekunde 91 gelb. Bei einer Pumpenpause kann die Berechnung fehlerfrei enden, während im Titel noch eine ältere Zeile steht.</p>
+            <p>Wir haben die Swift-Texte für jede Sekunde neu berechnet. Die Uhr im Versuch ist künstlich. Wie lange jemand eine bestimmte Anzeige wirklich sieht, wurde nicht gemessen. Weitere Meldungen und die tatsächliche Abgabe lassen sich daraus nicht ableiten.</p>
+            <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H18.md">Alle Zeitverläufe und Annahmen <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+          </div>
+        </div>
+      </details>
     </section>
 
     <section id="grenzen" class="wrap section limit" aria-labelledby="limits-title" tabindex="-1">
@@ -672,7 +728,7 @@
       <h2 id="limits-title">Was wurde <em>nicht geprüft?</em></h2>
       <div class="finding">
         <div><h3>Ausgeführt unter Linux</h3>
-          <p>Swift-Kerntests, ausgewählte Release-Funktionen mit Testdoubles und die Versuche H1 bis H17. Die Vergleiche mit Trio verwenden die festgeschriebene Basis <a href="https://github.com/MacHackr/TrioHorizon/tree/3491b2b12894cabc5701f9b036be00e25c685485">3491b2b</a>. Die ursprünglichen Dateien werden ohne Forschungsschalter auf Übereinstimmung geprüft.</p>
+          <p>Swift-Kerntests, ausgewählte Release-Funktionen mit Testdoubles und die Versuche H1 bis H18. Die Vergleiche mit Trio verwenden die festgeschriebene Basis <a href="https://github.com/MacHackr/TrioHorizon/tree/3491b2b12894cabc5701f9b036be00e25c685485">3491b2b</a>. Die ursprünglichen Dateien werden ohne Forschungsschalter auf Übereinstimmung geprüft.</p>
           <p>Im unveränderten Algorithmuspaket weicht ein parametrisierter Vergleich bei vier Szenarien von den hinterlegten Erwartungen ab. Die Rundung der Basalrate erklärt die Abweichungen im Codevergleich. Referenzwerte und Algorithmus blieben unangetastet.</p>
         </div>
         <div><h3>Ausstehend</h3>

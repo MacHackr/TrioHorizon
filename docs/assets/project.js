@@ -51,12 +51,15 @@
     const reference = demo.reference[selected];
     const pane = byId("old-status");
     pane.replaceChildren();
+    byId("status-words").hidden = !reference?.ringLabel;
+    text("release-label", reference?.ringLabel || "");
+    text("release-title", reference?.title || "");
     if (!reference) {
       text("old-label", "Ergänzendes Lehrbeispiel");
       pane.append(make("p", missing[selected]));
       return;
     }
-    text("old-label", "Modellierter Status am Ende des Falls");
+    text("old-label", "Statusmodell · 60 Sekunden nach Abschluss");
     const ring = make("div", "", "ring-row");
     const icon = make("span", "", "loop-ring");
     icon.setAttribute("aria-hidden", "true");
@@ -120,7 +123,9 @@
     phase.max = demo.samples[key].length;
     phase.value = phase.max;
     byId("linkage").open = false;
-    text("source-note", notes[key] || "Synthetischer Fall aus H1 und H2. Schritte sind zur Erklärung zusammengefasst.");
+    text("source-note", notes[key] || (demo.reference[key]?.ringLabel
+      ? "Synthetischer Fall aus H1 und H2 mit Ringtext und Titel aus H18. Die Schritte sind zusammengefasst."
+      : "Synthetischer Fall aus H1 und H2. Schritte sind zur Erklärung zusammengefasst."));
     drawStep(announce);
   }
 

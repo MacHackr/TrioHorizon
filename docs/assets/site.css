@@ -604,6 +604,28 @@ footer { border-top: 1px solid var(--rule); padding-block: 46px; }
 .log-witness { margin: 16px 0; gap: 14px; }
 .log-witness div { background: var(--white); border-radius: 12px; padding: 12px 16px; }
 .log-witness p { white-space: pre-line; }
+.time-jumps { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.time-jumps button {
+  display: inline-flex; gap: .45em; align-items: center; justify-content: center;
+  max-width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border-radius: 12px;
+  background: var(--white); border: 1px solid #b6cbc1; color: var(--teal);
+  font-weight: 650; font-size: .925rem; line-height: 1.3; overflow-wrap: anywhere;
+}
+.time-jumps button:enabled:hover { border-color: var(--teal); }
+#clocks { container: clocks / inline-size; }
+@container clocks (max-width: 24rem) {
+  .time-jumps button { flex: 1 1 7rem; }
+}
+#time-color::before {
+  content: ""; width: .87em; height: .87em; display: inline-block; vertical-align: -.05em;
+  margin-right: .4em; border-radius: 50%; border: .19em solid #516a64;
+}
+#time-color[data-color="loopGreen"]::before { border-color: #157658; }
+#time-color[data-color="loopYellow"]::before { border-color: #b06b0e; }
+#time-color[data-color="loopRed"]::before { border-color: #b64039; }
+.time-values .log-witness p { margin-top: 4px; }
+#time-error { margin-top: 4px; }
+#status-words p { margin-top: .8em; }
 #log-received { font-weight: 700; color: var(--teal); }
 #log-bar { margin-bottom: 12px; }
 .loss-picker { margin-top: 20px; }

@@ -353,6 +353,57 @@
   addEventListener("pageshow", showEnding);
   showEnding();
 
+  const timePoint = byId("time-point");
+  const back = byId("time-back");
+  const forward = byId("time-forward");
+  const colors = {loopGreen: "grün", loopYellow: "gelb", loopRed: "rot", secondary: "grau"};
+  const origins = {
+    old: "Der Titel bezieht sich auf die frühere Berechnung von 08:56 Uhr.",
+    new: "Der Titel bezieht sich auf die neue Berechnung von 08:59:59 Uhr.",
+    null: "Keine als ausgeführt markierte Berechnung ist ausgewählt."
+  };
+  let lastView;
+  function showClocks() {
+    const id = Number(byId("time-case").value) + Number(byId("time-prior").value);
+    const path = data.times[id];
+    const seconds = Number(timePoint.value);
+    const next = path.changes.findIndex(change => change.at > seconds);
+    const index = (next < 0 ? path.changes.length : next) - 1;
+    const current = path.changes[index];
+    const previous = seconds > current.at ? index : index - 1;
+    back.disabled = previous < 0 || path.changes.length === 1;
+    forward.disabled = next < 0;
+    if (!back.disabled) back.value = path.changes[previous].at;
+    if (!forward.disabled) forward.value = path.changes[next].at;
+    write("time-readout", seconds);
+    timePoint.setAttribute("aria-valuetext", seconds + (seconds === 1 ? " Sekunde" : " Sekunden") + " seit Abschluss");
+    // Keep the live region quiet within an interval. The Swift output is constant there.
+    if (current === lastView) return;
+    lastView = current;
+    write("time-ring", current.label);
+    write("time-title", current.title);
+    write("time-color", "Ring · " + colors[current.color]);
+    byId("time-color").dataset.color = current.color;
+    write("time-origin", origins[path.visible]);
+    write("time-error", path.error ? "Beim neueren Versuch wurde ein Fehler separat erfasst."
+      : "Beim neueren Versuch wurde kein Fehler erfasst.");
+    write("time-run", "H1 · Fall " + id);
+    write("time-basal", data.demo.phrases[path.calls[0]]);
+    write("time-bolus", data.demo.phrases[path.calls[1]]);
+  }
+  for (const button of [back, forward]) {
+    button.addEventListener("click", () => {
+      timePoint.value = button.value;
+      showClocks();
+      if (button.disabled) timePoint.focus({preventScroll: true});
+    });
+  }
+  timePoint.addEventListener("input", showClocks);
+  byId("time-case").addEventListener("change", showClocks);
+  byId("time-prior").addEventListener("change", showClocks);
+  addEventListener("pageshow", showClocks);
+  showClocks();
+
   function revealExperiment() {
     const target = byId(location.hash.slice(1));
     if (target?.matches(".experiments details")) target.open = true;

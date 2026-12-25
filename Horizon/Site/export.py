@@ -242,6 +242,34 @@ def missing_evidence(demo, rows):
     return dict(branches=branches, controls=h16["controls"])
 
 
+def ring_pairs():
+    before = report("H17-before")["locales"]
+    after = report("H17")["locales"]
+    expected = {(cause, running) for cause in ("boundary", "highlight", "missing") for running in (True, False)}
+    selections = {}
+    for locale in ("de_DE", "en_US"):
+        rows = []
+        for old, new in zip(before[locale]["pairs"], after[locale]["pairs"], strict=True):
+            if (old["left"] != new["left"] or old["left"]["label"] != old["right"]["label"]
+                    or new["left"]["label"] == new["right"]["label"]
+                    or old["left"]["color"] != "loopGreen" or old["right"]["color"] != "loopRed"
+                    or old["pump"] != 20 or old["identical"] == new["identical"]
+                    or any(old[k] != new[k] for k in ("running", "cause", "glucoseBefore", "glucoseAfter", "pump"))
+                    or new["right"]["color"] != "loopRed" or not new["right"]["issue"]):
+                raise ValueError(f"review H17 pair in {locale}")
+            common, changed = old["left"]["label"].split(", "), new["right"]["label"].split(", ")
+            if len(changed) != len(common) + 1 or common != changed[:2] + changed[3:]:
+                raise ValueError("the H17 highlight must be the only addition")
+            rows.append(dict(cause=old["cause"], running=old["running"], first=old["glucoseBefore"],
+                             second=old["glucoseAfter"], pump=old["pump"],
+                             common=old["left"]["label"], changed=new["right"]["label"], notice=changed[2]))
+        if (len(rows) != len(expected) or {(r["cause"], r["running"]) for r in rows} != expected
+                or before[locale]["oneBit"] != after[locale]["label"] or after[locale]["label"]["ambiguous"]):
+            raise ValueError("review H17 selections")
+        selections[locale] = rows
+    return selections
+
+
 def payload():
     h1, h2, h3a, h3b, h4, h5 = (report(k) for k in ("H1", "H2", "H3a", "H3b", "H4", "H5"))
     h6, h7, h8 = (report(k) for k in ("H6", "H7", "H8"))
@@ -278,7 +306,7 @@ def payload():
         reference=REFERENCE, demo=demo, cases=rows, primary=primary,
         waits=h6["counts"], alerts=h8["variants"]["details"],
         diagnostics=diagnostics(original, rows), omissions=omissions(rows), possibilities=possibilities(),
-        callbacks=callbacks(), notifications=notifications(), loss=missing_evidence(demo, rows),
+        callbacks=callbacks(), notifications=notifications(), loss=missing_evidence(demo, rows), rings=ring_pairs(),
         backlog=[row for row in h7["bursts"] if row["workload"] == "mixed"],
         connected=h5["noPriorScores"], recovery=h3a["recovery"], damaged=h3b,
         storage=dict(original=h2["h1"]["rows"], additional=h2["extra"]["rows"]),
@@ -305,4 +333,4 @@ if __name__ == "__main__":
     if not OUT.exists() or OUT.read_text() != rendered:
         raise SystemExit("Exhibit data is stale. Review the lab reports and regenerate the site data.")
     print("Verified 10 Swift sequences, 7 compared endpoints, 2 delayed calls, 48 primary runs, "
-          "384 H9 selections, 192 H11 patterns, 160 H13 pairs, H14/H15 comparisons and 4 H16 endings.")
+          "384 H9 selections, 192 H11 patterns, 160 H13 pairs, H14/H15 comparisons, 4 H16 endings and 12 H17 pairs.")

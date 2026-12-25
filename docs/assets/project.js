@@ -214,4 +214,37 @@
   }
   byId("history-count").addEventListener("input", memory);
   memory();
+
+  function ringText() {
+    const lang = byId("ring-lang").value;
+    const running = byId("ring-running").checked;
+    const cause = byId("ring-event").value;
+    const pair = data.rings[lang].find(r => r.running === running && r.cause === cause);
+    const changed = byId("ring-controls").querySelector("input[type=radio]:checked").value === "horizon";
+    const status = (seconds, notice) => {
+      if (notice) return "Mit Pumpenhinweis";
+      if (cause === "highlight") return "Ohne Pumpenhinweis";
+      return seconds === null ? "Glukosewert fehlt" : "Glukosewert " + seconds + " Sekunden alt";
+    };
+    text("ring-first", "Grün · " + status(pair.first, false));
+    text("ring-second", "Rot · " + status(pair.second, cause === "highlight"));
+    const wording = changed ? pair.changed : pair.common;
+    for (const id of ["ring-original", "ring-contrast"]) byId(id).lang = lang.replace("_", "-");
+    text("ring-original", pair.common);
+    if (changed) {
+      const [before, after] = wording.split(pair.notice);
+      byId("ring-contrast").replaceChildren(before, make("mark", pair.notice), after);
+    } else {
+      text("ring-contrast", wording);
+    }
+    text("ring-result", wording === pair.common ? "Zwei Farben, derselbe Text" : "Der Zusatz macht den Unterschied sichtbar");
+    const common = "Die Pumpe hat in beiden Fällen vor " + pair.pump + " Sekunden gemeldet. ";
+    const condition = cause === "highlight" ? "Auch das Glukosealter bleibt gleich."
+      : cause === "missing" ? "Die letzte Gerätekommunikation kann also aktuell sein, obwohl der Glukosewert fehlt."
+      : "Erst über zwölf Minuten gilt die Glukosemessung für diesen Ring als veraltet.";
+    text("ring-explanation", common + condition + (running ? " Während der Berechnung ersetzt der Fortschritt die Zeitangabe." : ""));
+  }
+  byId("ring-controls").addEventListener("change", ringText);
+  addEventListener("pageshow", ringText);
+  ringText();
 })();

@@ -59,7 +59,7 @@
   <main id="inhalt" tabindex="-1">
     <div class="wrap lab-heading">
       <a class="text-link" href="index.html#ergebnisse"><svg class="icon back" aria-hidden="true" focusable="false"><use href="#arrow"></use></svg> Zur Projektseite</a>
-      <div class="chapter"><span>H1–H16</span> Datenlabor</div>
+      <div class="chapter"><span>H1–H17</span> Datenlabor</div>
       <h1>Welcher Ablauf <em>passt dazu?</em></h1>
       <p>Was lässt sich aus einem Status wirklich ablesen? Im Labor kannst du den Informationsstand verändern und sehen, welche der 48 synthetischen Abläufe dann noch möglich sind.</p>
     </div>
@@ -645,6 +645,26 @@
           </div>
         </div>
       </details>
+      <details class="simple" id="ringvergleich">
+        <summary><span>H17 · Was geht zwischen Farbe und Text verloren?</span></summary>
+        <div class="measure">
+          <strong>6 von 6</strong>
+          <div>
+            <p>Die Pumpe hat vor 20 Sekunden gemeldet. Die letzte Glukosemessung ist genau zwölf Minuten alt. Eine Sekunde mehr beim Alter des Glukosewerts genügt für eine andere Ringfarbe im offenen Modus. Die jüngste Gerätekommunikation bleibt gleich.</p>
+            <p>In allen sechs Testpaaren pro Sprache änderte sich die Farbe bei derselben Beschriftung. Die neue Fassung nennt bei Rot den schon vorhandenen Gerätehinweis. Damit unterschieden sich jeweils die beiden Texte.</p>
+            <p><strong>Könnten zwei genauere Zeitangaben genügen?</strong> Wir haben die Beschriftungen in 1.280 Fällen im offenen Modus ohne manuelle temporäre Basalrate verglichen. Eindeutig heißt hier, dass bei derselben Information immer dieselbe Farbe vorkommt.</p>
+            <dl class="definitions">
+              <div><dt>32 von 1.280</dt><dd>Eindeutig mit dem bisherigen Text von Trio 1.1.0.</dd></div>
+              <div><dt>384 von 1.280</dt><dd>Eindeutig mit beiden exakten Kontaktzeiten zusätzlich. Ein Pumpenhinweis kann auch bei gleichen Zeiten vorliegen.</dd></div>
+              <div><dt>1.280 von 1.280</dt><dd>Eindeutig mit dem Text von Horizon. Dafür reicht das Ja oder Nein aus dem vorhandenen Gerätekennzeichen.</dd></div>
+            </dl>
+            <p>Über alle Modi änderten sich genau 832 von 10.240 Beschriftungen je Sprache. Die Farben blieben gleich. Getestet wurden die deutschen und englischen Texte im Labor. Die Anordnung der Fälle ist künstlich. Sie verrät nichts über die Häufigkeit im Alltag.</p>
+            <p>Eine längere Ansage könnte auch stören. VoiceOver, die Wirkung der anderen Elemente des Startbildschirms und das Verständnis der Formulierungen sind ungeprüft. In anderen Sprachen bleibt die Beschriftung des Rings unverändert.</p>
+            <a href="index.html#ringtext">Alle Textpaare vergleichen <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
+            <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H17.md">Methodik und Messwerte <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+          </div>
+        </div>
+      </details>
     </section>
 
     <section id="grenzen" class="wrap section limit" aria-labelledby="limits-title" tabindex="-1">
@@ -652,7 +672,7 @@
       <h2 id="limits-title">Was wurde <em>nicht geprüft?</em></h2>
       <div class="finding">
         <div><h3>Ausgeführt unter Linux</h3>
-          <p>Swift-Kerntests, ausgewählte Release-Funktionen mit Testdoubles und die Versuche H1 bis H16. Die Vergleiche mit Trio verwenden die festgeschriebene Basis <a href="https://github.com/MacHackr/TrioHorizon/tree/3491b2b12894cabc5701f9b036be00e25c685485">3491b2b</a>. Die ursprünglichen Dateien werden ohne Forschungsschalter auf Übereinstimmung geprüft.</p>
+          <p>Swift-Kerntests, ausgewählte Release-Funktionen mit Testdoubles und die Versuche H1 bis H17. Die Vergleiche mit Trio verwenden die festgeschriebene Basis <a href="https://github.com/MacHackr/TrioHorizon/tree/3491b2b12894cabc5701f9b036be00e25c685485">3491b2b</a>. Die ursprünglichen Dateien werden ohne Forschungsschalter auf Übereinstimmung geprüft.</p>
           <p>Im unveränderten Algorithmuspaket weicht ein parametrisierter Vergleich bei vier Szenarien von den hinterlegten Erwartungen ab. Die Rundung der Basalrate erklärt die Abweichungen im Codevergleich. Referenzwerte und Algorithmus blieben unangetastet.</p>
         </div>
         <div><h3>Ausstehend</h3>

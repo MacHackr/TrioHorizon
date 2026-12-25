@@ -260,9 +260,58 @@
       </div>
     </section>
 
+    <section class="wrap section memory ring-study" id="ringtext" aria-labelledby="ring-title" tabindex="-1">
+      <div class="memory-intro">
+        <div class="chapter"><span>04</span> Barrierefreiheit</div>
+        <h2 id="ring-title">Was verrät der Ring <em>ohne Farbe?</em></h2>
+        <p>Im offenen Modus kann der Ring rot werden, wenn die Pumpe einen Status hervorhebt oder Glukosedaten fehlen oder veraltet sind. Was davon steht in dem Text, den Trio für die Sprachausgabe bereitstellt?</p>
+        <p>In sechs Testpaaren wechselte die Farbe, der Text blieb gleich. Horizon ergänzt den vorhandenen Gerätehinweis. So lässt sich der Unterschied auch im Text erkennen.</p>
+        <a class="text-link" href="labor.html#ringvergleich">Messung und Grenzen <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
+        <p class="fineprint">H17 · Geprüft wurde der Text aus dem Swift-Code. Wie VoiceOver ihn vorliest und Menschen ihn verstehen, ist offen.</p>
+      </div>
+      <div class="probe js-only" id="ring-controls">
+        <fieldset>
+          <legend>Beschriftung des Rings</legend>
+          <div class="log-choices">
+            <label><input type="radio" name="ring-version" value="release" checked>Trio 1.1.0</label>
+            <label><input type="radio" name="ring-version" value="horizon">Trio Horizon</label>
+          </div>
+        </fieldset>
+        <div class="ring-options">
+          <label>Was ändert sich?
+            <span class="select"><select id="ring-event">
+              <option value="boundary">Eine Sekunde mehr</option>
+              <option value="missing">Glukosewert fehlt</option>
+              <option value="highlight">Pumpenhinweis</option>
+            </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+          </label>
+          <label>Sprache
+            <span class="select"><select id="ring-lang">
+              <option value="de_DE">Deutsch</option>
+              <option value="en_US">Englisch</option>
+            </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+          </label>
+        </div>
+        <label class="ring-running"><input id="ring-running" type="checkbox">Berechnung läuft</label>
+        <div class="ring-example">
+          <svg aria-hidden="true" viewBox="0 0 52 52"><path d="M6 17a22 22 0 0 1 40 0M6 35a22 22 0 0 0 40 0"/></svg>
+          <div><strong id="ring-first"></strong><p id="ring-original"></p></div>
+        </div>
+        <div class="ring-example issue">
+          <svg aria-hidden="true" viewBox="0 0 52 52"><path d="M6 17a22 22 0 0 1 40 0M6 35a22 22 0 0 0 40 0"/></svg>
+          <div><strong id="ring-second"></strong><p id="ring-contrast"></p></div>
+        </div>
+        <div class="ring-verdict" role="status" aria-atomic="true">
+          <strong id="ring-result"></strong>
+          <p id="ring-explanation"></p>
+        </div>
+        <p class="fineprint">„Keine Dosierung“ beschreibt hier den offenen Modus von Trio. Der Text belegt weder eine Abgabe noch ihr Ausbleiben.</p>
+      </div>
+    </section>
+
     <section class="research" id="forschung" aria-labelledby="research-title" tabindex="-1">
       <div class="wrap section">
-        <div class="chapter"><span>04</span> Forschung und Alltag</div>
+        <div class="chapter"><span>05</span> Forschung und Alltag</div>
         <div class="split-intro">
           <h2 id="research-title">Weniger rätseln, <em>selbst entscheiden.</em></h2>
           <p>Wer nach einem Verbindungsabbruch auf sein Telefon schaut, soll ohne Logsuche erkennen können, wie weit die Automatik kam. Ob das den Alltag tatsächlich entlastet, ist unsere offene Frage.</p>
@@ -305,7 +354,7 @@
     </section>
 
     <section class="wrap section project" id="projekt" aria-labelledby="project-title" tabindex="-1">
-      <div class="chapter"><span>05</span> Offene Entwicklung</div>
+      <div class="chapter"><span>06</span> Offene Entwicklung</div>
       <div class="split-intro">
         <h2 id="project-title">Vom Code <em>zur Anzeige.</em></h2>
         <p>Trio Horizon ist ein unabhängiges Experiment auf Basis von <a href="https://github.com/MacHackr/TrioHorizon/tree/baseline/v1.1.0">Trio 1.1.0 „Frosty“</a>. Die unveränderte Referenz bleibt erhalten. Alle Arbeiten finden im eigenen Repository statt.</p>
@@ -360,6 +409,7 @@
               <li><a href="labor.html#zweige">Übersprungen oder übersehen?</a> Der Vergleich zeigt, wie viele richtige Antworten mit den falschen wegfallen.</li>
               <li><a href="labor.html#abschluss">Eine Lücke am Ende</a>. Der neue Abschluss verhinderte falsche Zuordnungen im Test. Bei seinem Verlust fehlten auch alle Hinweise auf Ungewissheit.</li>
               <li><a href="labor.html#hinweis">Ein Hinweis ohne Zuordnung</a>. Am selben Beispiel ausprobieren, was mit einer oder zwei fehlenden Meldungen übrig bleibt.</li>
+              <li><a href="#ringtext">Den Unterschied auch lesen</a>. Der Text für die Sprachausgabe übernimmt den Gerätehinweis des offenen Rings.</li>
             </ol>
           </details>
           <details class="simple">

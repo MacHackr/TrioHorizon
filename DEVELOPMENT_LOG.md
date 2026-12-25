@@ -404,3 +404,9 @@ Der zusätzliche Vergleich aller bisherigen Gruppen bis H16 mit optimierten Swif
 [Ergebnisse und Grenzen](Horizon/Results/H17.md). Das Gerätekennzeichen ergänzt bei aktiver Forschungsfassung die deutsche und englische Beschriftung des offenen Rings. Kein zusätzlicher Zugriff, keine neue Benachrichtigung, keine Farbänderung. In beiden Sprachen trennten die Texte alle sechs zuvor gleichen Paare. Nur 832 von 10.240 Beschriftungen pro Sprache erhielten den vorgesehenen Zusatz. Alle 1.280 im Prüfplan ausgewählten Ringzustände waren anhand des Texts eindeutig einer Farbe zuzuordnen. Das ist keine Messung von Verständnis oder Zugang im Alltag.
 
 Die erneute H17-Ausführung, vier Auswertungskontrollen, 50 optimierte Swift-Tests einschließlich Sprachvarianten, 102 H1-Vergleiche je Programm, die Schnellprüfung und Verweise waren erfolgreich. Fünf geänderte App-Dateien lassen sich ohne Schalter bytegenau auf die Referenz zurückführen. Apple-SDK und VoiceOver fehlen. Die Prüfung am Mac und die getrennte Prüfung mit Personen sind dokumentiert. Ein vollständiger Wiederholungslauf einschließlich H17 ist gestartet. Das Webbeispiel folgt.
+
+## 2026-12-25 · Website · Einen Farbwechsel im Text vergleichen
+
+Unter [Barrierefreiheit](docs/index.html#ringtext) lassen sich alle sechs H17-Paare auf Deutsch und Englisch zwischen dem Release und Horizon umschalten. Die Beschriftung jeder Kombination stammt aus der Messdatei. Farben sind ausgeschrieben, der zusätzliche Text ist markiert und die Sprache der zitierten Sätze angegeben. Das [Datenlabor](docs/labor.html#ringvergleich) beschreibt die Alternativen und die Grenzen der Gruppenzählung.
+
+Erneuter Export, Verweisprüfung und jeweils 21 Tests in Chromium 156, WebKit 26.5 und Firefox 153 bestanden, einschließlich aller 24 H17-Auswahlen und automatischer axe-Prüfungen. Zusätzliche Sichtkontrolle bei 375, 1.200 und 1.440 Pixeln Breite. Keine Sprachausgabe simuliert. Die statischen Dateien sind für Pages vorbereitet.

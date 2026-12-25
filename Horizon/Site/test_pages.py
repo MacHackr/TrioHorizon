@@ -196,6 +196,37 @@ class Pages(unittest.TestCase):
         control.press("Home")
         self.assertEqual(p.locator("#retained-count").inner_text(), "4 von 4")
 
+    def test_ring_text_pairs(self):
+        p = self.start("index.html#ringtext", width=320)
+        root = DOCS.parent / "Horizon/Results"
+        selected = p.locator('#ring-controls input[type=radio]:checked')
+        self.assertEqual(selected.input_value(), "release")
+        selected.press("ArrowRight")
+        self.assertEqual(selected.input_value(), "horizon")
+        visited = set()
+        for version, filename in (("release", "H17-before"), ("horizon", "H17")):
+            p.locator(f'#ring-controls input[value="{version}"]').check()
+            results = json.loads((root / (filename + ".json")).read_text())["locales"]
+            for language, report in results.items():
+                p.select_option("#ring-lang", language)
+                for case in report["pairs"]:
+                    with self.subTest(version=version, language=language, cause=case["cause"], running=case["running"]):
+                        p.select_option("#ring-event", case["cause"])
+                        p.locator("#ring-running").set_checked(case["running"])
+                        visited.add((version, language, case["cause"], case["running"]))
+                        for side, slug in (("left", "original"), ("right", "contrast")):
+                            output = p.locator("#ring-" + slug)
+                            self.assertEqual(output.text_content(), case[side]["label"])
+                            self.assertEqual(output.get_attribute("lang"), language.replace("_", "-"))
+                        self.assertEqual(p.locator("#ring-contrast mark").count(), int(not case["identical"]))
+                        self.assertIn("Grün", p.locator("#ring-first").inner_text())
+                        self.assertIn("Rot", p.locator("#ring-second").inner_text())
+                        self.assertIn("derselbe Text" if case["identical"] else "Zusatz", p.locator("#ring-result").inner_text())
+                        self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
+        self.assertEqual(len(visited), 24)
+        p.locator('#ringtext a[href="labor.html#ringvergleich"]').click()
+        p.locator('#ringvergleich a[href="index.html#ringtext"]').wait_for(state="visible")
+
     def test_waiting_and_delayed_delivery(self):
         p = self.start("labor.html#rueckstau", width=320)
         self.assertTrue(p.locator("#batch").is_visible())
@@ -555,6 +586,8 @@ class Pages(unittest.TestCase):
         p = self.start()
         self.check_axe()
         p.select_option("#other-case", "separate")
+        p.locator('#ring-controls input[value="horizon"]').check()
+        p.select_option("#ring-lang", "en_US")
         p.locator("details").evaluate_all("ds => ds.forEach(d => d.open = true)")
         p.set_viewport_size({"width": 360, "height": 800})
         self.check_axe()

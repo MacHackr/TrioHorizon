@@ -544,6 +544,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 46px; }
 .log-witness p { white-space: pre-line; }
 #log-received { font-weight: 700; color: var(--teal); }
 #log-bar { margin-bottom: 12px; }
+.loss-picker { margin-top: 20px; }
 .limit h2 em { display: inline; }
 @media (max-width: 940px) {
   .experiment { grid-template-columns: .92fr 1fr; gap: 24px; }

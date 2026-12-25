@@ -122,7 +122,7 @@
             <p class="caption" id="horizon-step">Abbruch beim Basalaufruf</p>
             <div id="driver-pair">
               <div class="reply" id="basal"><span class="reply-icon uncertainDelivery"><svg class="icon " aria-hidden="true" focusable="false"><use href="#question"></use></svg></span><div><span>Temporäre Basalrate</span><strong>Abgabe laut Treiber ungewiss</strong></div></div>
-              <div class="reply" id="bolus"><span class="reply-icon notCalled"><svg class="icon " aria-hidden="true" focusable="false"><use href="#minus"></use></svg></span><div><span>Automatischer Bolus</span><strong>Kein Aufruf</strong></div></div>
+              <div class="reply" id="bolus"><span class="reply-icon notCalled"><svg class="icon " aria-hidden="true" focusable="false"><use href="#minus"></use></svg></span><div><span>Automatischer Bolus</span><strong>Kein Aufruf erfasst</strong></div></div>
             </div>
             <p class="caveat" id="caveat" hidden></p>
             <details id="linkage">
@@ -316,7 +316,7 @@
           </article>
           <article>
             <span>02</span>
-            <div><h3>Aufruf und Antwort</h3><p>Horizon gibt jedem gestarteten Loop in dieser Sitzung eine Nummer. Es beobachtet für beide automatischen Schritte, ob der Aufruf begann und wie er zurückkam. Lücken führen zu einer offenen Antwort.</p></div>
+            <div><h3>Aufruf und Antwort</h3><p>Horizon gibt jedem gestarteten Loop in dieser Sitzung eine Nummer. Es vergleicht den eingeschlagenen Weg im Programm mit den beobachteten Aufrufen. Erkennt es eine Lücke, bleiben die Antworten offen.</p></div>
           </article>
           <article>
             <span>03</span>
@@ -330,7 +330,7 @@
         <div class="questions">
           <details class="simple" open>
             <summary>Wo liegen die Risiken?</summary>
-            <p>Formal gültige, aber inhaltlich falsche Meldungen blieben in sechs Gegenproben unerkannt. Ein unvollständiges Ende kann wie eine Verzögerung aussehen. Frühere Hinweise können Menschen beunruhigen oder als aktuell missverstanden werden.</p>
+            <p>„Kein Aufruf erfasst“ kann täuschen, wenn zwei Beobachtungen zugleich ausfallen. Auch sechs formal gültige, aber inhaltlich falsche Meldungen blieben unerkannt. Ein unvollständiges Ende kann wie eine Verzögerung aussehen. Frühere Hinweise können Menschen beunruhigen oder als aktuell missverstanden werden.</p>
             <p>Die technische Prüfung lief unter Linux. Der iOS-Build, echte Geräte, VoiceOver, Zeitverhalten und die Nutzung im Alltag sind ungeprüft. In vier Szenarien des unveränderten Release weichen Ergebnisse von den hinterlegten Referenzwerten ab. <a href="labor.html#grenzen">Alle Grenzen ansehen</a></p>
           </details>
           <details class="simple">
@@ -350,12 +350,14 @@
               <li><a href="labor.html#warten">Warten auf die Antwort</a>. Ein gesetztes Abbruchflag stoppte die untersuchte Abfolge nicht.</li>
               <li><a href="labor.html#rueckstau">Verzögerte Ansicht</a>. Die Warteschlange bleibt begrenzt. Kurze Zwischenstände können entfallen.</li>
               <li><a href="labor.html#alarme">Alarmvergleich</a>. Ein allgemeiner Aufruffehler kann mit einer Warnung vor ungewisser Abgabe einhergehen.</li>
+              <li><a href="labor.html#protokoll">Vorhandene Meldungen</a>. Drei Meldungsarten genügen im Hauptfeld sogar bei einer einzelnen fehlenden oder fremden Zeile.</li>
+              <li><a href="labor.html#auslassung">Überprüfung des Beobachters</a>. Eine zusätzliche Kontrolle erkennt fehlende Aufrufe, solange die zweite Beobachtung stimmt.</li>
             </ol>
           </details>
           <details class="simple">
             <summary>Was kommt als Nächstes?</summary>
             <p>Mit Menschen mit Typ-1-Diabetes verständliche Begriffe entwickeln. Die drei Ansichten in zufälliger Reihenfolge auf Verständnis, Fehlinterpretationen und Belastung prüfen. Parallel auf einem Mac die native Oberfläche, Barrierefreiheit und das Verhalten bei Verzögerungen untersuchen.</p>
-            <p>Bei gefährlichen Fehlinterpretationen muss der Entwurf überarbeitet werden. <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Research/HUMAN_FACTORS.md">Prüfplan lesen</a></p>
+            <p>Die Kurzansicht und das ausführliche Protokoll lassen sich für zwölf Aufgaben in einem <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/IOS.md">separaten Simulatorprojekt</a> vorbereiten. Bei gefährlichen Fehlinterpretationen muss der Entwurf überarbeitet werden. <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Research/HUMAN_FACTORS.md">Prüfplan lesen</a></p>
           </details>
         </div>
       </div>

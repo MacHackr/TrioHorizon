@@ -118,6 +118,37 @@ def diagnostics(original, rows):
     return result
 
 
+def omissions(rows):
+    """Case 24. Preserve the negative control when both observation sites lose the same step."""
+    earlier = report("H10-before")["H1"]
+    current = report("H10")["H1"]
+    row = rows[23]
+    key = row["truth"]
+    if row["name"] != "closed/both/bolus-uncertain/first/60" or key != ["returned", "uncertainDelivery"]:
+        raise ValueError("unexpected loss example")
+    for data in (earlier, current):
+        if data["complete"]["counts"]["correct"] != 96:
+            raise ValueError("complete controls no longer match the reference")
+    disturbed = current["omissions"]["counts"]
+    if (disturbed["unknown"] != disturbed["questions"] or
+            disturbed["incomingUncertainty"] != disturbed["unverifiedWarnings"]):
+        raise ValueError("cannot infer that every disrupted example withholds both responses")
+
+    def recorded(series, lost):
+        matches = [r for r in series["wrong"] if r["name"] == row["name"] and r["omit"] == lost]
+        if len(matches) != 1 or matches[0]["expected"] != key:
+            raise ValueError("missing counterexample")
+        return matches[0]["received"]
+
+    first = ["basal.calling", "basal.returned"]
+    skipped = recorded(earlier["omissions"], first)
+    crossed = recorded(earlier["omissions"], ["basal.returned", "bolus.calling"])
+    combined = recorded(current["sharedLoss"], ["basal.branch", *first])
+    open_pair = ["unknown", "unknown"]
+    return dict(control=[key, key], transition=[crossed, open_pair],
+                first=[skipped, open_pair], shared=[skipped, combined])
+
+
 def payload():
     h1, h2, h3a, h3b, h4, h5 = (report(k) for k in ("H1", "H2", "H3a", "H3b", "H4", "H5"))
     h6, h7, h8 = (report(k) for k in ("H6", "H7", "H8"))
@@ -152,7 +183,7 @@ def payload():
     return dict(
         reference=REFERENCE, demo=exhibit(h1, h2, h6), cases=rows, primary=primary,
         waits=h6["counts"], alerts=h8["variants"]["details"],
-        diagnostics=diagnostics(original, rows),
+        diagnostics=diagnostics(original, rows), omissions=omissions(rows),
         backlog=[row for row in h7["bursts"] if row["workload"] == "mixed"],
         connected=h5["noPriorScores"], recovery=h3a["recovery"], damaged=h3b,
         storage=dict(original=h2["h1"]["rows"], additional=h2["extra"]["rows"]),

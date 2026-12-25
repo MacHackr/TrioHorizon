@@ -230,7 +230,7 @@ class Pages(unittest.TestCase):
         p = self.start("labor.html#protokoll", width=360)
         self.assertTrue(p.locator("#log-data").is_visible())
         self.assertEqual(p.locator("#log-score").inner_text(), "80 von 96")
-        self.assertEqual(p.locator(".log-witness strong").all_text_contents(), ["H1 · Fall 21", "H1 · Fall 23"])
+        self.assertEqual(p.locator("#log-example strong").all_text_contents(), ["H1 · Fall 21", "H1 · Fall 23"])
         self.assertEqual(p.locator("#log-received").inner_text(), "Basal ohne Fehlermeldung")
         p.select_option("#log-model", "either")
         p.locator('#log-controls [value="2"]').press("Space")
@@ -265,6 +265,21 @@ class Pages(unittest.TestCase):
                 self.assertEqual(complete, f"{result['complete'][mask]} von {total // 2}")
                 self.assertEqual(score, f"{n} von {total}")
                 self.assertEqual(hidden, n == total)
+
+    def test_missing_source_observations(self):
+        p = self.start("labor.html#auslassung", width=320)
+        self.assertTrue(p.locator("#loss").is_visible())
+        correct = "Basal · Ohne Fehler\nBolus · Ungewiss"
+        wrong = "Basal · Kein Aufruf erfasst\nBolus · Ungewiss"
+        moved = "Basal · Ungewiss\nBolus · Kein Aufruf erfasst"
+        unknown = "Basal · Unbekannt\nBolus · Unbekannt"
+        for key, old, updated in [("transition", moved, unknown), ("first", wrong, unknown),
+                                  ("control", correct, correct), ("shared", wrong, wrong)]:
+            p.select_option("#loss", key)
+            self.assertEqual(p.locator("#loss-before").text_content(), old)
+            self.assertEqual(p.locator("#loss-after").text_content(), updated)
+            self.assertTrue(p.locator("#loss-result").text_content())
+            self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
 
     def test_mobile_menu_and_local_anchors(self):
         p = self.start(width=360)

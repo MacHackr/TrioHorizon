@@ -145,7 +145,7 @@ enum HorizonText: CaseIterable, Sendable {
         switch value {
         case .unknown: return text("Unbekannt", "Unknown")
         case .pending: return text("Aufruf begonnen, Antwort offen", "Call started, no reply observed")
-        case .notCalled: return text("Kein Aufruf", "No call")
+        case .notCalled: return text("Kein Aufruf erfasst", "No call recorded")
         case .returned: return text("Rückkehr ohne Fehler", "Returned without error")
         case .error: return text("Aufruffehler, Abgabe offen", "Call error, delivery unknown")
         case .uncertainDelivery: return text("Abgabe laut Treiber ungewiss", "Driver reported uncertain delivery")
@@ -165,7 +165,7 @@ enum HorizonText: CaseIterable, Sendable {
         case .manual:
             return text("Die App erkannte eine manuelle temporäre Basalrate", "The app detected a manual temporary basal rate")
         case .noCommand:
-            return text("Kein automatischer Aufruf", "No automatic call")
+            return text("Kein automatischer Aufruf erfasst", "No automatic call recorded")
         case .returned:
             return text("Rückmeldung ohne Fehler", "Driver returned without error")
         case .calculationFailed:

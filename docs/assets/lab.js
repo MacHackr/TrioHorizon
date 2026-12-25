@@ -206,6 +206,24 @@
   byId("log-controls").addEventListener("change", showEvidence);
   showEvidence();
 
+  function showLoss() {
+    const example = byId("loss").value;
+    const [before, after] = data.omissions[example];
+    const phrases = { ...replies, unknown: "Unbekannt", notCalled: "Kein Aufruf erfasst" };
+    const pair = ([first, second]) => "Basal · " + phrases[first] + "\nBolus · " + phrases[second];
+    const result = {
+      control: "Beide Fassungen ordnen die Ungewissheit dem Bolusaufruf zu.",
+      transition: "Zuvor landete die Ungewissheit beim falschen Aufruf. Jetzt bleibt ein unbestätigter Hinweis ohne Zuordnung.",
+      first: "Zuvor fehlte der Basalaufruf. Jetzt bleiben beide Antworten offen, der unbestätigte Hinweis bleibt erhalten.",
+      shared: "Beide Fassungen übersehen den Basalaufruf. Hier fehlt auch die Information, dass dieser Programmzweig durchlaufen wurde."
+    };
+    write("loss-before", pair(before));
+    write("loss-after", pair(after));
+    write("loss-result", result[example]);
+  }
+  byId("loss").addEventListener("change", showLoss);
+  showLoss();
+
   function revealExperiment() {
     const target = byId(location.hash.slice(1));
     if (target?.matches(".experiments details")) target.open = true;

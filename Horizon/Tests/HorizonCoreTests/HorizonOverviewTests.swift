@@ -147,10 +147,13 @@ struct HorizonTextTests {
         let de = HorizonText.german
         let now = de.summary(history([.uncertain]).records[0])
         #expect(now.basal == "Rückkehr ohne Fehler" && now.bolus == "Abgabe laut Treiber ungewiss")
+        #expect(de.reply(.notCalled) == "Kein Aufruf erfasst")
+        #expect(de.summary(history([.idle]).records[0]).headline.contains("erfasst"))
         #expect(de.boundary.contains("weder eine Insulinabgabe noch deren Ausbleiben"))
         let en = HorizonText.english
         let interrupted = en.summary(history([.waiting]).records[0])
         #expect(interrupted.bolus == "Call started, no reply observed")
+        #expect(en.reply(.notCalled) == "No call recorded")
         #expect(en.boundary.contains("cannot confirm or rule out insulin delivery"))
         let mismatch = de.summary(history([.copied]).records[0])
         #expect(mismatch.caveat != nil && mismatch.details.last?.contains("verschiedene Zeilen") == true)

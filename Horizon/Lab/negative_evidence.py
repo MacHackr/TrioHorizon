@@ -18,8 +18,8 @@ from replay import answers, normalized, split, verify_disabled_source
 REPORT = LAB.parent / "Results/H14.json"
 
 
-def inject(work, integrated):
-    code, files = failure_site.inject(work, integrated, revision=None)
+def inject(work, integrated, revision=None):
+    code, files = failure_site.inject(work, integrated, revision=revision)
     for kind in ("basal", "bolus"):
         skipped = f"entered.{kind} = false"
         code = replace_once(code, skipped, f'if input.omit?.contains("{kind}.skip") != true {{ {skipped} }}')

@@ -1,0 +1,531 @@
+{
+  "H1": {
+    "active": 7032,
+    "controls": 48,
+    "counterexamples": [
+      {
+        "defects": [
+          "basal.calling",
+          "basal.returned",
+          "first"
+        ],
+        "group": "first",
+        "name": "closed/basal/ok/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "defects": [
+          "basal.calling",
+          "selection",
+          "first"
+        ],
+        "group": "selection+first",
+        "name": "closed/basal/basal-error/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "defects": [
+          "bolus.calling",
+          "bolus.returned",
+          "first"
+        ],
+        "group": "first",
+        "name": "closed/bolus/ok/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "returned"
+        ]
+      },
+      {
+        "defects": [
+          "bolus.calling",
+          "selection",
+          "first"
+        ],
+        "group": "selection+first",
+        "name": "closed/bolus/bolus-error/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "error"
+        ]
+      },
+      {
+        "defects": [
+          "basal.calling",
+          "basal.returned",
+          "first"
+        ],
+        "group": "first",
+        "name": "closed/both/ok/first/60",
+        "response": [
+          "notCalled",
+          "returned"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "defects": [
+          "bolus.calling",
+          "bolus.returned",
+          "first"
+        ],
+        "group": "first",
+        "name": "closed/both/ok/first/60",
+        "response": [
+          "returned",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "defects": [
+          "basal.calling",
+          "basal.returned",
+          "bolus.calling",
+          "bolus.returned",
+          "first"
+        ],
+        "group": "first",
+        "name": "closed/both/ok/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "defects": [
+          "basal.calling",
+          "basal.returned",
+          "first"
+        ],
+        "group": "first",
+        "name": "closed/both/bolus-error/first/60",
+        "response": [
+          "notCalled",
+          "error"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "defects": [
+          "basal.returned",
+          "bolus.calling",
+          "first"
+        ],
+        "group": "first",
+        "name": "closed/both/bolus-error/first/60",
+        "response": [
+          "error",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "defects": [
+          "basal.calling",
+          "basal.returned",
+          "bolus.calling",
+          "selection",
+          "first"
+        ],
+        "group": "selection+first",
+        "name": "closed/both/bolus-error/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "defects": [
+          "basal.calling",
+          "basal.returned",
+          "first"
+        ],
+        "group": "first",
+        "name": "closed/both/bolus-uncertain/first/60",
+        "response": [
+          "notCalled",
+          "uncertainDelivery"
+        ],
+        "truth": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "defects": [
+          "basal.returned",
+          "bolus.calling",
+          "first"
+        ],
+        "group": "first",
+        "name": "closed/both/bolus-uncertain/first/60",
+        "response": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "defects": [
+          "basal.calling",
+          "absent",
+          "branches",
+          "selection"
+        ],
+        "group": "selection",
+        "name": "closed/basal/basal-error/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "defects": [
+          "bolus.calling",
+          "absent",
+          "branches",
+          "selection"
+        ],
+        "group": "selection",
+        "name": "closed/bolus/bolus-error/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "notCalled",
+          "error"
+        ]
+      },
+      {
+        "defects": [
+          "basal.calling",
+          "basal.returned",
+          "bolus.calling",
+          "absent",
+          "branches",
+          "selection"
+        ],
+        "group": "selection",
+        "name": "closed/both/bolus-error/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      }
+    ],
+    "groups": {
+      "before": {
+        "complete": 24,
+        "correct": 48,
+        "falseNotCalled": 0,
+        "questions": 48,
+        "runs": 24,
+        "uncertainty": {
+          "lost": 0,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "first": {
+        "complete": 232,
+        "correct": 592,
+        "falseNotCalled": 224,
+        "questions": 2336,
+        "runs": 1168,
+        "uncertainty": {
+          "lost": 10,
+          "right": 120,
+          "unassigned": 222,
+          "wrong": 32
+        },
+        "unknown": 1456,
+        "wrong": 288,
+        "wrongErrorSite": 64,
+        "wrongRuns": 208
+      },
+      "intactExit": {
+        "complete": 24,
+        "correct": 48,
+        "falseNotCalled": 0,
+        "questions": 2336,
+        "runs": 1168,
+        "uncertainty": {
+          "lost": 0,
+          "right": 8,
+          "unassigned": 376,
+          "wrong": 0
+        },
+        "unknown": 2288,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "last": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "questions": 2336,
+        "runs": 1168,
+        "uncertainty": {
+          "lost": 384,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 2336,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "selection": {
+        "complete": 0,
+        "correct": 16,
+        "falseNotCalled": 32,
+        "questions": 2336,
+        "runs": 1168,
+        "uncertainty": {
+          "lost": 0,
+          "right": 0,
+          "unassigned": 384,
+          "wrong": 0
+        },
+        "unknown": 2288,
+        "wrong": 32,
+        "wrongErrorSite": 0,
+        "wrongRuns": 24
+      },
+      "selection+first": {
+        "complete": 0,
+        "correct": 48,
+        "falseNotCalled": 96,
+        "questions": 2336,
+        "runs": 1168,
+        "uncertainty": {
+          "lost": 38,
+          "right": 0,
+          "unassigned": 346,
+          "wrong": 0
+        },
+        "unknown": 2192,
+        "wrong": 96,
+        "wrongErrorSite": 0,
+        "wrongRuns": 72
+      },
+      "selection+last": {
+        "complete": 0,
+        "correct": 0,
+        "falseNotCalled": 0,
+        "questions": 2336,
+        "runs": 1168,
+        "uncertainty": {
+          "lost": 384,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 2336,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      }
+    }
+  },
+  "H5": {
+    "active": 206,
+    "controls": 70,
+    "counterexamples": [
+      {
+        "defects": [
+          "branches",
+          "basal.calling",
+          "basal.returned",
+          "first"
+        ],
+        "group": "first",
+        "name": "closed/low-bg-falling/ok/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "defects": [
+          "branches",
+          "basal.calling",
+          "absent",
+          "selection"
+        ],
+        "group": "selection",
+        "name": "closed/low-bg-falling/basal-error/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "defects": [
+          "branches",
+          "basal.calling",
+          "basal.returned",
+          "bolus.calling",
+          "bolus.returned",
+          "first"
+        ],
+        "group": "first",
+        "name": "closed/high-bg-rising-smb/ok/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "defects": [
+          "branches",
+          "basal.calling",
+          "basal.returned",
+          "bolus.calling",
+          "absent",
+          "selection"
+        ],
+        "group": "selection",
+        "name": "closed/high-bg-rising-smb/bolus-error/first/60",
+        "response": [
+          "notCalled",
+          "notCalled"
+        ],
+        "truth": [
+          "returned",
+          "error"
+        ]
+      }
+    ],
+    "groups": {
+      "complete": {
+        "complete": 70,
+        "correct": 140,
+        "falseNotCalled": 0,
+        "questions": 140,
+        "runs": 70,
+        "uncertainty": {
+          "lost": 0,
+          "right": 21,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "first": {
+        "complete": 0,
+        "correct": 10,
+        "falseNotCalled": 42,
+        "questions": 136,
+        "runs": 68,
+        "uncertainty": {
+          "lost": 0,
+          "right": 0,
+          "unassigned": 21,
+          "wrong": 0
+        },
+        "unknown": 84,
+        "wrong": 42,
+        "wrongErrorSite": 0,
+        "wrongRuns": 26
+      },
+      "selection": {
+        "complete": 0,
+        "correct": 13,
+        "falseNotCalled": 29,
+        "questions": 136,
+        "runs": 68,
+        "uncertainty": {
+          "lost": 0,
+          "right": 0,
+          "unassigned": 21,
+          "wrong": 0
+        },
+        "unknown": 94,
+        "wrong": 29,
+        "wrongErrorSite": 0,
+        "wrongRuns": 21
+      }
+    }
+  },
+  "executionDifferences": 0,
+  "previous": "10377ccf25328b4fc1cc4f953fefca9afaa0748f",
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

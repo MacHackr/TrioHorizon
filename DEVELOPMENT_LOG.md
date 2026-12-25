@@ -348,3 +348,9 @@ H1 und H5 mit 1.396 und 5.550 Varianten ausgeführt. Die Testzahlen aus den Aufr
 ## 2026-12-25 · H15 · Voraussetzungen für den Abschluss prüfen
 
 [Prüfplan](Horizon/Research/TERMINAL.md) vor Ausführung. H14 unterstellt eine intakte Beobachtung der Datensatzauswahl und eine intakte Übergabe des Abschlusses. Die Abfolge aus Rücknahme und anschließendem gewöhnlichem Abschluss sowie der frühe Verlust des Auswahlvermerks sind zwei mögliche Gegenbeispiele. Kopplung der Rücknahme an den Ausgang und Vorsicht bei Fehlern des Pumpentyps als Alternativen formuliert. Die Prüfung umfasst auch vollständig verlorene ungewisse Hinweise. Die Verweise wurden kontrolliert. Keine Messung vor diesem Eintrag.
+
+## 2026-12-25 · H15 · Erste Abschlussmeldung als eigenständige Schwachstelle
+
+[Messung vor der Änderung](Horizon/Results/H15-before.json) mit dem [H15-Labor](Horizon/Lab/terminal.py) und dem Beobachter aus `10377ccf2`. Wiederholbar mit `python3 Horizon/Lab/terminal.py --before-only`. Der erste Versuch endete vor dem Lauf, weil eine Quelltextmarke auch in der Speicherung vorkam. Die Störstelle auf den Lesekontext in `setValues` eingegrenzt. 7.032 H1- und 206 H5-Varianten an den Ausführungsgrenzen gleich zur Referenz. Die Summen und die Anzahl expliziter Ungewissheiten wurden zusätzlich aus der Datei geprüft.
+
+Bei Entzug des ersten Abschlussbeitrags und intakter Auswahl 288 falsche Antworten in 208 von 1.168 konstruierten H1-Läufen. Darunter 32 falsch zugeordnete ungewisse Rückmeldungen. Beim Entzug der Auswahl bei intaktem Abschluss zusätzlich 32 falsche Antworten in 24 von 1.168 Läufen. Das sind keine Fehlerzahlen aus realen Nutzungen. Zwei Störserien mit der echten Szenarioberechnung bestätigten die Möglichkeit. Die eigentliche Abhilfe und der Vergleich sind noch offen.

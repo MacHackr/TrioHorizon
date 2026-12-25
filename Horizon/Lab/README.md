@@ -27,3 +27,23 @@ Die Prüfroutine vergleicht beide Merkmale pro Szenario mit den eingefrorenen Re
 | Ohne beide Merkmale | 1 |
 
 Das Repertoire des H1-Labors enthält zusätzlich strukturell mögliche Aufrufpfade, die diese kleine Szenarienmenge nicht abdeckt. Planformen sind keine realen Häufigkeiten.
+
+## Charakterisierung der Ausführungsgrenze
+
+```bash
+python3 Horizon/Lab/test_frosty.py
+```
+
+[extract.py](extract.py) fügt Swift-Funktionskörper aus dem unveränderten Git-Objekt in [Boundary.swift.in](Boundary.swift.in) ein. Es ersetzt `Date()` an diesen Stellen durch eine eingefrorene Uhr. Bei geänderten oder mehrdeutigen Einsprungstellen bricht die Extraktion ab. Der Vergleich untersucht nur diese expliziten Ausschnitte.
+
+| Verwendeter Release-Code | Modellierte Grenze |
+| --- | --- |
+| `DosingMode.automation`, `Determination`, `LoopStats`, Dezimalumwandlung | Feste Uhr und SwiftDate-Ersatz, nur notwendige Typen. Der Timer für die Ansicht wird relativ zum Ende festgelegt. |
+| `loop` vom Anlegen der Statistik bis vor Ende der Hintergrundaufgabe, `executeLoop`, `finalizeLoop` | Bereits zugelassener Durchlauf. Berechnung als synthetischer Plan, Fehler oder Validierungsabbruch. Statistik, Freigabe, Upload-Anforderung, Fehlerrouting und Fortschritt als Spy-Aufrufe. Keine Ausführung von Benachrichtigungen oder Netzwerkcode. |
+| `processDetermination`, `attemptToSaveContext`, `setValues`, `reportEnacted` | Einfache Objekte im Speicher, synchroner Zugriff über asynchrone Schnittstellen, modellierte 30-Minuten-Abfrage. Keine Aussage über Core-Data-Scheduling, echte Geräte oder Fehlerwahrscheinlichkeiten. |
+| `enactDetermination`, `performBasal`, `performBolus` und beide Continuation-Brücken | Treiber protokolliert die echten Funktionsaufrufe und Eingangsargumente im Test. Er beantwortet jeden mit regulärer Rückkehr, einem generischen Kommunikationsfehler oder ausdrücklich ungewisser Abgabe. Eingesetzte Zahlen sind Testmarken. |
+| `LoopView.ringColor` und 30-Sekunden-Toleranz | Farbwerte als Enum. Auswahl des letzten markierten Datensatzes nach Modell des Home-Filters. Statusblatt und VoiceOver werden nicht ausgeführt. Die Auswertung nutzt deren Eingangsgrößen nach Abschluss einschließlich der gespeicherten Planform und des gesamten Fehlercodes. |
+
+[Die Fallmatrix](matrix.py) besteht aus 48 Primärfällen (24 Pfade jeweils mit und ohne vorherigen Erfolg). 40 gezielte Stör- und Randfälle und die 14 Planformen werden getrennt geprüft. Unter den künstlichen Annahmen enden die vorigen erfolgreichen Läufe 240 Sekunden vor dem getesteten Laufende, die primäre Ansicht öffnet 60 Sekunden danach. Dieselbe Eingabe lässt sich anhand von `name` reproduzieren. Die einzelnen Fälle sind gleich gewichtet, Ergebnisse stellen keine Inzidenz dar. Die Tests enthalten auch gezielte, im Modell erzeugte Speicherfehler. Sie sind keine Reproduktion eines iOS-Fehlers.
+
+Das Programm schreibt in kein Benutzerprofil und sendet nichts an Geräte oder Server. Der Testprozess verarbeitet ausschließlich die im Quellcode erzeugten Fälle. Die Extraktion prüft den beobachteten Ablauf an der Treibergrenze und gibt keine Auskunft über Thread-Laufzeiten oder ein mögliches Ausbleiben des Rückrufs auf Hardware.

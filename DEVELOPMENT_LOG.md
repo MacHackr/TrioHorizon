@@ -70,3 +70,7 @@ Ziel ist eine Entwicklung mit prüfbarem Nutzen im Alltag. [Evidenznotiz](Horizo
 ## 2026-12-25 · Planformen des unveränderten Swift-Algorithmus
 
 Mit [frosty.py](Horizon/Lab/frosty.py) die Swift-Quellen des Release-Commits unabhängig vom Arbeitsstand kompiliert. 14 synthetische Szenarien reproduziert, beide Planmerkmale in allen 14 Referenzdateien bestätigt. Acht enthalten beide Merkmale, fünf nur Basal, eines keines. Ein reiner Bolusplan fehlt im Set. Der Fall mit alten Glukosedaten ist kein Beleg für einen erfolgreichen Loop. Die vollständige Golden-Abweichung in vier Fällen bleibt offen.
+
+## 2026-12-25 · Unterscheidbarkeit am Modell der Release-Grenze
+
+[Swift-Labor](Horizon/Lab/README.md) mit Ausschnitten aus dem unveränderten Release und kontrollierten Doubles für Pumpe und Speicher. Alle sechs Charakterisierungstests bestanden. Im festen Raster waren aus den modellierten Statusdaten 64 von 96 Einzelfragen eindeutig, mit zusätzlichen internen Feldern 80 von 96. Zwei verschiedene Fehlerorte blieben selbst mit Plan und Erfolgskennzeichen ununterscheidbar. Das sind Informationsgrenzen innerhalb der 48 Fälle. Sie messen kein Nutzerverhalten. Als Nächstes folgt der unabhängige Beobachter.

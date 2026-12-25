@@ -250,3 +250,9 @@ In der Simulatorfassung vergleicht der Beobachter die betretenen Verzweigungen m
 Die Befunde aus H10 führen zum Wortlaut „Kein Aufruf erfasst“ und „No call recorded“. Die strenge Bewertung gegen das Treiberdouble bleibt unverändert. [Fall 24 im Datenlabor](docs/labor.html#auslassung) stellt vier Beobachtungssituationen einschließlich der früheren Fehlzuordnung und des gemeinsamen Ausfalls gegenüber. Herkunft und Vereinheitlichung der Begriffe sind in der [Webanleitung](Horizon/Site/README.md) dokumentiert.
 
 Die zweite H10-Ausführung stimmte mit den Ergebnisdateien überein. Während der Textüberarbeitung hatte der parallele Datenvergleich die noch alte Webdatei beanstandet. Nach erneuter Erzeugung bestand die Schnellprüfung mit optimierten Tests. Die erste Browserprüfung suchte das H9-Beispiel zu allgemein und erfasste zusätzlich die Vergleichsüberschriften von H10. Selektor auf das H9-Beispiel begrenzt. Danach je 15 von 15 Prüfungen in Chromium, Firefox und WebKit bestanden.
+
+## 2026-12-25 · Quellen bis zum unveränderten Code nachprüfen
+
+Die [Analyse der Referenz](Horizon/Research/BASELINE.md) führt zu den Dateien und Zeilen des eingefrorenen Releases. [Neue lokale Prüfung](Horizon/Site/links.py) für Webseiten, Projekttexte und Zitate einschließlich der sechs benutzten Submodule über `python3 Horizon/verify.py --quick --links`. Im ersten Entwurf wurde der Schrägstrich im Namen der Referenz als Pfadtrenner interpretiert. Der Zweig ist nun dem festen Commit zugeordnet. 408 lokale und 62 versionsgebundene Verweise geprüft. Fünf manuell eingespeiste Gegenbeispiele wurden korrekt abgewiesen. Keine externen Literaturseiten dafür abgerufen. Inhalt und Reichweite der Belege bleiben gesondert zu beurteilen.
+
+Der vollständige optimierte Lauf mit Webtests nach der letzten Textänderung endete mit 22 erfolgreichen Gruppen. Die Schnellprüfung einschließlich Verweisen bestand mit sieben Gruppen. Xcode war in beiden Läufen nicht verfügbar.

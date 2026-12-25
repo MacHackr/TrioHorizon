@@ -57,6 +57,7 @@ def main():
     parser.add_argument("--quick", action="store_true", help="omit H1–H10, the release plan probe and characterization")
     parser.add_argument("--release", action="store_true", help="run the Horizon Swift tests with -c release")
     parser.add_argument("--web", action="store_true", help="also run browser tests (Playwright, Chromium, optional axe-core)")
+    parser.add_argument("--links", action="store_true", help="check internal links and source citations (driver submodules required)")
     parser.add_argument("--reference", action="store_true", help="also run original suites, retaining known failures")
     args = parser.parse_args()
     env = environment()
@@ -80,6 +81,8 @@ def main():
         ("viewer-samples", [sys.executable, "Horizon/Simulator/check.py"]),
         ("site-data", [sys.executable, "Horizon/Site/export.py"]),
     ])
+    if args.links:
+        steps.append(("project-links", [sys.executable, "Horizon/Site/links.py"]))
     if args.web:
         steps.append(("browser", [sys.executable, "Horizon/Site/test_pages.py"]))
     if args.reference:

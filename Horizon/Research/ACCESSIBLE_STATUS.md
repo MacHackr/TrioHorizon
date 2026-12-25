@@ -1,0 +1,34 @@
+# H17 · Kann man am Text erkennen, was die Ringfarbe unterscheidet?
+
+**Prüfplan vor der Messung, 25. Dezember 2026.** Der [Hauptvergleich](PROTOCOL.md) räumt der Referenzansicht eher zu viel Information ein. Das ist für den Nachweis uneindeutiger Aufrufe sinnvoll. Offen bleibt, ob jeder Ausgabekanal die bereitgestellte Information tatsächlich weitergibt. Hier untersuchen wir einen eng begrenzten Aspekt des Zugangs. Am Ring im offenen Modus interessiert das bereits in Trio vorhandene Gerätekennzeichen. Weder Dosierung noch Pumpensteuerung ändern sich. Das Ergebnis ist auch kein Alarmtest.
+
+## Anlass
+
+- [Home.StateModel 152–162](https://github.com/MacHackr/TrioHorizon/blob/3491b2b12894cabc5701f9b036be00e25c685485/Trio/Sources/Modules/Home/HomeStateModel.swift#L152-L162) berechnet `hasDeviceIssue`. Ein hervorgehobener Statustext der Pumpe genügt. Sonst zählt der Abstand zur letzten Glukosemessung. [Die Grenze](https://github.com/MacHackr/TrioHorizon/blob/3491b2b12894cabc5701f9b036be00e25c685485/Trio/Sources/Modules/Home/View/MultiUsePanelState.swift#L15-L16) liegt bei zwölf Minuten, der Vergleich ist strikt größer. Ein fehlender Wert wird über ein sehr altes Datum behandelt.
+- [Ringfarbe 47–72](https://github.com/MacHackr/TrioHorizon/blob/3491b2b12894cabc5701f9b036be00e25c685485/Trio/Sources/Modules/Home/View/Header/LoopView.swift#L47-L72) und [Text 79–154](https://github.com/MacHackr/TrioHorizon/blob/3491b2b12894cabc5701f9b036be00e25c685485/Trio/Sources/Modules/Home/View/Header/LoopView.swift#L79-L154) beziehen sich auf teils unterschiedliche Größen. Bei manueller temporärer Basalrate greift für den Ring ein eigener Fall. Im offenen Modus kann der jüngste Gerätekontakt von einem anderen Gerät stammen als der Anlass des Hinweises. [Der Kopfbereich](https://github.com/MacHackr/TrioHorizon/blob/3491b2b12894cabc5701f9b036be00e25c685485/Trio/Sources/Modules/Home/View/HomeRootView+Header.swift#L148-L166) ergänzt eine Taste und deren Bedienhinweis.
+- Die Formulierung „keine Dosierung“ ist Bestandteil der deutschen Übersetzung dieses Modus im Release. Sie trifft keine Aussage darüber, ob eine Pumpe unabhängig von Trio Insulin abgibt. Wir halten diesen Wortlaut bei der Gegenprobe konstant.
+- [Hughes et al.](https://doi.org/10.1007/s11892-024-01565-z) beschreiben Zugangsbarrieren in der Diabetestechnik. Das [WCAG-Prinzip zur Farbe](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) motiviert die Frage nach einer zweiten Darstellung. Weder die Literatur noch eine Web-Richtlinie beantworten die konkrete Frage für den nativen Ring. Aus einem technischen Unterschied folgt keine Aussage über Verständnis, Gefährdung oder Konformität.
+
+## Hypothese und primärer Endpunkt
+
+Bei frischem Pumpenkontakt können zwei Zustände mit unterschiedlicher Ringfarbe denselben für die Sprachausgabe vorgesehenen Text bilden. Gezählt werden Paare mit **verschiedener Ringfarbe und identischem vollständigem Beschriftungstext**. Voraussetzungen sind offener Modus, keine manuelle temporäre Basalrate, Pumpenkontakt vor 20 Sekunden und keine auswählbare Berechnung. Die Glukosealter sind Sekunden.
+
+| Paar | Ausgang | Veränderung |
+| --- | --- | --- |
+| Pumpenhinweis | Glukosealter 59, kein Hinweis | Nur der Pumpenhinweis kommt dazu |
+| Grenze | Glukosealter 720, kein Hinweis | Nur das Alter wird auf 721 gesetzt |
+| Kein Glukosewert | Glukosealter 720, kein Hinweis | Der Glukosewert fehlt |
+
+Jedes Paar sowohl bei ruhender als auch bei laufender Berechnung. Sechs Paare je Sprache. Dieselben Fälle in deutscher und englischer Sprache sind keine zusätzlichen unabhängigen Beobachtungen. Die Referenz muss in jedem Paar tatsächlich verschiedene Farben erzeugen. Jede Abweichung davon zuerst untersuchen.
+
+## Gegenproben und Alternativen
+
+Vollständiges kartesisches Produkt aus vier Modi, manuell ja oder nein, Berechnung läuft ja oder nein, Hinweis der Pumpe ja oder nein, Glukosealter fehlt oder −1, 0, 20, 59, 60, 719, 720, 721, 1.800 Sekunden und Pumpenalter fehlt oder 20, 720, 721 Sekunden. Dazu jeweils acht Loopzustände. Entweder keine markierte Berechnung oder eine mit Loopalter 60, 330, 331, 630, 631, 86.400 oder 86.401 Sekunden. Das sind 10.240 Fälle pro Sprache und Programm. Die Kombinationen prüfen auch isolierte Bedingungen, die in einem realen Aufbau eventuell nie zusammen auftreten.
+
+1. Kompiliere die tatsächlichen Swift-Entscheidungen für Gerätekennzeichen, Farbe, Beschriftung und Zeitangaben aus dem festgeschriebenen Release. Nutze eine feste Uhr, Wertedoubles für die Einträge, Farbnamen und einen eng begrenzten Ersatz für die Lokalisierung aus dem Release-Katalog. Den Entwicklungsstand mit und ohne Schalter gegen die Referenz laufen lassen. Die Vergleiche betreffen die zurückgegebene Zeichenfolge. VoiceOver, SwiftUI-Integration, Priorität anderer Elemente, Aussprache, Übersetzungen auf Apple-Plattformen und Bedienbarkeit sind gesondert zu prüfen.
+2. Gruppiere im offenen Modus ohne manuelle temporäre Basalrate nach identischem vollständigem Beschriftungstext. Wie viele Fälle liegen in Gruppen mit **beiden** Farben? Wie viele lassen sich allein aus der Beschriftung eindeutig unterscheiden? Verlange zusätzlich Übereinstimmung der Ringfarbe mit dem unabhängigen Erwartungswert für jeden Testfall.
+3. Vergleiche als günstige Alternative die Information aus dem bisherigen Text plus beiden ungerundeten Kontaktzeiten. Dieses Angebot kann länger und schwerer verständlich sein. Selbst mit exakten Zeiten ist ein Pumpenhinweis nicht zwingend ableitbar. Als zweite Gegenprobe den bisherigen Text mit einem einzelnen Wahrheitswert für das schon bekannte Kennzeichen ergänzen.
+4. Bei bestätigter Lücke einen knappen Zusatz im vorhandenen Text prüfen. Er soll nur bei einem farblich erkennbaren Gerätehinweis im offenen Modus erscheinen. Keine Aussage über die Ursache, eine Insulinabgabe oder die Abwesenheit eines Problems ergänzen. Keine weitere Geräteabfrage, Speicherung, Nachricht oder Alarmierung. In allen anderen Zuständen die vorherige Beschriftung bewahren. Die bisherigen Zeiten und der Fortschritt müssen erhalten bleiben.
+5. Als Erfolg zählt nur eine eindeutige Unterscheidung in allen sechs Paaren und im vollständigen Raster bei unveränderten Farben, unverändertem Gerätekennzeichen und erhaltener Beschriftung außerhalb des untersuchten Falls. Ein gleiches Ergebnis der Minimalalternative spricht für diese kleine Ergänzung. Bei einem Fehler in der Kontrollgruppe keine Ausweitung des Entwurfs.
+
+Ein weiterer sichtbarer Hinweis im geöffneten Statusblatt ist eine Gestaltungshypothese. Am Ring selbst könnte ein zusätzliches Symbol während einer laufenden Berechnung den Fortschritt verdecken. Solche Entscheidungen erfordern in jedem Fall separate Layout- und Nutzungstests. Ein Ergebnis an einem einzelnen Steuerelement darf nicht auf den übrigen Startbildschirm übertragen werden. An anderen Stellen können der Pumpenhinweis oder fehlende Glukosedaten bereits erkennbar sein.

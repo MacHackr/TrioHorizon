@@ -386,3 +386,9 @@ Die Prüfung des Exports nach dem Schreiben war zweimal erfolgreich. Sie verlang
 Das [Datenlabor](docs/labor.html) zeigt die historische Fassung H12 und H14 mit identischen Auslassungen nebeneinander. Abweichende Inhalte bleiben eine eigene Gegenprobe. Nach der Erklärung des H15-Gegenbeispiels lassen sich in H16 die beiden Meldungen für Fall 48 einzeln entfernen. Die Zahlen des Zusatzversuchs über 48 und 70 Grundfälle sind von der vorherigen Wiederholung mit 384 Hinweisen getrennt. Risiken und Verlauf auf der Startseite, Verweise auf ältere Experimente und die Anleitung sind aktualisiert.
 
 Alle 20 [Browserprüfungen](Horizon/Site/test_pages.py) einschließlich automatischer axe-Prüfungen bestanden je in Chromium 156, WebKit 26.5 und Firefox 153. Geprüft sind auch die vier neuen Balken, beide Versuchsreihen und die acht Kombinationen für Empfang und Zahlenvergleich. Sichtprüfung in breitem und schmalem Fenster, JavaScript-Syntax und Verweisprüfung erfolgreich. Das ersetzt keine Untersuchung mit Menschen. GitHub Pages wurde nicht aktiviert.
+
+## 2026-12-25 · H17 · Prüfplan zum Text des Rings
+
+Die [Untersuchung](Horizon/Research/ACCESSIBLE_STATUS.md) fragt, ob derselbe für die Sprachausgabe bestimmte Text trotz unterschiedlicher Ringfarbe entstehen kann. Die Analyse des Quelltexts hat dazu eine prüfbare Vermutung ergeben. Drei gezielte Paare, jeweils in Ruhe und während der Berechnung, ein vollständiges Kontrollraster und zwei einfachere Alternativen sind vor der Messung festgelegt. Die lokalen Verweise und fünf zusätzlichen Release-Zitate sind geprüft. VoiceOver und die übrige Oberfläche sind nicht Teil dieser technischen Messung.
+
+Zusätzlich aus einem frischen Archiv von `ec007352a` ohne Zugriff auf das umgebende Git-Repository geprüft. Alle 14 Website-Dateien einschließlich `.nojekyll` stimmten überein. 48 optimierte Swift-Tests und 20 Chromium-Tests erfolgreich, die 288 Anordnungen der zwölf Aufgabenpaare ließen sich bestätigen.

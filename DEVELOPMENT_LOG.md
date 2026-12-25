@@ -170,3 +170,7 @@ Die frühe Ausführungsprüfung erfasste nur den Aufruf von `processError`. Der 
 ## 2026-12-25 · Alarmgrenze und weitere interaktive Prüfungen
 
 Hinweis bei allgemeinem Aufruffehler im Simulatorentwurf und der Webdemo. [Datenlabor](docs/labor.html) um die Warte-, Rückstau- und Alarmversuche ergänzt. Die Oberfläche bezieht die drei Abholrhythmen und 20 Fehlervarianten direkt aus den Ergebnissen. Beide Wartepunkte der Demonstration mit H6 verglichen. 36 Swift-Tests und elf Chromium-Tests einschließlich axe-core und der H8-Auswahl bestanden. Die neue Darstellung auf schmalem und breitem Bildschirm kontrolliert. Keine Aussage über VoiceOver, Verständlichkeit oder Entlastung.
+
+## 2026-12-25 · Release-Abgrenzung und Vergleich der Originalpakete
+
+[Quellen- und Schalterprüfung](Horizon/Lab/guards.py) mit unnormalisierten Bytes, zwei negativen Kontrolltests, sechs isolierten Compilerfällen und Syntaxprüfung. Alles einschließlich H1 bestanden. Im aktuellen Checkout die beiden ursprünglichen Paketbefehle mit allen Testoptionen erneut ausgeführt. GlucoseSmoothing 28/28. AlgorithmPackage 233/234 mit vier Abweichungen desselben parametrisierten Tests. Bei allen vier JSON-Vergleichen nur die bekannten Felder `rate` und `reason` mit identischem Zahlenwechsel wie am 23. Dezember. Neu erzeugte Diagnoseausgaben nach `build/horizon/` verschoben. Keine Referenzwerte geändert. Apple-SDK und Vollbuild weiterhin offen.

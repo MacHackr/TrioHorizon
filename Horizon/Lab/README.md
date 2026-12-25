@@ -54,7 +54,7 @@ Das Programm schreibt in kein Benutzerprofil und sendet nichts an Geräte oder S
 python3 Horizon/Lab/replay.py
 ```
 
-Der Befehl erzeugt drei unabhängige Swift-Programme mit denselben Laborgrenzen. Er verarbeitet die Referenz, den aktuellen Stand ohne Schalter und den aktuellen Stand mit `-DTRIO_HORIZON`. Der Beobachter und das Journal stammen direkt aus dem App-Verzeichnis. Für die zwei instrumentierten APS-Dateien muss der Quelltext außerhalb des aktivierten Schalters mit der Referenz übereinstimmen. Änderungen müssen für eine neue Untersuchung bewusst bewertet werden.
+Der Befehl erzeugt drei unabhängige Swift-Programme mit denselben Laborgrenzen. Er verarbeitet die Referenz, den aktuellen Stand ohne Schalter und den aktuellen Stand mit `-DTRIO_HORIZON`. Der Beobachter und das Journal stammen direkt aus dem App-Verzeichnis. Für die vier instrumentierten App-Dateien muss der Quelltext bei deaktiviertem Schalter mit der Referenz übereinstimmen. Änderungen müssen für eine neue Untersuchung bewusst bewertet werden.
 
 Die Prüfung vergleicht jeden einzelnen Testfall einschließlich Aufrufreihenfolge und Argumenten, eingegangenen Fehlern, gespeicherten Markierungen, Ringfarbe, ausgewählter Zeile und Spy-Aufrufen an den Grenzen. Die App- und Betriebssystemwirkung hinter diesen Grenzen ist ungetestet. Verglichen wird auch das maschinenlesbare Ergebnis mit [H1.json](../Results/H1.json). `--write` dient der gezielten Aktualisierung dieser Ergebnisdatei. Die Felder `status`, `extended`, `horizon` und `truth` sind Paare in der Reihenfolge Basal, Bolus. `null` in den Antwortpaaren ist eine Enthaltung. `error` ist ein allgemeiner Rückgabefehler, `uncertainDelivery` die explizite Ungewissheit des Treibers.
 
@@ -125,3 +125,12 @@ python3 Horizon/Lab/alerts.py
 ```
 
 [H8](../Results/H8.md) benötigt das fixierte LoopKit-Submodul wie H4. Der Laborschalter `HORIZON_ALERTS` verknüpft die Ausführung mit der Fehlerverarbeitung und dem [stillen Empfängerdouble](AlertOutput.swift.in). Drei Builds mit je 449 Eingaben. [H8.json](../Results/H8.json) enthält Zähler und die gezielten Fehler- und Zeitvarianten, keine App-Protokolle oder Meldungsinhalte. Kein Alarm wird ausgelöst.
+
+## Trennung von App und Experiment
+
+```bash
+python3 Horizon/Lab/test_guards.py
+python3 Horizon/Lab/guards.py
+```
+
+[Die Prüfung](guards.py) kontrolliert die Abstammung vom Release und vorhandene lokale Referenznamen, den Link des Swift-Pakets sowie Änderungen an den im Release enthaltenen Produkt-, Projekt- und Abhängigkeitspfaden. Nach Entfernen der vier flachen `TRIO_HORIZON`-Ergänzungen auf Dateiebene muss jede betroffene Datei bytegleich zum Git-Objekt sein. Auch Zeilenenden zählen. Verschachtelte Schalter innerhalb eines solchen Blocks unterstützt die Rekonstruktion nicht. Sie ist kein allgemeiner Swift-Präprozessor. [Gegenproben](test_guards.py) prüfen Veränderungen und fehlerhafte Blöcke. Der Test umfasst auch den isolierten [Simulatorschutz](../IOS.md). Er prüft keine lokalen Signier- oder Build-Einstellungen außerhalb der Versionsverwaltung und keine Binärgleichheit.

@@ -3,10 +3,11 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 
 from extract import MANAGER, OPEN_APS, run_cases
-from frosty import BASE, BUILD, LAB, ROOT, build_algorithm, source
+from frosty import BASE, BUILD, LAB, ROOT, build_algorithm
 from matrix import KINDS, challenges, fixture_cases, oracle, primary, score, truth
 
 REPORT = LAB.parent / "Results" / "H1.json"
@@ -14,24 +15,34 @@ STATUS_VIEW = "Trio/Sources/Modules/Home/View/Header/LoopStatusView.swift"
 DEVICE = "Trio/Sources/APS/DeviceDataManager.swift"
 
 
-def verify_disabled_source(rel):
-    """The observer may add flag blocks. Reject any other change to the original source."""
+def disabled_bytes(code):
+    """Only flat opt-in blocks are supported. Preserve every other byte, including CRLF."""
     reconstructed = []
     inside = False
     enabled_only = False
-    for line in (ROOT / rel).read_text().splitlines(keepends=True):
+    for line in code.splitlines(keepends=True):
         directive = line.strip()
-        if directive == "#if TRIO_HORIZON":
-            if inside:
-                raise ValueError(f"{rel}: nested feature flag")
+        if inside and directive.startswith((b"#if ", b"#elseif")):
+            raise ValueError("nested or alternative feature flag")
+        if directive == b"#if TRIO_HORIZON":
             inside = enabled_only = True
-        elif inside and directive == "#else":
+        elif inside and directive == b"#else":
+            if not enabled_only:
+                raise ValueError("duplicate #else")
             enabled_only = False
-        elif inside and directive == "#endif":
+        elif inside and directive == b"#endif":
             inside = enabled_only = False
         elif not enabled_only:
             reconstructed.append(line)
-    if inside or "".join(reconstructed) != source(rel):
+    if inside:
+        raise ValueError("unclosed feature flag")
+    return b"".join(reconstructed)
+
+
+def verify_disabled_source(rel):
+    """The observer may add flag blocks. Reject any other change to the original source."""
+    original = subprocess.check_output(["git", "show", f"{BASE}:{rel}"], cwd=ROOT)
+    if disabled_bytes((ROOT / rel).read_bytes()) != original:
         raise ValueError(f"{rel}: disabled source differs from {BASE}")
 
 

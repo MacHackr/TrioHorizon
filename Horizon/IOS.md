@@ -45,6 +45,7 @@ In einer isolierten Simulator-Konfiguration mit dem Schalter in den aktiven Swif
 - Leerer Start, ein wartender Aufruf, Abbruch, spätere erfolgreiche Berechnung und Verdrängung nach zwölf weiteren Läufen. Niemals einen tatsächlichen Fluss aus einer technischen Antwort ableiten.
 - Bildschirmleser auf Deutsch und Englisch, größte Schriftgröße, heller und dunkler Modus, schmales Display und Querformat. Prüfen, ob Titel, Laufnummer, Startzeit, Schritt und Antwort zusammen verständlich sind. Fokus beim Aufklappen und bei einem neuen Lauf prüfen.
 - Frühere Ungewissheit zeitlich von der letzten Meldung trennen. Gruppierung an- und ausschalten, Einzelheiten und Zeitpunkt jedes Eintrags müssen erreichbar bleiben.
+- Laufbeginn und gesonderte Meldungen folgen der aktuellen Zeitzone der Ansicht. Bei der Zeitumstellung die zwei Ortszeiten mit gleichem Stundenwert anhand des GMT-Abstands unterscheiden. Nach einem Wechsel der Geräteeinstellung wird die Historie in der jetzt gewählten Zeitzone dargestellt. Der ursprüngliche Aufenthaltsort wird nicht gespeichert.
 - Ursprüngliche Fehlermeldungen, Hilfe, Rohdaten und Schließen bleiben verfügbar. Auf keinem Bildschirm eine zusätzliche Therapieaktion oder ein neues Alarmsignal.
 - Bei aktivem und inaktivem Schalter den Simulator gegeneinander testen. Latenz am Treiber, CPU, Spitzen des Speicherbedarfs, Szenenwechsel und Verhalten bei blockiertem Hauptthread gesondert untersuchen.
 

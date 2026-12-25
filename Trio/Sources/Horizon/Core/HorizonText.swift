@@ -10,6 +10,26 @@ struct HorizonSummary: Equatable, Sendable {
     let details: [String]
 }
 
+/// Render starts and separately received signals in the viewer's time zone.
+/// A local clock reading can occur twice when daylight saving time ends.
+struct HorizonTimestamp: Sendable {
+    let locale: Locale
+    let timeZone: TimeZone
+
+    func date(_ instant: Date) -> String {
+        var format = Date.FormatStyle.dateTime.year().month(.abbreviated).day().hour().minute().second()
+            .timeZone(.localizedGMT(.short)).locale(locale)
+        format.timeZone = timeZone
+        return instant.formatted(format)
+    }
+
+    func label(_ record: HorizonRecord) -> String {
+        let label = HorizonText(locale: locale).text("Lauf \(record.id)", "Run \(record.id)")
+        guard let start = record.startedAt else { return label }
+        return label + " · " + date(start)
+    }
+}
+
 enum HorizonText: CaseIterable, Sendable {
     case german, english
 

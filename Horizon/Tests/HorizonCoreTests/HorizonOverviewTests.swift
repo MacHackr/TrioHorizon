@@ -94,6 +94,33 @@ struct HorizonOverviewTests {
 
 @Suite("Legibility of uncertainty")
 struct HorizonTextTests {
+    @Test(arguments: ["de_DE", "en_US"])
+    func repeatedCivilTimeIsDistinguishable(language: String) throws {
+        for (place, start, step) in [
+            ("Europe/Berlin", "2026-10-25T00:30:00Z", 3600),
+            ("America/New_York", "2026-11-01T05:30:00Z", 3600),
+            ("Australia/Lord_Howe", "2026-04-04T14:45:00Z", 1800)
+        ] {
+            let first = try #require(ISO8601DateFormatter().date(from: start))
+            let second = first.addingTimeInterval(Double(step))
+            let zone = try #require(TimeZone(identifier: place))
+            let style = HorizonTimestamp(locale: Locale(identifier: language), timeZone: zone)
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = zone
+            let fields: Set<Calendar.Component> = [.year, .month, .day, .hour, .minute, .second]
+            #expect(calendar.dateComponents(fields, from: first) == calendar.dateComponents(fields, from: second))
+            #expect(style.date(first) != style.date(second))
+            let untimed = HorizonRecord(id: 1)
+            #expect(style.label(untimed) == (language == "de_DE" ? "Lauf 1" : "Run 1"))
+            var log = HorizonJournal()
+            log.receive(.init(run: 1, index: 0, event: .began(first)))
+            log.receive(.init(run: 2, index: 0, event: .began(second)))
+            #expect(!log.clockMovedBackwards)
+            #expect(style.label(log.records[0]).hasSuffix(style.date(second)))
+            #expect(style.label(log.records[1]).hasSuffix(style.date(first)))
+        }
+    }
+
     @Test func germanAndEnglishFallbacks() {
         #expect(HorizonText(locale: Locale(identifier: "de_AT")) == .german)
         #expect(HorizonText(locale: Locale(identifier: "de-CH")) == .german)

@@ -208,3 +208,9 @@ Sechs Kontrolltests bestanden, direkte Enumeration und getrennte Abstandskontrol
 [H9 interaktiv](docs/labor.html#protokoll) kombiniert die beiden Fallgruppen, zwei Informationsstände, sechs mögliche Störungen und vier einzeln wählbare Meldungsarten. Wo die Antwort mehrdeutig ist, zeigt das Labor zwei tatsächlich verschiedene Verläufe und eine für beide mögliche Empfangsfolge. Keine Eingabe persönlicher Daten. Der [Export](Horizon/Site/export.py) prüft 384 Konfigurationen und die H1-Gruppen gegen den erneut ausgeführten Release-Ausschnitt.
 
 14 Browsertests je Engine bestanden. Nach der sprachlichen Überarbeitung wurden Großschrift, Laborzugänglichkeit und alle 384 H9-Auswahlen erneut in Chromium, Firefox und WebKit geprüft. Lokale Sichtprüfung auf schmalem und breitem Bildschirm. Keine Studie zur Verständlichkeit.
+
+## 2026-12-25 · Doppelte Ortszeit im Verlauf unterscheidbar
+
+Der bisherige Formatierer zeigte am 25.10.2026 um 00:30 und 01:30 UTC in Berlin zweimal 02:30 an. [HorizonTimestamp](Trio/Sources/Horizon/Core/HorizonText.swift) zeigt jetzt für Start und getrennt empfangene Meldungen den GMT-Abstand der Anzeigezeitzone. Der Verlauf folgt weiter der Laufnummer. Ein regulärer Wechsel der Sommerzeit ist kein rückwärts laufender Zeitstempel.
+
+Schnellprüfung erfolgreich, 37 Kernprüfungen. Gleiche lokale Uhrzeiten in Berlin, New York und auf Lord Howe Island für Deutsch und Englisch reproduziert, einschließlich einer Verschiebung um 30 Minuten. Die neuen Datumsangaben sind bei jedem dieser Paare verschieden. Das tatsächliche Layout unter iOS ist noch zu prüfen.

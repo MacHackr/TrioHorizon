@@ -6,11 +6,13 @@ struct HorizonLoopPanel: View {
     let journal: HorizonJournal
     let signals: HorizonSignals
     @Environment(\.locale) private var locale
+    @Environment(\.timeZone) private var timeZone
     @State private var expanded: Bool
     @State private var showHistory = false
     @State private var groupRepeats = false
 
     private var copy: HorizonText { HorizonText(locale: locale) }
+    private var timestamp: HorizonTimestamp { HorizonTimestamp(locale: locale, timeZone: timeZone) }
 
     init(journal: HorizonJournal, signals: HorizonSignals = HorizonSignals(), initiallyExpanded: Bool = false) {
         self.journal = journal
@@ -49,7 +51,7 @@ struct HorizonLoopPanel: View {
             if let latest = view.latest {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(verbatim: copy.text("Zuletzt beobachtet", "Last observed")).font(.headline)
-                    Text(verbatim: stamp(latest)).font(.subheadline).monospacedDigit()
+                    Text(verbatim: timestamp.label(latest)).font(.subheadline).monospacedDigit()
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
@@ -79,7 +81,7 @@ struct HorizonLoopPanel: View {
             Text(verbatim: copy.signalHeading).font(.headline).accessibilityAddTraits(.isHeader)
             Text(verbatim: copy.signalScope).font(.subheadline)
             ForEach(signals.recent) { signal in
-                reply(copy.source(signal.source), value: signal.received.map(formattedDate)
+                reply(copy.source(signal.source), value: signal.received.map(timestamp.date)
                     ?? copy.text("Empfangszeit unbekannt", "Receipt time unknown"))
             }
             if signals.clockMovedBackwards {
@@ -153,7 +155,7 @@ struct HorizonLoopPanel: View {
                                 let count = group.records.count
                                 Text(verbatim: copy.text("\(count) gleiche Aufrufmuster", "\(count) matching call patterns"))
                                     .font(.headline)
-                                Text(verbatim: stamp(group.newest)).font(.footnote)
+                                Text(verbatim: timestamp.label(group.newest)).font(.footnote)
                             }
                             .frame(minHeight: 44)
                             .accessibilityElement(children: .combine)
@@ -170,22 +172,11 @@ struct HorizonLoopPanel: View {
 
     private func pastEntry(_ record: HorizonRecord) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(verbatim: stamp(record))
+            Text(verbatim: timestamp.label(record))
                 .font(.subheadline).bold().monospacedDigit().accessibilityAddTraits(.isHeader)
             entry(record)
         }
         .padding(.vertical, 8)
-    }
-
-    private func stamp(_ item: HorizonRecord) -> String {
-        let label = copy.text("Lauf \(item.id)", "Run \(item.id)")
-        guard let date = item.startedAt else { return label }
-        return label + " · " + formattedDate(date)
-    }
-
-    private func formattedDate(_ date: Date) -> String {
-        let format = Date.FormatStyle.dateTime.year().month(.abbreviated).day().hour().minute().second().locale(locale)
-        return date.formatted(format)
     }
 }
 #endif

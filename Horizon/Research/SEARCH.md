@@ -83,3 +83,23 @@ TITLE:("automated insulin delivery" OR "diabetes technology") AND TITLE:(recomme
 ```text
 TITLE_ABS:("Trio" OR "iAPS" OR "FreeAPS") AND TITLE_ABS:("insulin delivery" OR "openaps" OR "open-source automated" OR "artificial pancreas") AND FIRST_PDATE:[2016-01-01 TO 2026-12-25]
 ```
+
+## Nachsuche nach H12
+
+Ergänzend am 25. Dezember 2026. Gleicher Abruf über Europe PMC mit resultType=core, pageSize=300 und demselben Datumsfenster. Drei Treffer zur ersten und 36 zur zweiten Abfrage. Diese Zahlen sind separat und werden wegen Überschneidungen nicht zu den früheren Anfragen addiert. Viele Treffer der zweiten Suche betrafen z. B. Kostenmodelle oder absichtliches Abkoppeln bei Sport. Die Auswahl für die [Evidenznotiz](EVIDENCE.md) stützt sich auf die Relevanz für Beobachtbarkeit, Interpretation oder Belastung. Keine systematische Vollsichtung.
+
+```text
+TITLE_ABS:("insulin pump" OR "automated insulin delivery") AND TITLE_ABS:("MAUDE" OR "cause of failure" OR "adverse event narrative" OR "use errors" OR "uncertain delivery" OR "unexpected bolus" OR "confirmed delivery" OR "delivery confirmation") AND FIRST_PDATE:[2016-01-01 TO 2026-12-25]
+TITLE_ABS:("insulin pump" OR "automated insulin delivery" OR "hybrid closed loop") AND TITLE_ABS:("disconnection" OR "connectivity loss" OR "communication failure" OR "connection loss" OR "lost connection" OR "uncertainty" OR "trust repair" OR "status display") AND TITLE_ABS:(diabetes OR insulin) AND FIRST_PDATE:[2016-01-01 TO 2026-12-25]
+```
+
+Ergänzender Abruf bei Crossref über `/works`, Parameter `query.bibliographic`, je 15 Treffer angefordert.
+
+```text
+runtime verification partial observations gaps loss uncertainty missing events trace monitoring
+diagnosability discrete event systems intermittent loss of observations robust diagnosability
+first order carryover effects Williams experimental designs balanced estimation residual effects crossover 1949
+insulin pump adverse events failure communication patient confusion delivery infusion human factors perception
+```
+
+Für die methodischen Arbeiten wurden der bei Crossref vorhandene Abstract zu Williams und der über OpenAlex verfügbare Abstract zu Oliveira et al. verwendet. Treffer ohne inhaltlich prüfbaren Text wurden nicht als Beleg aufgenommen. Die FDA-Mitteilung wurde über das Literaturverzeichnis von Brandão et al. gefunden und auf der Behördenseite geprüft. Weitere Primärtexte und Übertragungsgrenzen stehen jeweils im Literaturvermerk.

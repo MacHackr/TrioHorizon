@@ -1,0 +1,132 @@
+// H17. Synthetic values and a catalog adapter for the released decision functions.
+// No SwiftUI tree, accessibility services or live device input.
+import Foundation
+
+private enum TestClock {
+    static let now = Date(timeIntervalSince1970: 1_800_000_000)
+    static var locale = Locale(identifier: "de_DE")
+    static var strings: [String: String] = [:]
+    static func stamp(_ age: Int?) -> Date? { age.map { now.addingTimeInterval(-Double($0)) } }
+}
+
+// The extracted functions use plain keys and one string interpolation (the elapsed time).
+private struct Lookup: ExpressibleByStringInterpolation, StringInterpolationProtocol {
+    var key = ""
+    var argument: String?
+
+    init(stringLiteral value: String) { key = value }
+    init(literalCapacity: Int, interpolationCount: Int) { precondition(interpolationCount <= 1) }
+    init(stringInterpolation: Lookup) { self = stringInterpolation }
+    mutating func appendLiteral(_ text: String) { key += text }
+    mutating func appendInterpolation(_ text: String) { key += "%@"; argument = text }
+}
+
+private extension String {
+    init(releaseText lookup: Lookup, comment: String? = nil) {
+        guard let format = TestClock.strings[lookup.key] else { fatalError("Missing catalog key: " + lookup.key) }
+        if let value = lookup.argument {
+            self = String(format: format, value)
+        } else {
+            self = format
+        }
+    }
+}
+
+protocol JSON {}
+enum Color: String, Encodable { case secondary, loopManualTemp, loopRed, loopGreen, loopYellow }
+extension Int { var minutes: TimeInterval { Double(self) * 60 } }
+extension TimeInterval { var timeInterval: TimeInterval { self } }
+
+// LAB:mode
+
+extension Duration {
+    // LAB:duration
+}
+
+extension Date {
+    // LAB:elapsed
+    // LAB:spoken
+}
+
+struct OrefDetermination {
+    let deliverAt: Date?
+    let timestamp: Date?
+}
+struct Stamp { let date: Date }
+enum MultiUsePanelState {
+    // LAB:limit
+}
+
+struct Home {
+    let glucoseFromPersistence: [Stamp]
+    let batteryFromPersistence: [Stamp]
+    let pumpStatusHighlightMessage: String?
+    let timerDate = TestClock.now
+    // LAB:dates
+    // LAB:issue
+}
+
+struct Indicator {
+    private var locale: Locale { TestClock.locale }
+    // LAB:config
+    // LAB:fields
+    // LAB:ring
+    // LAB:lastDate
+    // LAB:caption
+    // LAB:color
+    // LAB:label
+
+    func read() -> Output {
+        Output(issue: hasDeviceIssue, color: color, label: loopAccessibilityLabel)
+    }
+}
+
+struct Input: Decodable {
+    let mode: DosingMode
+    let manual: Bool
+    let running: Bool
+    let highlight: Bool
+    let glucose: Int?
+    let pump: Int?
+    let last: Int?
+
+    func run() -> Output {
+        let home = Home(
+            glucoseFromPersistence: TestClock.stamp(glucose).map { [Stamp(date: $0)] } ?? [],
+            batteryFromPersistence: TestClock.stamp(pump).map { [Stamp(date: $0)] } ?? [],
+            pumpStatusHighlightMessage: highlight ? "synthetic" : nil
+        )
+        let previous = TestClock.stamp(last)
+        let indicator = Indicator(
+            dosingMode: mode, timerDate: home.timerDate, isLooping: running,
+            lastLoopDate: previous ?? .distantPast, manualTempBasal: manual,
+            lastGlucoseDate: home.lastGlucoseDate, lastPumpCommsDate: home.lastPumpCommsDate,
+            hasDeviceIssue: home.hasDeviceIssue,
+            determination: previous.map { [OrefDetermination(deliverAt: $0, timestamp: $0)] } ?? []
+        )
+        return indicator.read()
+    }
+}
+
+struct Output: Encodable {
+    let issue: Bool
+    let color: Color
+    let label: String
+}
+
+@main
+struct Check {
+    struct Batch: Decodable {
+        let locale: String
+        let strings: [String: String]
+        let cases: [Input]
+    }
+
+    static func main() throws {
+        let data = FileHandle.standardInput.readDataToEndOfFile()
+        let batch = try JSONDecoder().decode(Batch.self, from: data)
+        TestClock.locale = Locale(identifier: batch.locale)
+        TestClock.strings = batch.strings
+        FileHandle.standardOutput.write(try JSONEncoder().encode(batch.cases.map { $0.run() }))
+    }
+}

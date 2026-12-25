@@ -1,0 +1,293 @@
+{
+  "locales": {
+    "de_DE": {
+      "cases": 10240,
+      "changed": 832,
+      "colors": {
+        "loopGreen": 1408,
+        "loopManualTemp": 5120,
+        "loopRed": 2272,
+        "loopYellow": 960,
+        "secondary": 480
+      },
+      "exactContacts": {
+        "ambiguous": 0,
+        "cases": 1280,
+        "determined": 1280,
+        "groups": 136,
+        "mixedGroups": 0
+      },
+      "indistinguishable": 0,
+      "label": {
+        "ambiguous": 0,
+        "cases": 1280,
+        "determined": 1280,
+        "groups": 14,
+        "mixedGroups": 0
+      },
+      "oneBit": {
+        "ambiguous": 0,
+        "cases": 1280,
+        "determined": 1280,
+        "groups": 14,
+        "mixedGroups": 0
+      },
+      "pairs": [
+        {
+          "cause": "highlight",
+          "glucoseAfter": 59,
+          "glucoseBefore": 59,
+          "identical": false,
+          "left": {
+            "color": "loopGreen",
+            "issue": false,
+            "label": "Offener Loop, keine Dosierung, letzte Gerätekommunikation vor weniger als einer Minute"
+          },
+          "pump": 20,
+          "right": {
+            "color": "loopRed",
+            "issue": true,
+            "label": "Offener Loop, keine Dosierung, Hinweis zu Pumpe oder Glukosedaten, letzte Gerätekommunikation vor weniger als einer Minute"
+          },
+          "running": false
+        },
+        {
+          "cause": "boundary",
+          "glucoseAfter": 721,
+          "glucoseBefore": 720,
+          "identical": false,
+          "left": {
+            "color": "loopGreen",
+            "issue": false,
+            "label": "Offener Loop, keine Dosierung, letzte Gerätekommunikation vor weniger als einer Minute"
+          },
+          "pump": 20,
+          "right": {
+            "color": "loopRed",
+            "issue": true,
+            "label": "Offener Loop, keine Dosierung, Hinweis zu Pumpe oder Glukosedaten, letzte Gerätekommunikation vor weniger als einer Minute"
+          },
+          "running": false
+        },
+        {
+          "cause": "missing",
+          "glucoseAfter": null,
+          "glucoseBefore": 720,
+          "identical": false,
+          "left": {
+            "color": "loopGreen",
+            "issue": false,
+            "label": "Offener Loop, keine Dosierung, letzte Gerätekommunikation vor weniger als einer Minute"
+          },
+          "pump": 20,
+          "right": {
+            "color": "loopRed",
+            "issue": true,
+            "label": "Offener Loop, keine Dosierung, Hinweis zu Pumpe oder Glukosedaten, letzte Gerätekommunikation vor weniger als einer Minute"
+          },
+          "running": false
+        },
+        {
+          "cause": "highlight",
+          "glucoseAfter": 59,
+          "glucoseBefore": 59,
+          "identical": false,
+          "left": {
+            "color": "loopGreen",
+            "issue": false,
+            "label": "Offener Loop, keine Dosierung, läuft"
+          },
+          "pump": 20,
+          "right": {
+            "color": "loopRed",
+            "issue": true,
+            "label": "Offener Loop, keine Dosierung, Hinweis zu Pumpe oder Glukosedaten, läuft"
+          },
+          "running": true
+        },
+        {
+          "cause": "boundary",
+          "glucoseAfter": 721,
+          "glucoseBefore": 720,
+          "identical": false,
+          "left": {
+            "color": "loopGreen",
+            "issue": false,
+            "label": "Offener Loop, keine Dosierung, läuft"
+          },
+          "pump": 20,
+          "right": {
+            "color": "loopRed",
+            "issue": true,
+            "label": "Offener Loop, keine Dosierung, Hinweis zu Pumpe oder Glukosedaten, läuft"
+          },
+          "running": true
+        },
+        {
+          "cause": "missing",
+          "glucoseAfter": null,
+          "glucoseBefore": 720,
+          "identical": false,
+          "left": {
+            "color": "loopGreen",
+            "issue": false,
+            "label": "Offener Loop, keine Dosierung, läuft"
+          },
+          "pump": 20,
+          "right": {
+            "color": "loopRed",
+            "issue": true,
+            "label": "Offener Loop, keine Dosierung, Hinweis zu Pumpe oder Glukosedaten, läuft"
+          },
+          "running": true
+        }
+      ],
+      "unchanged": 9408
+    },
+    "en_US": {
+      "cases": 10240,
+      "changed": 832,
+      "colors": {
+        "loopGreen": 1408,
+        "loopManualTemp": 5120,
+        "loopRed": 2272,
+        "loopYellow": 960,
+        "secondary": 480
+      },
+      "exactContacts": {
+        "ambiguous": 0,
+        "cases": 1280,
+        "determined": 1280,
+        "groups": 136,
+        "mixedGroups": 0
+      },
+      "indistinguishable": 0,
+      "label": {
+        "ambiguous": 0,
+        "cases": 1280,
+        "determined": 1280,
+        "groups": 14,
+        "mixedGroups": 0
+      },
+      "oneBit": {
+        "ambiguous": 0,
+        "cases": 1280,
+        "determined": 1280,
+        "groups": 14,
+        "mixedGroups": 0
+      },
+      "pairs": [
+        {
+          "cause": "highlight",
+          "glucoseAfter": 59,
+          "glucoseBefore": 59,
+          "identical": false,
+          "left": {
+            "color": "loopGreen",
+            "issue": false,
+            "label": "Open Loop, not dosing, last device communication less than a minute ago"
+          },
+          "pump": 20,
+          "right": {
+            "color": "loopRed",
+            "issue": true,
+            "label": "Open Loop, not dosing, pump or glucose data notice, last device communication less than a minute ago"
+          },
+          "running": false
+        },
+        {
+          "cause": "boundary",
+          "glucoseAfter": 721,
+          "glucoseBefore": 720,
+          "identical": false,
+          "left": {
+            "color": "loopGreen",
+            "issue": false,
+            "label": "Open Loop, not dosing, last device communication less than a minute ago"
+          },
+          "pump": 20,
+          "right": {
+            "color": "loopRed",
+            "issue": true,
+            "label": "Open Loop, not dosing, pump or glucose data notice, last device communication less than a minute ago"
+          },
+          "running": false
+        },
+        {
+          "cause": "missing",
+          "glucoseAfter": null,
+          "glucoseBefore": 720,
+          "identical": false,
+          "left": {
+            "color": "loopGreen",
+            "issue": false,
+            "label": "Open Loop, not dosing, last device communication less than a minute ago"
+          },
+          "pump": 20,
+          "right": {
+            "color": "loopRed",
+            "issue": true,
+            "label": "Open Loop, not dosing, pump or glucose data notice, last device communication less than a minute ago"
+          },
+          "running": false
+        },
+        {
+          "cause": "highlight",
+          "glucoseAfter": 59,
+          "glucoseBefore": 59,
+          "identical": false,
+          "left": {
+            "color": "loopGreen",
+            "issue": false,
+            "label": "Open Loop, not dosing, in progress"
+          },
+          "pump": 20,
+          "right": {
+            "color": "loopRed",
+            "issue": true,
+            "label": "Open Loop, not dosing, pump or glucose data notice, in progress"
+          },
+          "running": true
+        },
+        {
+          "cause": "boundary",
+          "glucoseAfter": 721,
+          "glucoseBefore": 720,
+          "identical": false,
+          "left": {
+            "color": "loopGreen",
+            "issue": false,
+            "label": "Open Loop, not dosing, in progress"
+          },
+          "pump": 20,
+          "right": {
+            "color": "loopRed",
+            "issue": true,
+            "label": "Open Loop, not dosing, pump or glucose data notice, in progress"
+          },
+          "running": true
+        },
+        {
+          "cause": "missing",
+          "glucoseAfter": null,
+          "glucoseBefore": 720,
+          "identical": false,
+          "left": {
+            "color": "loopGreen",
+            "issue": false,
+            "label": "Open Loop, not dosing, in progress"
+          },
+          "pump": 20,
+          "right": {
+            "color": "loopRed",
+            "issue": true,
+            "label": "Open Loop, not dosing, pump or glucose data notice, in progress"
+          },
+          "running": true
+        }
+      ],
+      "unchanged": 9408
+    }
+  },
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

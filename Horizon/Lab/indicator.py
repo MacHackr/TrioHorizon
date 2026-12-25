@@ -174,21 +174,45 @@ def describe(cases, rows):
     )
 
 
-def baseline():
+def verify_change(cases, original, current, strings, locale):
+    phrase = {"de_DE": "Hinweis zu Pumpe oder Glukosedaten", "en_US": "pump or glucose data notice"}[locale]
+    changed = 0
+    for case, before, now in zip(cases, original, current, strict=True):
+        desired = dict(before)
+        if examined(case) and expected(case)[0]:
+            base = strings["not dosing"]
+            if before["label"].count(base) != 1:
+                raise ValueError("review the open-loop status")
+            desired["label"] = before["label"].replace(base, base + ", " + phrase)
+            changed += 1
+        if now != desired:
+            raise ValueError(f"unintended difference at {case}: {before} -> {now}")
+    return changed
+
+
+def evaluate():
     for path in (RING, HOME, MODE, PANEL, FORMAT, STRINGS):
         verify_disabled_source(path)
     cases = grid()
     strings = translations()
-    results = {}
+    before, after = {}, {}
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
         programs = [compile_program(Path(tmp), release, enabled)
                     for release, enabled in ((True, False), (False, False), (False, True))]
         for locale in LOCALES:
             original, disabled, current = [compare(binary, locale, strings[locale], cases) for binary in programs]
-            if original != disabled or original != current:
-                raise ValueError("the initial comparison must precede any change")
-            results[locale] = describe(cases, original)
-    return dict(reference=BASE, locales=results)
+            if original != disabled:
+                raise ValueError("disabled build changed")
+            before[locale] = describe(cases, original)
+            changed = verify_change(cases, original, current, strings[locale], locale)
+            report = describe(cases, current)
+            if (report["indistinguishable"] or report["label"]["ambiguous"]
+                    or report["label"] != before[locale]["oneBit"]):
+                raise ValueError("the selected ring state is not uniquely represented")
+            after[locale] = dict(report, changed=changed, unchanged=len(cases) - changed)
+    if json.loads(BEFORE.read_text()) != dict(reference=BASE, locales=before):
+        raise ValueError("release differs from H17-before")
+    return dict(reference=BASE, locales=after)
 
 
 def save_or_check(path, report, write):
@@ -203,9 +227,10 @@ if __name__ == "__main__":
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     BUILD.mkdir(parents=True, exist_ok=True)
-    result = baseline()
+    result = evaluate()
     for language, measurement in result["locales"].items():
-        print(language, measurement["cases"], measurement["indistinguishable"], "indistinguishable pairs")
+        print(language, measurement["cases"], measurement["changed"], "changed labels,",
+              measurement["indistinguishable"], "indistinguishable pairs")
         for key in ("label", "exactContacts", "oneBit"):
             print(key, measurement[key])
-    save_or_check(BEFORE, result, args.write)
+    save_or_check(REPORT, result, args.write)

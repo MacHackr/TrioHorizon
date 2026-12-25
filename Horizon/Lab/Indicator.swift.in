@@ -67,7 +67,7 @@ struct Home {
 }
 
 struct Indicator {
-    private var locale: Locale { TestClock.locale }
+    private var horizonLocale: Locale { TestClock.locale }
     // LAB:config
     // LAB:fields
     // LAB:ring

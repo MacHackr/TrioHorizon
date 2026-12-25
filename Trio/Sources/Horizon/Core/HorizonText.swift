@@ -39,6 +39,16 @@ enum HorizonText: CaseIterable, Sendable {
 
     func text(_ de: String, _ en: String) -> String { self == .german ? de : en }
 
+    /// Only the open-loop ring encodes this flag. Preserve unreviewed language versions.
+    static func openLoopStatus(_ status: String, hasDeviceIssue: Bool, locale: Locale) -> String {
+        guard hasDeviceIssue else { return status }
+        switch locale.language.languageCode?.identifier {
+        case "de": return status + ", Hinweis zu Pumpe oder Glukosedaten"
+        case "en": return status + ", pump or glucose data notice"
+        default: return status
+        }
+    }
+
     var basalLabel: String { text("Temporäre Basalrate", "Temporary basal rate") }
     var bolusLabel: String { text("Automatischer Bolus", "Automatic bolus") }
     var boundary: String {

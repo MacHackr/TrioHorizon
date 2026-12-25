@@ -4,11 +4,11 @@ import subprocess
 import tempfile
 
 from branch_source import check_active
-from extract import APP, MANAGER, OPEN_APS
+from extract import APP, MANAGER, OPEN_APS, RING
 from frosty import BASE, BUILD, ROOT, git
 from replay import DEVICE, STATUS_VIEW, verify_disabled_source
 
-ORIGINAL = (MANAGER, OPEN_APS, DEVICE, STATUS_VIEW)
+ORIGINAL = (MANAGER, OPEN_APS, DEVICE, STATUS_VIEW, RING)
 PANEL_TEST = "TrioTests/HorizonPanelTests.swift"
 DEVICE_TARGET = "arm64-apple-ios17.6"
 SIMULATORS = ("arm64-apple-ios17.6-simulator", "x86_64-apple-ios17.6-simulator")
@@ -70,5 +70,5 @@ def compile_guard(additions):
 
 if __name__ == "__main__":
     compile_guard(revision())
-    print("Release inputs, four disabled files, active branch sources, syntax and six isolated guard checks passed.")
+    print(f"Release inputs, {len(ORIGINAL)} disabled files, active branch sources, syntax and six isolated guard checks passed.")
     print("No iOS SDK or whole-app build is exercised by these checks.")

@@ -5,6 +5,9 @@ import UIKit
 
 struct LoopView: View {
     @Environment(\.colorScheme) var colorScheme
+    #if TRIO_HORIZON
+        @Environment(\.locale) var horizonLocale
+    #endif
 
     fileprivate enum Config {
         static let lag: TimeInterval = 30
@@ -114,7 +117,14 @@ struct LoopView: View {
             status = String(localized: "manual temporary basal running", comment: "Accessibility: loop status")
         } else if dosingMode.automation == .off {
             // checked before the determination, which never carries a timestamp in open loop
+            #if TRIO_HORIZON
+                status = HorizonText.openLoopStatus(
+                    String(localized: "not dosing", comment: "Accessibility: loop status"),
+                    hasDeviceIssue: hasDeviceIssue, locale: horizonLocale
+                )
+            #else
             status = String(localized: "not dosing", comment: "Accessibility: loop status")
+            #endif
         } else if determination.first?.timestamp == nil {
             status = String(localized: "not looping", comment: "Accessibility: loop status")
         } else {

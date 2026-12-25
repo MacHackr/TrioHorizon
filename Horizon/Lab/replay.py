@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from extract import MANAGER, OPEN_APS, run_cases
+from extract import MANAGER, OPEN_APS, RING, run_cases
 from frosty import BASE, BUILD, LAB, ROOT, build_algorithm
 from matrix import KINDS, challenges, fixture_cases, oracle, primary, score, truth
 
@@ -105,7 +105,7 @@ def analyze(cases, results, observations):
 
 
 def paired(cases, integrated=False):
-    for path in (MANAGER, OPEN_APS, STATUS_VIEW, DEVICE):
+    for path in (MANAGER, OPEN_APS, STATUS_VIEW, DEVICE, RING):
         verify_disabled_source(path)
     BUILD.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:

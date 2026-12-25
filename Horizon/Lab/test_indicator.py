@@ -1,7 +1,7 @@
 """Independent cases for the H17 counting rules, without running a Swift build."""
 import unittest
 
-from indicator import describe, expected, grid, profile
+from indicator import describe, expected, grid, profile, verify_change
 
 
 class IndicatorTest(unittest.TestCase):
@@ -36,6 +36,17 @@ class IndicatorTest(unittest.TestCase):
         rows[-1]["color"] = "secondary"
         with self.assertRaises(ValueError):
             describe(inputs, rows)
+
+    def test_notice_cannot_erase_age_or_change_other_modes(self):
+        red = dict(self.base, highlight=True)
+        old = dict(issue=True, color="loopRed", label="Open Loop, not dosing, in progress")
+        new = dict(old, label="Open Loop, not dosing, pump or glucose data notice, in progress")
+        strings = {"not dosing": "not dosing"}
+        self.assertEqual(verify_change([red], [old], [new], strings, "en_US"), 1)
+        for case, faulty in [(red, old), (red, dict(new, label=new["label"].split(", in progress")[0])),
+                             (dict(red, manual=True), new), (dict(red, mode="closed"), new)]:
+            with self.assertRaises(ValueError):
+                verify_change([case], [old], [faulty], strings, "en_US")
 
 
 if __name__ == "__main__":

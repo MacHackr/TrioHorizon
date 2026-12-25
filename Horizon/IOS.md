@@ -33,6 +33,8 @@ In „Horizon Lab“ einen H1-Fall wählen. Der Schalter „Kurzansicht“ wechs
 
 Aufgabe 48, die ausstehende Antwort, die Lücke, die separate Meldung und die beiden Rückblicke vergleichen. Beim elften Folgelauf muss die frühere Ungewissheit noch erkennbar sein. Beim zwölften verbleibt ein Hinweis auf den gekürzten Verlauf. Im Zeitbeispiel sind die beiden Einträge am 25. Oktober 2026 in Berlin mit verschiedenen GMT-Abständen gekennzeichnet. Die Anzeigezeitzone ist hier für die Vergleichbarkeit fest eingestellt. Der Sprachwechsel erfolgt über die Simulator-Einstellungen.
 
+Das Fallmenü zeigt jeweils ein [Paar von H1-Nummern](Study/README.md), etwa 24 und 48. Die Vorgeschichte der Datenbank ist unterschiedlich. Die angezeigten Antworten von K und H sind in beiden Fällen dieselben. Für die spätere Referenzansicht R wäre der konkrete H1-Fall einschließlich seiner Vorgeschichte zu verwenden. Das Auswahlmenü ist nur für die technische Prüfung vorgesehen.
+
 Die [Vorprüfung](Simulator/check.py) untersucht Eingabedateien, Manifest und die isolierten Kompilierbedingungen und prüft zusätzlich die Ergebnisse des portablen Kerns. Sie läuft auch unter Linux mit Swift im Suchpfad. `--show 48` gibt den Text eines einzelnen Falls aus. Das ist keine Prüfung der dargestellten Pixel. Das echte Referenzblatt R, die unabhängige Prüfung der Texte und die [Untersuchung mit Menschen](Research/HUMAN_FACTORS.md) sind nicht enthalten. Es gibt keine Erfassung von Antworten und keine Zuweisung zu Versuchsgruppen.
 
 **Noch nicht auf einem Mac ausgeführt.** Vor einem Einsatz der Beispiele den Build, das Laden eines frischen Simulatorfensters, die Sprachauswahl und sämtliche Layouts kontrollieren.

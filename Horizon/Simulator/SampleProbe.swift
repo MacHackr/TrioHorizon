@@ -26,6 +26,9 @@ struct SampleProbe {
             let view = HorizonOverview(sample.journal, groupRepeats: true)
             if let row = sample.compactRecord {
                 guard case let .task(number) = sample.id else { preconditionFailure("unexpected compact view") }
+                let first = (number - 1) % 24 + 1
+                precondition(sample.id.title(.german) == "H1 · Fälle \(first) / \(first + 24)")
+                precondition(sample.id.title(.english) == "H1 · Cases \(first) / \(first + 24)")
                 precondition(row == view.latest && view.earlier.isEmpty)
                 let summary = copy.summary(row)
                 let content = [copy.boundary, format.label(row), copy.basalLabel + " · " + summary.basal,

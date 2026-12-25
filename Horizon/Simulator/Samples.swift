@@ -8,7 +8,9 @@ struct ViewerSample: Sendable, Identifiable {
 
         func title(_ copy: HorizonText) -> String {
             switch self {
-            case let .task(number): return "H1 · " + copy.text("Fall \(number)", "Case \(number)")
+            case let .task(number):
+                let first = (number - 1) % 24 + 1
+                return "H1 · " + copy.text("Fälle", "Cases") + " \(first) / \(first + 24)"
             case .empty: return copy.text("Neue Sitzung", "New session")
             case .waiting: return copy.text("Ausstehende Antwort", "Pending reply")
             case .gap: return copy.text("Lücke im Verlauf", "Gap in record")
@@ -71,7 +73,8 @@ struct ViewerSample: Sendable, Identifiable {
         let uncertain = first + [.calling(.bolus), .failed(uncertain: true), matched]
         let paused = ready + [.automatic, .suspended, .finished(enacted: false), .reported(.same, readToWrite: .notRead)]
         let open = ready + [.finished(enacted: false), .reported(.notObserved, readToWrite: .notRead)]
-        // Prior database rows in H1 are not observations from the current viewer session.
+        // A task covers both H1 prehistories. A prior database row in H1 is not an
+        // observation from the current viewer session. check.py verifies both cases.
         return [
             ViewerSample(.task(46), [plan + [.calling(.basal), .failed(uncertain: true), matched]]),
             ViewerSample(.task(15), [plan + [.calling(.bolus), .failed(uncertain: false), matched]]),

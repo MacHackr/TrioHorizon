@@ -68,18 +68,25 @@ def validate(tasks):
     h1 = json.loads((PROJECT / "Results/H1.json").read_text())["primary"]["cases"]
     h2 = json.loads((PROJECT / "Results/H2.json").read_text())["h1"]["cases"]
     identities = {case["name"]: case for case in h2}
-    if len(key) != 12 or len({t["number"] for t in tasks}) != 12:
-        raise ValueError("the twelve tasks must remain distinct")
-    for entry, result in zip(key, tasks, strict=True):
+    examples = {t["number"]: t for t in tasks}
+    if len(key) != 24 or len(examples) != 12 or {int(row["viewer"]) for row in key} != examples.keys():
+        raise ValueError("the twelve paired tasks must remain distinct")
+    checked = {}
+    for entry in key:
         number = int(entry["case"])
+        viewer = int(entry["viewer"])
+        result = examples[viewer]
         example = h1[number-1]
         status = identities[entry["fixture"]]
         expected = [entry["basal"], entry["bolus"]]
-        if (result["number"] != number or entry["fixture"] != example["case"]["name"]
+        if (number in checked or (number - 1) % 24 != (viewer - 1) % 24
+                or int(entry["prior"]) != example["case"]["prior"] or entry["fixture"] != example["case"]["name"]
                 or expected != result["replies"] or expected != example["truth"] or expected != example["horizon"]
                 or result["link"] != example["link"] or result["outcome"] != example["outcome"]
                 or result["mark"] != status["creationToMark"] or result["readToWrite"] != status["readToMark"]):
             raise ValueError(f"viewer endpoints changed for task {number}")
+        checked[number] = result
+    return checked
 
 
 def main():
@@ -88,13 +95,13 @@ def main():
     args = parser.parse_args()
     BUILD.mkdir(parents=True, exist_ok=True)
     tasks = run_probe(viewer_boundary())
-    validate(tasks)
-    print("Verified 12 viewer tasks against H1/H2 and eight separate synthetic examples. No SwiftUI execution.")
+    checked = validate(tasks)
+    print("Verified 12 viewer tasks against 24 H1/H2 cases and eight separate synthetic examples. No SwiftUI execution.")
     print("Inspected bundle manifest, eight source paths, Swift syntax and six isolated simulator guard cases.")
     if args.show is not None:
-        chosen = next((t for t in tasks if t["number"] == args.show), None)
+        chosen = checked.get(args.show)
         if not chosen:
-            parser.error("Choose an H1 task from " + ", ".join(str(t["number"]) for t in tasks))
+            parser.error("Choose an H1 task from " + ", ".join(map(str, sorted(checked))))
         print(f"\nH1 · Fall {args.show} · Simulation\n")
         print(*chosen["compact"], sep="\n")
         print("\nZusätzlicher Kontext\n")

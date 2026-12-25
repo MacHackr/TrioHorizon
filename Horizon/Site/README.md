@@ -12,6 +12,8 @@ Der Befehl erzeugt den Inhalt im Speicher und vergleicht ihn mit `docs/assets/da
 
 Für die Vergleichsgrafik werden die Antworten des H1-Gesamtrasters auch beim Filtern beibehalten. Die Logvariante beantwortet in H3a alle Fragen korrekt. Das Exportskript fordert diese Eigenschaft, bevor Teilgruppen mit vollständiger Logzuordnung angezeigt werden dürfen. Der verbundene Vergleich aus H5 umfasst 56 Läufe ohne Vorlauf. Die übrigen 14 mit Vorlauf bleiben für die Kontrolle der Ausführung erhalten.
 
+Für das [Datenlabor](../../docs/labor.html) führt der Export zusätzlich die 48 Primärfälle am unveränderten Release-Ausschnitt aus. Er gruppiert sie anhand der tatsächlich beobachteten Merkmale für A, B und B mit Basal-Infozeile. Gleiche Gruppennummern sind nur innerhalb einer Auswertungsart vergleichbar. Die Antworten werden aus den Gruppen erneut berechnet und gegen H1 und H3a geprüft. Der lokale JSON-Download enthält die Aufrufpaare in der Reihenfolge Basal und Bolus. `null` bedeutet keine eindeutige Antwort, `uncertainDelivery` eine ausdrücklich ungewisse Rückmeldung.
+
 ## Gestaltung und Lizenzen
 
 Die eigens für Trio Horizon generierte Landschaft ist eine symbolische Illustration. Sie stellt keine reale Person, Messung oder Fallgeschichte dar. [WebP-Datei](../../docs/assets/horizon.webp) in 1536 × 1024 Pixeln, ohne weitere Bilddienste. Die [Bildmarke](../../docs/assets/mark.svg) und die Diagramme sind für dieses Projekt gezeichnet.

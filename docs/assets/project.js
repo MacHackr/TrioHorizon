@@ -168,7 +168,7 @@
     ["status", "extended", "extendedWithLog", "horizon"].forEach((method, index) => {
       let { correct, questions, unknown, wrong: errors } = all[method];
       if (subset) {
-        const responses = subset.flatMap(row => (method === "extendedWithLog" ? row.truth : row[method])
+        const responses = subset.flatMap(row => row[method]
           .map((answer, column) => answer === null ? "unknown" : answer === row.truth[column] ? "correct" : "wrong"));
         correct = responses.filter(v => v === "correct").length;
         questions = responses.length;

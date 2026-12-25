@@ -1,6 +1,7 @@
 """Exercise the static site at a project prefix with an isolated, local Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
 import os
 from pathlib import Path
 import shutil
@@ -62,6 +63,8 @@ class Pages(unittest.TestCase):
             p.add_init_script(path=AXE)
         p.goto(self.base + path)
         p.evaluate("document.fonts.ready")
+        self.assertEqual(p.evaluate("""() => [...document.querySelectorAll('[id]')].map(e=>e.id)
+            .filter((name, i, all) => all.indexOf(name) !== i)"""), [], "duplicate HTML id")
         self.p = p
         return p
 
@@ -161,6 +164,62 @@ class Pages(unittest.TestCase):
         self.assertFalse(p.locator(".case-picker").is_visible())
         self.assertEqual(p.locator("progress").count(), 4)
         self.assertIn("kein", p.locator("#bolus").inner_text().lower())
+
+    def test_equivalence_classes_and_download(self):
+        p = self.start("labor.html")
+        self.assertEqual(p.locator(".tiles button").count(), 48)
+        rows = p.evaluate("window.HorizonData.cases")
+        scores = p.evaluate("window.HorizonData.primary")
+        labels = {None: "Offen", "notCalled": "Kein Aufruf", "returned": "Ohne Fehler",
+                  "uncertainDelivery": "Ungewiss", "error": "Fehler"}
+        for layer in ("status", "extended", "extendedWithLog"):
+            p.select_option("#layer", layer)
+            samples = p.evaluate("""() => [...document.querySelectorAll('.tiles button')].map(button => {
+              button.click();
+              return {
+                peers: [...document.querySelectorAll('.tiles button.peer')].map(el=>Number(el.textContent)),
+                selected: [...document.querySelectorAll('.tiles button[aria-pressed=true]')].map(el=>Number(el.textContent)),
+                responses: [...document.querySelectorAll('#answers td')].map(el=>el.textContent)
+              };
+            })""")
+            correct = 0
+            for n, (row, sample) in enumerate(zip(rows, samples, strict=True), 1):
+                group = [i for i, peer in enumerate(rows, 1) if peer["groups"][layer] == row["groups"][layer]]
+                self.assertEqual(sample["selected"], [n])
+                self.assertEqual(sample["peers"], [i for i in group if i != n])
+                answers = []
+                for column in range(2):
+                    options = {rows[i-1]["truth"][column] for i in group}
+                    answers.append(next(iter(options)) if len(options) == 1 else None)
+                self.assertEqual(answers, row[layer])
+                correct += sum(answer is not None for answer in answers)
+                expected = answers + row["horizon"] + row["truth"]
+                self.assertEqual(sample["responses"], [labels[reply] for reply in expected])
+            self.assertEqual(correct, scores[layer]["correct"])
+        with p.expect_download() as save:
+            p.locator("#download").click()
+        downloaded = json.loads(save.value.path().read_text())
+        self.assertEqual(downloaded["cases"], rows)
+        self.assertEqual(downloaded["scores"], scores)
+
+    def test_lab_keyboard_and_sizes(self):
+        p = self.start("labor.html")
+        p.locator("#prior [aria-pressed=true]").focus()
+        for key, result in [("ArrowLeft",47), ("ArrowUp",41), ("Home",25), ("ArrowDown",31), ("End",48)]:
+            p.keyboard.press(key)
+            self.assertEqual(p.locator("#case-id").inner_text(), f"Fall {result}")
+            self.assertEqual(p.evaluate("Number(document.activeElement.textContent)"), result)
+            self.assertEqual(p.locator('.tiles button[tabindex="0"]').count(), 2)
+        p.locator("details").evaluate_all("ds => ds.forEach(d => d.open = true)")
+        self.check_layout(p)
+
+    @unittest.skipUnless(AXE, "set AXE_PATH to the local axe-core JS file")
+    def test_lab_accessibility(self):
+        p = self.start("labor.html")
+        self.check_axe()
+        p.locator("details").evaluate_all("ds => ds.forEach(d => d.open = true)")
+        p.set_viewport_size({"width": 320, "height": 800})
+        self.check_axe()
 
     @unittest.skipUnless(AXE, "set AXE_PATH to the local axe-core JS file")
     def test_automated_accessibility(self):

@@ -1,0 +1,127 @@
+"use strict";
+
+(() => {
+  const data = window.HorizonData;
+  const byId = id => document.getElementById(id);
+  const write = (id, value) => { byId(id).textContent = value; };
+  if (!data) {
+    document.querySelectorAll(".js-only").forEach(el => { el.hidden = true; });
+    write("layer-copy", "Die interaktiven Daten fehlen. Der erste Vergleich zeigt Fall 48.");
+    return;
+  }
+  const rows = data.cases;
+  const plans = {
+    idle: "Kein Auftrag geplant", basal: "Nur Basalrate geplant",
+    bolus: "Nur Bolus geplant", both: "Basalrate und Bolus geplant"
+  };
+  const faults = {
+    suspended: "Pause der Pumpe", manual: "Manuelle Basalrate aktiv",
+    "bolus-error": "Fehler beim Bolusaufruf", "basal-error": "Fehler beim Basalaufruf",
+    "bolus-uncertain": "Ungewissheit beim Bolus", "basal-uncertain": "Ungewissheit beim Basalaufruf"
+  };
+  const layers = {
+    status: "Auf Basis des Statusmodells können Zeit, Fehler, Ring, Modus und auswählbare Berechnung für mehrere Verläufe gleich sein.",
+    extended: "Zusätzlich sind der aktuelle Plan, eine mögliche Pumpenpause, die gespeicherten Zeilen und der Programmausgang bekannt.",
+    extendedWithLog: "Hier ist außerdem für jeden einzelnen Lauf sicher bekannt, ob die Basal-Infozeile erzeugt wurde. Diese Annahme ist in der Praxis nicht garantiert."
+  };
+  const replies = {
+    notCalled: "Kein Aufruf", returned: "Ohne Fehler", uncertainDelivery: "Ungewiss",
+    error: "Fehler", null: "Offen"
+  };
+  const buttons = [];
+  let active = 47;
+
+  function name(row) {
+    if (row.mode === "open") return "Nur Berechnung im offenen Loop";
+    if (row.condition !== "ok") return faults[row.condition];
+    return row.plan === "idle" ? "Kein automatischer Aufruf" : "Rückkehr ohne Fehler";
+  }
+
+  const context = row => row.prior ? "Mit vorherigem Erfolg" : "Ohne vorherigen Erfolg";
+
+  function change(index, announce = true) {
+    active = index;
+    const selected = rows[index];
+    const layer = byId("layer").value;
+    const matches = [];
+    buttons.forEach((button, n) => {
+      const row = rows[n];
+      const same = selected.groups[layer] === row.groups[layer];
+      if (same) matches.push(n + 1);
+      const peer = same && n !== index;
+      button.classList.toggle("peer", peer);
+      button.setAttribute("aria-pressed", String(n === index));
+      button.setAttribute("aria-label", ["Fall " + (n + 1), name(row), plans[row.plan], context(row),
+        peer ? "ebenfalls möglich" : ""].filter(Boolean).join(", "));
+      if (row.prior === selected.prior) button.tabIndex = n === index ? 0 : -1;
+    });
+
+    const inferred = selected[layer];
+    const values = [inferred, selected.horizon, selected.truth];
+    const count = matches.length;
+    const ambiguity = inferred.filter(value => value === null).length;
+    const hypothesis = {
+      0: count === 1 ? "In diesem Raster bleibt ein einziger Fall. Beide Aufruffragen sind eindeutig."
+        : "Mehrere Fälle passen, doch für beide Aufrufe stimmen ihre Antworten überein.",
+      1: "Für einen der beiden Aufrufe sind unterschiedliche Antworten möglich.",
+      2: "Beide Aufruffragen bleiben offen. Andere passende Fälle haben unterschiedliche Antworten."
+    };
+    write("layer-copy", layers[layer] + " Wähle eine Nummer, um die anderen passenden Fälle zu sehen.");
+    write("case-id", "Fall " + (index + 1));
+    write("case-context", context(selected));
+    write("case-name", name(selected));
+    write("case-plan", (selected.mode === "open" ? "Offener" : "Geschlossener") + " Loop · " + plans[selected.plan]);
+    write("possible", count === 1 ? "1 möglicher Fall" : count + " mögliche Fälle");
+    write("peer-numbers", matches.join(", "));
+    write("case-idea", hypothesis[ambiguity]);
+    const cells = byId("answers").querySelectorAll("td");
+    values.flat().forEach((value, i) => {
+      cells[i].textContent = replies[value];
+      cells[i].classList.toggle("unknown", value === null);
+    });
+    if (announce) {
+      write("lab-live", "Fall " + (index + 1) + ". " + byId("possible").textContent +
+        ". Basal " + replies[inferred[0]] + ". Bolus " + replies[inferred[1]] + ". " + hypothesis[ambiguity]);
+    }
+  }
+
+  rows.forEach((row, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = String(i + 1).padStart(2, "0");
+    button.tabIndex = i % 24 === 0 ? 0 : -1;
+    button.title = name(row) + " · " + plans[row.plan];
+    button.addEventListener("click", () => change(i));
+    button.addEventListener("keydown", event => {
+      const start = row.prior ? 24 : 0;
+      const end = start + 23;
+      const targets = {
+        ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - 6, ArrowDown: i + 6, Home: start, End: end
+      };
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      const next = Math.min(end, Math.max(start, targets[event.key]));
+      change(next);
+      buttons[next].focus();
+    });
+    byId(row.prior ? "prior" : "first").append(button);
+    buttons.push(button);
+  });
+  byId("layer").addEventListener("change", () => change(active));
+  byId("download").addEventListener("click", () => {
+    const output = {
+      reference: data.reference,
+      description: "H1. Synthetic software observations only. Array order: basal, bolus. Null: indeterminate.",
+      groupMeaning: "The same number within the same method denotes matching observed features in this matrix.",
+      scores: data.primary,
+      cases: rows
+    };
+    const file = new Blob([JSON.stringify(output, null, 2) + "\n"], { type: "application/json" });
+    const target = document.createElement("a");
+    target.href = URL.createObjectURL(file);
+    target.download = "trio-horizon-h1.json";
+    target.click();
+    setTimeout(() => URL.revokeObjectURL(target.href), 5000);
+  });
+  change(active, false);
+})();

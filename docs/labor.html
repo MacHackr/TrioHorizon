@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf4">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Datenlabor · Trio Horizon</title>
+  <meta name="description" content="Alle 48 Testfälle, Vergleichsverfahren und Grenzen von Trio Horizon.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/common.js"></script>
+  <script defer src="assets/lab.js"></script>
+</head>
+<body id="oben">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 9c0 3-2 4-5 4H9q-3 .5-3 3.5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7A1.1 1.1 0 0 1 7.7 3.8l12 7.3a1.1 1.1 0 0 1 0 1.8l-12 7.3a1.1 1.1 0 0 1-1.7-.9Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="experiment" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7l-6 9a1.5 1.5 0 0 0 1.4 2h13.2a1.5 1.5 0 0 0 1.4-2l-6-9V3M7 15h10"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 0 1 9-.5c0 4-4.5 4-4.5 7m0 4.5v.1"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="notice" viewBox="0 0 24 24"><path d="M12 5v9m0 4v.5"/></symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap mast">
+      <a class="brand" href="index.html#oben" aria-label="Trio Horizon – Startseite">
+        <img src="assets/mark.svg" width="44" height="44" alt="">Trio Horizon
+      </a>
+      <button class="menu-button square" type="button" aria-controls="nav" aria-expanded="false" aria-label="Navigation">
+        <svg class="icon " aria-hidden="true" focusable="false"><use href="#menu"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#close"></use></svg>
+      </button>
+      <nav id="nav" aria-label="Hauptnavigation">
+        <a href="index.html#demo">Demo</a>
+        <a href="index.html#ergebnisse">Ergebnisse</a>
+        <a href="index.html#forschung">Forschung</a>
+        <a href="index.html#projekt">Projekt</a>
+        <a href="labor.html" aria-current="page">Datenlabor</a>
+      </nav>
+      <a class="repo" href="https://github.com/MacHackr/TrioHorizon/tree/custom/development"><svg class="icon " aria-hidden="true" focusable="false"><use href="#code"></use></svg> GitHub <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a>
+    </div>
+  </header>
+  <main id="inhalt" tabindex="-1">
+    <div class="wrap lab-heading">
+      <a class="text-link" href="index.html#ergebnisse"><svg class="icon back" aria-hidden="true" focusable="false"><use href="#arrow"></use></svg> Zur Projektseite</a>
+      <div class="chapter"><span>H1–H5</span> Datenlabor</div>
+      <h1>Welcher Ablauf <em>passt dazu?</em></h1>
+      <p>Was lässt sich aus einem Status wirklich ablesen? Im Labor kannst du den Informationsstand verändern und sehen, welche der 48 synthetischen Abläufe dann noch möglich sind.</p>
+    </div>
+
+    <section class="wrap explorer" id="faelle" aria-labelledby="case-title">
+      <div class="explorer-bar">
+        <h2 id="case-title">48 Läufe im Vergleich</h2>
+        <label class="select js-only">
+          <span class="sr">Verfügbare Information</span>
+          <select id="layer">
+            <option value="status">Trio-Statusmodell</option>
+            <option value="extended">Erweiterte Daten</option>
+            <option value="extendedWithLog">Erweitert und mit Logzeile</option>
+          </select>
+          <svg class="icon turn" aria-hidden="true" focusable="false"><use href="#chevron"></use></svg>
+        </label>
+      </div>
+      <p class="lab-explain" id="layer-copy">Zeit, Fehler, Ring, Modus und auswählbare Berechnung können für mehrere Verläufe gleich sein. Wähle eine Nummer, um die anderen passenden Fälle zu sehen.</p>
+
+      <div class="experiment">
+        <div class="board js-only" id="auswahl" tabindex="-1">
+          <a class="jump text-link" href="#fall">Direkt zum gewählten Fall <svg class="icon " aria-hidden="true" focusable="false"><use href="#down"></use></svg></a>
+          <h3 id="no-prior">Ohne vorherigen Erfolg</h3>
+          <div class="tiles" id="first" role="group" aria-labelledby="no-prior" aria-describedby="arrows"></div>
+          <h3 id="with-prior">Mit vorherigem Erfolg</h3>
+          <div class="tiles" id="prior" role="group" aria-labelledby="with-prior" aria-describedby="arrows"></div>
+          <div class="key"><span>Gewählt</span><span>Ebenfalls möglich</span></div>
+          <p id="arrows" class="fineprint">Mit Tab zur Fallgruppe springen. Die Pfeiltasten wechseln den Fall, Pos1 und Ende springen innerhalb der Gruppe.</p>
+        </div>
+
+        <article class="case-report" id="fall" tabindex="-1" aria-labelledby="case-name">
+          <div class="case-title-line">
+            <span class="case-id" id="case-id">Fall 48</span>
+            <span id="case-context">Mit vorherigem Erfolg</span>
+          </div>
+          <h3 id="case-name">Ungewissheit beim Bolus</h3>
+          <p id="case-plan">Geschlossener Loop · Basalrate und Bolus geplant</p>
+          <div class="peers">
+            <strong id="possible">4 mögliche Fälle</strong>
+            <span id="peer-numbers">34, 40, 46, 48</span>
+          </div>
+          <table class="outcomes">
+            <caption>Welche Antworten sind eindeutig?</caption>
+            <thead>
+              <tr><th scope="col">Quelle</th><th scope="col">Basal</th><th scope="col">Bolus</th></tr>
+            </thead>
+            <tbody id="answers">
+              <tr><th scope="row">Gewählte Daten</th><td>Offen</td><td>Offen</td></tr>
+              <tr><th scope="row">Horizon</th><td>Ohne Fehler</td><td>Ungewiss</td></tr>
+              <tr><th scope="row">Testtreiber</th><td>Ohne Fehler</td><td>Ungewiss</td></tr>
+            </tbody>
+          </table>
+          <p id="case-idea">Beide Aufruffragen bleiben im Statusmodell offen. Andere passende Fälle haben unterschiedliche Antworten.</p>
+          <p class="sr" id="lab-live" role="status" aria-atomic="true"></p>
+          <a class="jump text-link js-only" href="#auswahl">Zurück zur Auswahl <svg class="icon up" aria-hidden="true" focusable="false"><use href="#down"></use></svg></a>
+        </article>
+      </div>
+      <p class="clarification"><svg class="icon " aria-hidden="true" focusable="false"><use href="#info"></use></svg> <span><strong>„Offen“</strong> heißt, dass die Auswertung keine eindeutige Antwort hat. <strong>„Ungewiss“</strong> heißt, dass der Treiber ausdrücklich Ungewissheit gemeldet hat. „Ohne Fehler“ beschreibt nur seine Rückkehr.</span></p>
+      <div class="lab-links">
+        <button id="download" type="button" class="button js-only"><svg class="icon " aria-hidden="true" focusable="false"><use href="#download-icon"></use></svg> 48 Fälle als JSON</button>
+        <a class="text-link" href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H1.json">Vollständiger H1-Datensatz <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a>
+      </div>
+      <noscript><p>Ohne JavaScript ist der Fall 48 vorausgewählt. Alle 48 Einträge stehen im verlinkten Datensatz.</p></noscript>
+    </section>
+
+    <section class="results" id="aufbau" aria-labelledby="method-title" tabindex="-1">
+      <div class="wrap section">
+        <div class="chapter"><span>01</span> Methode</div>
+        <div class="split-intro">
+          <h2 id="method-title">Was wurde <em>gemessen?</em></h2>
+          <p>Jeder Lauf durchläuft dieselben Testgrenzen dreimal. Verglichen werden Quellcode aus der unveränderten Version 1.1.0, der Entwicklungsstand mit ausgeschaltetem Forschungsschalter und die aktive Forschungsfassung.</p>
+        </div>
+        <div class="method-list">
+          <article>
+            <h3>Das Testfeld</h3>
+            <p>Vier Pläne sehen keinen, einen von zwei möglichen oder beide Aufrufe vor. Hinzu kommen reguläre Rückkehr, Pumpenpause, manuelle Sperre, offener Modus und zwei Fehlerarten an jedem erreichbaren Aufrufort. Jeder Weg wird einmal mit und einmal ohne vorigen Erfolg geprüft.</p>
+          </article>
+          <article>
+            <h3>Die Vergleichsfrage</h3>
+            <p>Die Testsoftware an der Stelle der Pumpe zeichnet beide Aufrufe, Reihenfolge, Argumente und Rückmeldungen auf. Für jeden Lauf prüfen wir, was über den Basalaufruf und den Bolusaufruf belegbar ist. Eine fehlende oder mehrdeutige Antwort bleibt offen.</p>
+          </article>
+          <article>
+            <h3>Eine großzügige Obergrenze</h3>
+            <p>Bei gleichem Informationsstand vergleichen wir alle passenden Testfälle. Nur wenn sie für eine Frage übereinstimmen, ist diese im Raster eindeutig. Das nutzt die bekannten Testantworten im Nachhinein. Für Horizon bewerten wir die tatsächliche Swift-Ausgabe direkt am Testtreiber.</p>
+          </article>
+          <article>
+            <h3>Die Grenze der Aussage</h3>
+            <p>Einzelfälle zählen gleich viel. Das Raster enthält absichtlich viele Fehler. Die Zähler geben weder Wahrscheinlichkeiten noch Abgaberaten oder den Anteil richtig antwortender Menschen an. Zusätzliche Testreihen verwenden teilweise dieselben Fälle.</p>
+          </article>
+        </div>
+        <div class="lab-links">
+          <a class="text-link" href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Research/PROTOCOL.md">Vorab festgelegter Plan <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a>
+          <a class="text-link" href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Research/FOLLOW_UP.md">Explorative Folgeversuche <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a>
+          <a class="text-link" href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Research/BASELINE.md">Analyse von Trio 1.1.0 <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section experiments" aria-labelledby="more">
+      <div class="chapter"><span>02</span> Weitere Prüfungen</div>
+      <div class="split-intro">
+        <h2 id="more">Welche Grenzen <em>bleiben?</em></h2>
+        <p>Die Folgeversuche wurden nach dem ersten Befund entwickelt. Sie helfen, konkrete Annahmen zu prüfen. Sie sind keine unabhängigen klinischen Bestätigungen.</p>
+      </div>
+
+      <details class="simple" open>
+        <summary><span>H2 · Nachträgliche Speicherung</span></summary>
+        <div class="measure">
+          <strong>2 von 2</strong>
+          <div><p>In zwei Fällen wechselte die gespeicherte Zeile zwischen Lesen und Markieren. Der erste Beobachter übersah beide Wechsel. Ein separater Vergleich nach dem Speichern erkannte beide.</p>
+          <p>Bei zwei weiteren Gegenproben hatte ein anderes Objekt eine kopierte Berechnungs-ID. Nur der zusätzliche Vergleich der Objektkennungen erkannte den Wechsel. Eine unbemerkt geänderte Zeile mit unveränderter Kennung bleibt möglich.</p>
+          <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H2.md">114 Fälle je Fassung ansehen <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a></div>
+        </div>
+      </details>
+      <details class="simple">
+        <summary><span>H3a · Wann eine vorhandene Logzeile genügt</span></summary>
+        <div class="measure">
+          <strong>96 von 96</strong>
+          <div><p>Mit den erweiterten Daten genügt die vollständig verfügbare, eindeutig zugeordnete Infozeile nach erfolgreichem Basalaufruf für das gesamte Hauptfeld. Auch ein einzelnes zusätzliches Signal über einen Fehler beim Bolus genügt.</p>
+          <p>In acht Gegenproben wurde die vorhandene Zeile gezielt entfernt. Eine auf vollständige Daten ausgelegte Tabelle lieferte acht falsche und acht offene Antworten. Das misst die Schwäche dieser Tabelle. Es ist kein Befund über tatsächliche Logverluste in Trio.</p>
+          <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H3a.md">Vergleich, Wiederanlauf und Gegenproben <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a></div>
+        </div>
+      </details>
+      <details class="simple">
+        <summary><span>H3b · Fehlende und veränderte Meldungen</span></summary>
+        <div class="measure">
+          <strong>7.672</strong>
+          <div><p>Aus 20 vorgegebenen Ereignisfolgen entstanden alle 7.672 Teilfolgen mit den ursprünglichen Positionsnummern. Bei 7.501 erkennbaren Lücken blieb der Verlauf unvollständig. 111 nicht leere Abbrüche vor dem Ende der Ausführung ließen keine unbelegte Aussage „kein Aufruf“ zu.</p>
+          <p>Ein still verlorenes Ende kann wie eine Verzögerung aussehen. Sechs inhaltlich veränderte Fehlermeldungen mit gültiger Reihenfolge passierten die Prüfung unerkannt.</p>
+          <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H3b.md">Fehlerarten und Zählweise <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a></div>
+        </div>
+      </details>
+      <details class="simple">
+        <summary><span>H4 · Meldungen außerhalb des einzelnen Aufrufs</span></summary>
+        <div class="measure">
+          <strong>175</strong>
+          <div><p>175 Eingaben je Fassung prüften separate Treiberfehler und Gerätestatus. Die bisherigen Weitergaben und gespeicherten Aufrufergebnisse blieben im Modell unverändert. Ohne eindeutige Kennung wird eine spätere Meldung keinem Loop zugeschrieben.</p>
+          <p>Ein allgemeiner Kommunikationsfehler kann Ungewissheit einschließen. Ein beliebig verschachtelter Fehler wird nicht vollständig aufgelöst. Die letzten zwei Meldequellen sind keine Zählung physischer Vorgänge.</p>
+          <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H4.md">Auswertung <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a>
+          <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Research/DRIVERS.md">Fünf Treiber im Quellcode <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a></div>
+        </div>
+      </details>
+      <details class="simple">
+        <summary><span>H5 · Vom Swift-Algorithmus zum simulierten Treiber</span></summary>
+        <div class="measure">
+          <strong>100</strong>
+          <div><p>Die unveränderte Berechnung von 14 synthetischen Release-Szenarien lief zusammen mit der Glukoseprüfung und den untersuchten App-Ausschnitten. Pro Fassung wurden in 70 Fällen 100 Aufrufe einschließlich ihrer Argumente geprüft. Kein Unterschied an den verglichenen Grenzen.</p>
+          <p>Bei alten Glukosedaten wurde im verbundenen Versuch keine neue Berechnung gespeichert. Im vereinfachten Zusatzfall von H1 wurde der Abbruch erst nach dem Anlegen einer Zeile eingespeist. Mit einem vorhandenen älteren Datensatz konnte der Release-Code dessen Markierung ändern.</p>
+          <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H5.md">Verbundener Versuch <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="grenzen" class="wrap section limit" aria-labelledby="limits-title" tabindex="-1">
+      <div class="chapter"><span>03</span> Prüfstand und Reproduktion</div>
+      <h2 id="limits-title">Was wurde <em>nicht geprüft?</em></h2>
+      <div class="finding">
+        <div><h3>Ausgeführt unter Linux</h3>
+          <p>Swift-Kerntests, ausgewählte Release-Funktionen mit Testdoubles und die Szenarien H1 bis H5. Die simulierten Programme verwenden die festgeschriebene Basis <a href="https://github.com/MacHackr/TrioHorizon/tree/3491b2b12894cabc5701f9b036be00e25c685485">3491b2b</a>. Die ursprünglichen Dateien werden ohne Forschungsschalter auf Übereinstimmung geprüft.</p>
+          <p>Im unveränderten Algorithmuspaket weicht ein parametrisierter Vergleich bei vier Szenarien von den hinterlegten Erwartungen ab. Die Rundung der Basalrate erklärt die Abweichungen im Codevergleich. Referenzwerte und Algorithmus blieben unangetastet.</p>
+        </div>
+        <div><h3>Ausstehend</h3>
+          <p>Der vollständige App-Build und die iOS-Layouttests erfordern Xcode. Reale Datenbankzugriffe, Funkübertragung, Geräte, Zeitverhalten und die physische Insulinabgabe wurden nicht getestet. Auch die native Bedienung mit VoiceOver steht aus.</p>
+          <p>Die Website zeigt keine Ergebnisse aus einer Studie mit Menschen. Auswirkungen auf Verständnis, Belastung, Sicherheit oder Glukosewerte sind unbekannt.</p>
+        </div>
+      </div>
+      <div class="lab-links">
+        <a class="button" href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Lab/README.md">Versuche reproduzieren <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a>
+        <a class="text-link" href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/DEVELOPMENT_LOG.md#referenztests-unter-linux">Abweichungen der Basis <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <a class="brand" href="index.html#oben"><img src="assets/mark.svg" width="38" height="38" alt="">Trio Horizon</a>
+        <a class="text-link" href="#oben">Nach oben <svg class="icon up" aria-hidden="true" focusable="false"><use href="#down"></use></svg></a>
+      </div>
+      <div class="foot-note">
+        <p>Unabhängige Forschung auf Basis von Trio v1.1.0. Kein klinisch validiertes Medizinprodukt. Keine Therapieempfehlung.</p>
+        <p>Die Beispiele sind synthetisch. Die Seite speichert keine Antworten und verwendet keine Analyse- oder Werbedienste.</p>
+      </div>
+      <nav class="foot-links" aria-label="Weiterführende Links">
+        <a href="https://github.com/MacHackr/TrioHorizon/tree/custom/development">Quellcode</a>
+        <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/DEVELOPMENT_LOG.md">Entwicklungsprotokoll</a>
+        <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/NOTICE.md">Urheberhinweise</a>
+        <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/LICENSE.txt">AGPL 3.0 oder später</a>
+        <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Site/README.md">Bild und Schriften</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

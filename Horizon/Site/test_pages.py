@@ -1,0 +1,178 @@
+"""Exercise the static site at a project prefix with an isolated, local Chromium."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
+from pathlib import Path
+import shutil
+import threading
+import unittest
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+DOCS = Path(__file__).resolve().parents[2] / "docs"
+PREFIX = "/TrioHorizon/"
+AXE = os.environ.get("AXE_PATH")
+WIDTHS = (320, 360, 375, 390, 430, 510, 650, 740, 745, 768, 820, 940, 960, 1024, 1280, 1440, 1920)
+
+
+class SiteHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if not self.path.startswith(PREFIX):
+            return self.send_error(404)
+        self.path = self.path[len(PREFIX) - 1:]
+        return super().do_GET()
+
+    def log_message(self, *_):
+        pass
+
+
+class Pages(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SiteHandler, directory=DOCS))
+        cls.base = f"http://127.0.0.1:{server.server_port}" + PREFIX
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        cls.addClassCleanup(server.server_close)
+        cls.addClassCleanup(server.shutdown)
+        engine = sync_playwright().start()
+        cls.addClassCleanup(engine.stop)
+        chrome = os.environ.get("CHROMIUM") or shutil.which("chromium")
+        cls.browser = engine.chromium.launch(executable_path=chrome)
+        cls.addClassCleanup(cls.browser.close)
+
+    def start(self, path="index.html", javascript=True, width=1280):
+        self.errors = []
+        p = self.browser.new_page(viewport={"width": width, "height": 900}, java_script_enabled=javascript,
+                                  reduced_motion="reduce", locale="de-DE")
+        self.addCleanup(p.close)
+        p.set_default_timeout(4000)
+        p.on("pageerror", lambda e: self.errors.append(str(e)))
+        p.on("response", lambda r: self.errors.append((r.status, r.url)) if r.status >= 400 else None)
+        p.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
+
+        def local(route):
+            if route.request.url.startswith(self.base):
+                route.continue_()
+            else:
+                self.errors.append(("unexpected request", route.request.url))
+                route.abort()
+        p.route("**/*", local)
+        if AXE and javascript:
+            p.add_init_script(path=AXE)
+        p.goto(self.base + path)
+        p.evaluate("document.fonts.ready")
+        self.p = p
+        return p
+
+    def tearDown(self):
+        self.assertEqual(getattr(self, "errors", []), [])
+
+    def check_layout(self, p):
+        for width in WIDTHS:
+            p.set_viewport_size({"width": width, "height": 840})
+            with self.subTest(width=width):
+                self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), width)
+                self.assertEqual(p.evaluate("""() => [...document.querySelectorAll('button, summary, select, p, a, h1, h2, h3')]
+                    .filter(n => n.getBoundingClientRect().right > innerWidth + 1)
+                    .map(n => n.outerHTML.slice(0,100))"""), [])
+
+    def check_axe(self):
+        violations = self.p.evaluate("""async () => (await axe.run(document)).violations.map(v =>
+            [v.id, v.nodes.slice(0,4).map(n => [n.target, n.failureSummary])])""")
+        self.assertEqual(violations, [])
+
+    def test_project_layout_and_assets(self):
+        p = self.start()
+        self.assertTrue(p.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth)"))
+        self.assertTrue(p.evaluate("""document.fonts.check('500 italic 32px Newsreader') &&
+                                      document.fonts.check('600 18px "DM Sans"')"""))
+        self.check_layout(p)
+        p.locator("details").evaluate_all("ds => ds.forEach(d => d.open = true)")
+        self.check_layout(p)
+
+    def test_demo_projection_and_navigation(self):
+        p = self.start()
+        examples = p.evaluate("window.HorizonData.demo.samples")
+        self.assertEqual(len(examples), 10)
+        before = {}
+        for slug, frames in examples.items():
+            if slug in ("basal", "bolus"):
+                p.locator(f'[data-case="{slug}"]').click()
+                before[slug] = p.locator("#old-status").inner_text()
+            else:
+                p.select_option("#other-case", slug)
+            self.assertEqual(p.locator("#phase").input_value(), str(len(frames)))
+            p.locator("#restart").click()
+            self.assertTrue(p.locator("#back").is_disabled())
+            for index, frame in enumerate(frames):
+                with self.subTest(slug=slug, index=index):
+                    if index:
+                        p.locator("#next").click()
+                    self.assertEqual(p.locator("#horizon-step").inner_text(), frame["step"])
+                    self.assertEqual(p.locator(".reply strong").all_text_contents(), frame["replies"])
+                    self.assertEqual(p.locator("#details p").all_text_contents(), frame["details"])
+                    self.assertEqual(p.locator("#caveat").is_visible(),
+                                     "caveat" in frame or "separate" in frame)
+            self.assertTrue(p.locator("#next").is_disabled())
+            p.locator("#phase").press("ArrowLeft")
+            self.assertEqual(p.locator("#phase").input_value(), str(len(frames) - 1))
+        self.assertEqual(before["basal"], before["bolus"])
+
+    def test_results_and_retention(self):
+        p = self.start()
+        expected = {"all": [64, 80, 96, 96], "routine": [64] * 4,
+                    "double": [0, 0, 16, 16], "connected": [28, 48, 112, 112]}
+        for key, values in expected.items():
+            p.select_option("#group", key)
+            self.assertEqual(p.locator("progress").evaluate_all("bars=>bars.map(b=>b.value)"), values)
+            self.assertEqual(p.locator("progress").evaluate_all("bars=>bars.map(b=>b.max)"), [max(values)] * 4)
+        control = p.locator("#history-count")
+        control.focus()
+        for step in range(1, 13):
+            if step > 1:
+                control.press("ArrowRight")
+            self.assertEqual(p.locator(".timeline .known").count(), step)
+            self.assertEqual(p.locator("#retained-count").inner_text(), "4 von 4" if step < 12 else "0 von 4")
+        control.press("Home")
+        self.assertEqual(p.locator("#retained-count").inner_text(), "4 von 4")
+
+    def test_mobile_menu_and_local_anchors(self):
+        p = self.start(width=360)
+        toggle = p.locator(".menu-button")
+        toggle.press("Enter")
+        self.assertTrue(p.locator("#nav").is_visible())
+        p.keyboard.press("Tab")
+        self.assertEqual(p.evaluate("document.activeElement.hash"), "#demo")
+        p.keyboard.press("Escape")
+        self.assertTrue(toggle.evaluate("t=>t===document.activeElement"))
+        toggle.press("Space")
+        p.keyboard.press("Tab")
+        p.keyboard.press("Enter")
+        self.assertFalse(p.locator("#nav").is_visible())
+        self.assertEqual(urlsplit(p.url).fragment, "demo")
+        self.assertTrue(p.evaluate("""() => [...document.querySelectorAll('a[href^="#"]')].every(a =>
+                  document.getElementById(a.hash.slice(1)))"""))
+
+    def test_without_scripting(self):
+        p = self.start(javascript=False, width=360)
+        self.assertTrue(p.locator("noscript p").is_visible())
+        self.assertTrue(p.locator("#nav").is_visible())
+        self.assertFalse(p.locator(".case-picker").is_visible())
+        self.assertEqual(p.locator("progress").count(), 4)
+        self.assertIn("kein", p.locator("#bolus").inner_text().lower())
+
+    @unittest.skipUnless(AXE, "set AXE_PATH to the local axe-core JS file")
+    def test_automated_accessibility(self):
+        p = self.start()
+        self.check_axe()
+        p.select_option("#other-case", "separate")
+        p.locator("details").evaluate_all("ds => ds.forEach(d => d.open = true)")
+        p.set_viewport_size({"width": 360, "height": 800})
+        self.check_axe()
+        p.locator(".menu-button").click()
+        self.check_axe()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

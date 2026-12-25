@@ -126,3 +126,7 @@ Neuer Sitzungsbereich für den letzten ausdrücklich ungewissen Treiberfehler un
 ## 2026-12-25 · Lokale Gestaltungsmittel für GitHub Pages
 
 Neue Horizont-Illustration als WebP, eigene SVG-Marke, zwei lokal eingebettete WOFF2-Schriften mit Lizenztexten und [Quellennachweis](Horizon/Site/README.md). Dateiformate und Lizenzen geprüft. Leere `.nojekyll` für die statische Ausgabe unter `docs`. Keine Veröffentlichung oder externe Laufzeitabfrage.
+
+## 2026-12-25 · Interaktive Projektseite und erste Browserprüfung
+
+[Startseite](docs/index.html) mit zehn schrittweise erkundbaren Beispielen, Gegenüberstellung von Status und Aufrufen, vier Vergleichsfiltern, verstellbarem Sitzungsrückblick, Literatur und Entwicklungspfad. Sechs Chromium-Prüfungen auf einem lokalen Server unter dem Unterpfad `/TrioHorizon/` bestanden, darunter alle Schritte gegen den Swift-Export, Navigation, fehlendes JavaScript und 17 Breiten von 320 bis 1.920 Pixeln. axe-core 4.10.3 ohne gemeldete Verstöße in den geprüften Zuständen. Visuelle Kontrolle bei 390, 820, 1.280 und 1.400 Pixeln. Die lokale Datei war im Cloud-Browser gesperrt, die Tests nutzen deshalb HTTP auf der Loopback-Adresse. Verlinktes Datenlabor und Studienentwurf werden in den nächsten Schritten ergänzt. Keine Freigabe auf GitHub Pages.

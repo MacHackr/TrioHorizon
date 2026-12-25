@@ -1,0 +1,378 @@
+{
+  "boundaries": {
+    "counts": {
+      "held": 3,
+      "withError": 6
+    },
+    "details": [
+      {
+        "condition": "basal-error",
+        "gap": 59,
+        "level": null,
+        "replies": [
+          "error",
+          "notCalled"
+        ],
+        "request": null,
+        "requested": false,
+        "transientCount": 1
+      },
+      {
+        "condition": "bolus-error",
+        "gap": 59,
+        "level": "active",
+        "replies": [
+          "returned",
+          "error"
+        ],
+        "request": "commsTransient",
+        "requested": false,
+        "transientCount": 0
+      },
+      {
+        "condition": "basal-error",
+        "gap": 60,
+        "level": null,
+        "replies": [
+          "error",
+          "notCalled"
+        ],
+        "request": null,
+        "requested": false,
+        "transientCount": 1
+      },
+      {
+        "condition": "bolus-error",
+        "gap": 60,
+        "level": "active",
+        "replies": [
+          "returned",
+          "error"
+        ],
+        "request": "commsTransient",
+        "requested": false,
+        "transientCount": 0
+      },
+      {
+        "condition": "basal-error",
+        "gap": 61,
+        "level": null,
+        "replies": [
+          "error",
+          "notCalled"
+        ],
+        "request": null,
+        "requested": false,
+        "transientCount": 1
+      },
+      {
+        "condition": "bolus-error",
+        "gap": 61,
+        "level": "active",
+        "replies": [
+          "returned",
+          "error"
+        ],
+        "request": "commsTransient",
+        "requested": false,
+        "transientCount": 0
+      }
+    ],
+    "requests": {
+      "commsTransient": 3
+    },
+    "runs": 6,
+    "uncertainCategoryWithGenericReply": {}
+  },
+  "executionDifferences": 0,
+  "loopkit": "15324ca44037c1755e8ab6a0b1579774c0ddf757",
+  "pairedRuns": 449,
+  "primary": {
+    "counts": {
+      "held": 8,
+      "noError": 24,
+      "withError": 24
+    },
+    "details": [],
+    "requests": {
+      "deliveryUncertain": 8,
+      "manualTempBasalActive": 8
+    },
+    "runs": 48,
+    "uncertainCategoryWithGenericReply": {}
+  },
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485",
+  "sequences": {
+    "counts": {
+      "held": 110,
+      "noError": 75,
+      "withError": 300
+    },
+    "details": [],
+    "requests": {
+      "commsTransient": 40,
+      "deliveryUncertain": 150
+    },
+    "runs": 375,
+    "uncertainCategoryWithGenericReply": {}
+  },
+  "totalRequests": 227,
+  "variants": {
+    "counts": {
+      "held": 2,
+      "withError": 20
+    },
+    "details": [
+      {
+        "condition": "basal-error",
+        "gap": null,
+        "level": null,
+        "replies": [
+          "error",
+          "notCalled"
+        ],
+        "request": null,
+        "requested": false,
+        "transientCount": 1
+      },
+      {
+        "condition": "basal-error",
+        "gap": null,
+        "level": "active",
+        "replies": [
+          "error",
+          "notCalled"
+        ],
+        "request": "commsTransient",
+        "requested": true,
+        "transientCount": 0
+      },
+      {
+        "condition": "basal-uncertain",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "request": "deliveryUncertain",
+        "requested": false,
+        "transientCount": 0
+      },
+      {
+        "condition": "basal-uncertain",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ],
+        "request": "deliveryUncertain",
+        "requested": true,
+        "transientCount": 0
+      },
+      {
+        "condition": "basal-nested",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "error",
+          "notCalled"
+        ],
+        "request": "deliveryUncertain",
+        "requested": false,
+        "transientCount": 0
+      },
+      {
+        "condition": "basal-nested",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "error",
+          "notCalled"
+        ],
+        "request": "deliveryUncertain",
+        "requested": true,
+        "transientCount": 0
+      },
+      {
+        "condition": "basal-unack",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "error",
+          "notCalled"
+        ],
+        "request": "deliveryUncertain",
+        "requested": false,
+        "transientCount": 0
+      },
+      {
+        "condition": "basal-unack",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "error",
+          "notCalled"
+        ],
+        "request": "deliveryUncertain",
+        "requested": true,
+        "transientCount": 0
+      },
+      {
+        "condition": "basal-occluded",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "error",
+          "notCalled"
+        ],
+        "request": "occlusion",
+        "requested": false,
+        "transientCount": 0
+      },
+      {
+        "condition": "basal-occluded",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "error",
+          "notCalled"
+        ],
+        "request": "occlusion",
+        "requested": true,
+        "transientCount": 0
+      },
+      {
+        "condition": "bolus-error",
+        "gap": null,
+        "level": null,
+        "replies": [
+          "returned",
+          "error"
+        ],
+        "request": null,
+        "requested": false,
+        "transientCount": 1
+      },
+      {
+        "condition": "bolus-error",
+        "gap": null,
+        "level": "active",
+        "replies": [
+          "returned",
+          "error"
+        ],
+        "request": "commsTransient",
+        "requested": true,
+        "transientCount": 0
+      },
+      {
+        "condition": "bolus-uncertain",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "returned",
+          "uncertainDelivery"
+        ],
+        "request": "deliveryUncertain",
+        "requested": false,
+        "transientCount": 0
+      },
+      {
+        "condition": "bolus-uncertain",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "returned",
+          "uncertainDelivery"
+        ],
+        "request": "deliveryUncertain",
+        "requested": true,
+        "transientCount": 0
+      },
+      {
+        "condition": "bolus-nested",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "returned",
+          "error"
+        ],
+        "request": "deliveryUncertain",
+        "requested": false,
+        "transientCount": 0
+      },
+      {
+        "condition": "bolus-nested",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "returned",
+          "error"
+        ],
+        "request": "deliveryUncertain",
+        "requested": true,
+        "transientCount": 0
+      },
+      {
+        "condition": "bolus-unack",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "returned",
+          "error"
+        ],
+        "request": "deliveryUncertain",
+        "requested": false,
+        "transientCount": 0
+      },
+      {
+        "condition": "bolus-unack",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "returned",
+          "error"
+        ],
+        "request": "deliveryUncertain",
+        "requested": true,
+        "transientCount": 0
+      },
+      {
+        "condition": "bolus-occluded",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "returned",
+          "error"
+        ],
+        "request": "occlusion",
+        "requested": false,
+        "transientCount": 0
+      },
+      {
+        "condition": "bolus-occluded",
+        "gap": null,
+        "level": "critical",
+        "replies": [
+          "returned",
+          "error"
+        ],
+        "request": "occlusion",
+        "requested": true,
+        "transientCount": 0
+      }
+    ],
+    "requests": {
+      "commsTransient": 2,
+      "deliveryUncertain": 12,
+      "occlusion": 4
+    },
+    "runs": 20,
+    "uncertainCategoryWithGenericReply": {
+      "nested": 4,
+      "unack": 4
+    }
+  }
+}

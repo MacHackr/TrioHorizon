@@ -21,6 +21,10 @@ struct Case: Codable {
     #if HORIZON_DEFERRED
     let cancelAt: String?
     #endif
+    #if HORIZON_ALERTS
+    let requested: Bool?
+    let gap: Int?
+    #endif
 }
 
 struct Call: Encodable {
@@ -31,7 +35,7 @@ struct Call: Encodable {
     let result: String
 }
 
-enum Category { case loop, pump, storage }
+enum Category { case loop, pump, storage, alerts }
 func debug(_: Category, _: String) {}
 func info(_ category: Category, _ message: String) {
     // Observe the existing log call, without capturing any values from the message.
@@ -45,6 +49,7 @@ func warning(_: Category, _: String, error _: Error) {}
 protocol JSON: Codable {}
 enum TempType: String, Codable { case absolute }
 #endif
+#if !HORIZON_ALERTS
 enum PumpManagerError: String, Error { case communication, uncertainDelivery }
 enum APSError: Error {
     case glucoseError(message: String)
@@ -52,10 +57,11 @@ enum APSError: Error {
     case manualBasalTemp(message: String)
     case pumpError(Error)
 }
-enum LabError: Error { case storage, missing, validation, calculation }
 extension PumpManagerError: LocalizedError { var errorDescription: String? { rawValue } }
-extension LabError: LocalizedError { var errorDescription: String? { String(describing: self) } }
 extension APSError: LocalizedError { var errorDescription: String? { String(describing: self) } }
+#endif
+enum LabError: Error { case storage, missing, validation, calculation }
+extension LabError: LocalizedError { var errorDescription: String? { String(describing: self) } }
 enum BolusActivationType { case automatic, manualRecommendationAccepted }
 enum Color: String, Encodable { case secondary, loopManualTemp, loopRed, loopGreen, loopYellow }
 extension Int {
@@ -106,7 +112,14 @@ final class PumpManager {
                        _ completion: @escaping (PumpManagerError?) -> Void) {
         let error: PumpManagerError?
         switch input.condition {
+        #if HORIZON_ALERTS
+        case kind + "-error": error = .communication(nil)
+        case kind + "-nested": error = .communication(PumpManagerError.uncertainDelivery)
+        case kind + "-unack": error = .communication(Inner.unacknowledged)
+        case kind + "-occluded": error = .deviceState(Inner.occluded)
+        #else
         case kind + "-error": error = .communication
+        #endif
         case kind + "-uncertain":
             // Deliberately invisible at the app boundary. This is a label, not a physical model.
             hiddenOutcome = input.hiddenOutcome
@@ -301,6 +314,9 @@ struct LabResult: Encodable {
     var loopStatus: String
     var effects: [String]
     var trace: [String: String] = [:]
+    #if HORIZON_ALERTS
+    var alerts: AlertOutput?
+    #endif
     #if HORIZON_DEFERRED
     var stops: [StopSnapshot] = []
     var cancelledAtExit = false
@@ -329,19 +345,25 @@ final class Fixture {
     var transientCategoryCount: [String: Int] = [:]
     func finish() async { effects.append("released") }
     var isLooping: Subject<Bool> { Subject { self.effects.append("looping=\($0)") } }
+    #if HORIZON_ALERTS
+    let trioAlertManager: RequestSink? = RequestSink()
+    #else
     var lastError: Subject<Error?> {
         Subject { _ in
             self.lastErrorText = nil
             self.effects.append("clearError")
         }
     }
+    #endif
     var bolusProgress: Subject<Decimal> { Subject { _ in self.effects.append("progress") } }
     func requestNightscoutUpload(_ data: [Upload], source: String) { effects.append("upload") }
     func loopStats(loopStatRecord: LoopStats) { effects.append("stats") }
+    #if !HORIZON_ALERTS
     func processError(_ error: Error) {
         effects.append("processError")
         lastErrorText = String(describing: error)
     }
+    #endif
     func roundDouble(_ value: Double, _ digits: Double) -> Double { value }
 
     init(_ input: Case, following prior: Fixture? = nil) {
@@ -357,6 +379,10 @@ final class Fixture {
         if let prior {
             lastErrorText = prior.lastErrorText
             lastLoopDate = prior.lastLoopDate
+            #if HORIZON_ALERTS
+            transientCategoryFirstSeen = prior.transientCategoryFirstSeen
+            transientCategoryCount = prior.transientCategoryCount
+            #endif
             determinationStorage.rows = prior.determinationStorage.rows
             for (index, row) in determinationStorage.rows.enumerated() { row.key = "previous-\(index)" }
         }
@@ -405,12 +431,18 @@ final class Fixture {
                                         hasDeviceIssue: input.condition == "device-issue",
                                         hasEnactedDetermination: shown?.timestamp != nil,
                                         secondsSinceLastLoop: Double(loopAge ?? 100_000))
-        let result = LabResult(calls: pump.calls, hiddenOutcome: pump.hiddenOutcome, basalLog: store.basalLog,
+        let measured = LabResult(calls: pump.calls, hiddenOutcome: pump.hiddenOutcome, basalLog: store.basalLog,
                                rows: store.rows.map(Row.init),
                                selected: store.selected, reported: store.reported, markResult: store.markResult,
                                sawCreation: store.sawCreation, missingAtWrite: store.missingAtWrite, ring: color,
                                shown: shown.map(Row.init), loopAge: loopAge, error: lastErrorText,
                                loopStatus: loopStatRecord.loopStatus, effects: effects)
+        #if HORIZON_ALERTS
+        var result = measured
+        result.alerts = alertOutput
+        #else
+        let result = measured
+        #endif
         #if TRIO_HORIZON
         var observed = result
         observed.trace = await withCheckedContinuation { continuation in
@@ -449,7 +481,11 @@ struct Replay {
         var previous: Fixture?
         for input in cases {
             let continuing = input.series != nil && previous?.input.series == input.series
+            #if HORIZON_ALERTS
+            LabClock.now.addTimeInterval(Double(input.gap ?? 300))
+            #else
             if input.series != nil { LabClock.now.addTimeInterval(300) }
+            #endif
             let fixture = Fixture(input, following: continuing ? previous : nil)
             #if HORIZON_DEFERRED
             results.append(await fixture.runWithStops())

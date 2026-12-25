@@ -162,3 +162,7 @@ Ergänzende [Zeitmessung](Horizon/Results/H7.md#explorative-zeitmessung-des-tran
 ## 2026-12-25 · H8 · Den Alarmpfad genauer vergleichen
 
 Die frühe Ausführungsprüfung erfasste nur den Aufruf von `processError`. Der [Prüfplan](Horizon/Research/INTERRUPTIONS.md#h8--bis-zur-anforderung-eines-alarms) erweitert diese Grenze bis zur Anforderung am Alarmmanager. Quelltext von Klassifikation, Wartebedingung, Alarmaufbau und nachgelagerten Filtern überprüft. Die Durchführung steht aus. Keine Veränderung der Alarme.
+
+## 2026-12-25 · H8 · Anforderung von Alarmen bis zur Managergrenze
+
+[Prüfergebnis](Horizon/Results/H8.md) für originale Klassifikation, Fehlerempfänger, Wiederholungsschwelle und Inhalt. In 449 Eingaben je Fassung 227 identische Anfragen, 123 zurückgehalten, 99 erfolgreiche Durchläufe. Bei acht verschachtelten Gegenproben forderte Trio eine Warnung wegen ungewisser Abgabe an und Horizon meldete den äußeren allgemeinen Fehler mit offener Abgabe. Zwei Durchläufe des H8-Vergleichs, H6 und sechs Charakterisierungen bestanden. Keine echte Alarmzustellung, keine Aussage zur Wahrnehmung oder Häufigkeit.

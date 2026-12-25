@@ -1,0 +1,74 @@
+// H8 only. The receiver records requests without scheduling or making a sound.
+// LAB:loopkit
+
+private func LocalizedString(_ key: String, comment: String) -> String { key }
+#if os(Linux)
+extension String { init(localized key: String) { self = key } }
+#endif
+
+// LAB:apsError
+
+enum Inner: LocalizedError { case unacknowledged, occluded }
+
+extension PumpManagerError {
+    var rawValue: String {
+        switch self {
+        case .uncertainDelivery: return "uncertainDelivery"
+        case .communication: return "communication"
+        case .deviceState: return "deviceState"
+        case .configuration: return "configuration"
+        case .connection: return "connection"
+        }
+    }
+}
+
+struct Alert: Encodable {
+    struct Content: Encodable {
+        let title: String
+        let body: String
+        let acknowledgeActionButtonLabel: String
+    }
+    struct Identifier: Encodable {
+        let managerIdentifier: String
+        let alertIdentifier: String
+    }
+    enum Trigger: String, Encodable { case immediate }
+    enum InterruptionLevel: String, Encodable { case critical, timeSensitive, active }
+    let identifier: Identifier
+    let foregroundContent: Content
+    let backgroundContent: Content
+    let trigger: Trigger
+    let interruptionLevel: InterruptionLevel
+}
+
+// LAB:classification
+
+final class RequestSink {
+    private(set) var requests: [Alert] = []
+    func issueAlert(_ request: Alert) { requests.append(request) }
+}
+
+struct AlertOutput: Encodable {
+    let count: [String: Int]
+    let age: [String: Int]
+    let requests: [Alert]
+}
+
+extension Fixture {
+    var currentLoopUserInitiated: Bool { input.requested == true }
+    var lastError: Subject<Error?> {
+        Subject { error in
+            self.lastErrorText = error.map { String(describing: $0) }
+            self.effects.append(error == nil ? "clearError" : "lastError")
+        }
+    }
+    var alertOutput: AlertOutput {
+        AlertOutput(count: transientCategoryCount,
+                    age: transientCategoryFirstSeen.mapValues { Int(LabClock.now.timeIntervalSince($0)) },
+                    requests: trioAlertManager!.requests)
+    }
+    // LAB:thresholds
+    // LAB:errors
+    // LAB:issue
+    // LAB:describe
+}

@@ -65,12 +65,12 @@ def assemble(release=True, integrated=False):
     return template
 
 
-def run_cases(work: Path, cases, release=True, enabled=False, linked=None, deferred=False):
+def run_cases(work: Path, cases, release=True, enabled=False, linked=None, deferred=False, alert_code=None):
     if enabled and release:
         raise ValueError("the reference has no recorder")
     label = "Frosty" if release else ("Horizon" if enabled else "Control")
     program = work / (label + ".swift")
-    program.write_text(assemble(release, linked is not None))
+    program.write_text(assemble(release, linked is not None) + (alert_code or ""))
     binary = work / label
     flags = ["-DTRIO_HORIZON"] if enabled else []
     files = [] if release else [*sorted((APP / "Core").glob("*.swift")), APP / "HorizonMonitor.swift"]
@@ -80,6 +80,8 @@ def run_cases(work: Path, cases, release=True, enabled=False, linked=None, defer
     if deferred:
         flags.append("-DHORIZON_DEFERRED")
         files.append(LAB / "CallbackGate.swift")
+    if alert_code:
+        flags.append("-DHORIZON_ALERTS")
     subprocess.run(["swiftc", "-module-name", "LoopBoundary", *setup, "-warnings-as-errors",
                     *flags, *files, program, *fixtures, *libraries, "-o", binary], check=True)
     data = subprocess.check_output([binary], input=json.dumps(cases), text=True,

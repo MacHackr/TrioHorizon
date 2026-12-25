@@ -117,3 +117,11 @@ python3 Horizon/Lab/pressure.py
 [H7](../Results/H7.md) benötigt zusätzlich das lokale Git-Objekt `fbd44a2c651400c0c4007f1005a78158c82e5acd` aus der Entwicklungshistorie. Der Test ersetzt in zwei Versionen des Monitors ausschließlich die Einreihung auf der Hauptwarteschlange. Die tatsächlichen Übergabeaufträge werden in einem [steuerbaren Empfänger](Pressure.swift) gezählt und ausgeführt. Zwölf Reihen je Version mit Abgleich gegen [H7.json](../Results/H7.json). `batch: 0` bezeichnet eine einzige Abholung nach der vollständigen Folge.
 
 Die zusätzliche Zeitmessung ist absichtlich vom deterministischen Vergleich getrennt. `python3 Horizon/Lab/timing.py` berechnet die Tabelle aus den hinterlegten Blockdaten neu. `python3 Horizon/Lab/timing.py --measure` startet eine neue Messung und sichert sie in `build/horizon/timing-latest.json`. Eine identische Laufzeit wird nicht erwartet.
+
+## Alarmanforderungen der Automatik
+
+```bash
+python3 Horizon/Lab/alerts.py
+```
+
+[H8](../Results/H8.md) benötigt das fixierte LoopKit-Submodul wie H4. Der Laborschalter `HORIZON_ALERTS` verknüpft die Ausführung mit der Fehlerverarbeitung und dem [stillen Empfängerdouble](AlertOutput.swift.in). Drei Builds mit je 449 Eingaben. [H8.json](../Results/H8.json) enthält Zähler und die gezielten Fehler- und Zeitvarianten, keine App-Protokolle oder Meldungsinhalte. Kein Alarm wird ausgelöst.

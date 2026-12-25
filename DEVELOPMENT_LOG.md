@@ -226,3 +226,7 @@ Alle 20 Beispiele bestanden die Prüfungen im eigenständigen Swift-Programm. Sc
 Der [Betrachter](Horizon/Simulator/Viewer.swift) stellt für die zwölf H1-Aufgaben die kompakte Ansicht und das echte Horizon-Panel mit demselben Kern gegenüber. Acht Zusatzbeispiele sind nur mit Kontext abrufbar. Ein eigenständiges [Buildskript](Horizon/Simulator/build.sh) benötigt weder die Trio-App noch deren Projekteinstellungen und installiert nichts. [Schritte und Grenzen](Horizon/IOS.md).
 
 Prüflauf unter Linux bestanden. Kontrolliert wurden das Plist-Manifest, die acht verwendeten Swift-Quelldateien, die Syntax für zwei Simulatorarchitekturen, sechs isolierte Fälle des Kompilierungsschutzes und die 20 Beispiele. Verifiziert wurden auch die deutschen Textausgaben der Fälle 15, 44 und 48. Der SDK-Schritt meldet Exitcode 77. Apple-Typprüfung, Paketbau, Simulatorstart, Layout und VoiceOver bleiben offen.
+
+## 2026-12-25 · H10 vorab festgelegt
+
+[Prüfplan](Horizon/Research/BEFORE_NUMBERING.md) für den Ausfall direkt an einer Beobachtungsstelle vor der Vergabe von Ereignisnummern. Aus der bisherigen Grammatik ergibt sich der Verdacht, dass ein fehlendes Paar eine Aussage „kein Aufruf“ erzeugen kann. Der Stand `a721139ee` ist für den Vorhervergleich fixiert. Noch keine neuen Messergebnisse. Keine Störung des Treibers oder der Original-App vorgesehen.

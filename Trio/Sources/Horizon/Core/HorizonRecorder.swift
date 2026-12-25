@@ -2,7 +2,7 @@
 import Foundation
 
 /// Serial numbers, not timestamps, bind observations to a loop. The sink must only enqueue frames.
-/// Locks protect the small counters and temporary ID. No callback or await under either lock.
+/// Locks protect the small counters and temporary IDs. No callback or await under either lock.
 final class HorizonRecorder: @unchecked Sendable {
     typealias Sink = @Sendable (HorizonFrame) -> Void
     private let lock = NSLock()
@@ -11,54 +11,95 @@ final class HorizonRecorder: @unchecked Sendable {
 
     init(enqueue: @escaping Sink) { self.enqueue = enqueue }
 
-    func observe(
-        at start: Date,
-        uncertain: (Error) -> Bool,
-        operation: () async throws -> Bool
-    ) async rethrows -> Bool {
+    func begin(at start: Date) -> HorizonRun {
         let run = lock.withLock {
             sequence += 1
             return HorizonRun(number: sequence, enqueue: enqueue)
         }
         run.note(.began(start))
-        do {
-            let enacted = try await HorizonRun.$current.withValue(run, operation: operation)
-            run.note(.finished(enacted: enacted))
-            return enacted
-        } catch {
-            run.note(.failed(uncertain: uncertain(error)))
-            throw error
-        }
+        return run
     }
 }
 
 final class HorizonRun: @unchecked Sendable {
     @TaskLocal static var current: HorizonRun?
+    @TaskLocal static var reporting: HorizonRun?
 
     private let number: UInt64
     private let enqueue: HorizonRecorder.Sink
     private let lock = NSLock()
     private var next = 0
     private var createdID: UUID?
+    private var sawCreation = false
+    // App callers pass immutable NSManagedObjectID values, never managed objects or contexts.
+    private var readID: AnyHashable?
+    private var sawSelection = false
+    private var reportEvent: HorizonEvent = .reported(.notObserved, readToWrite: .notRead)
 
     fileprivate init(number: UInt64, enqueue: @escaping HorizonRecorder.Sink) {
         self.number = number
         self.enqueue = enqueue
     }
 
-    /// The object's UUID never enters a frame or the user-facing history.
+    func observe(
+        uncertain: (Error) -> Bool,
+        operation: () async throws -> Bool
+    ) async rethrows -> Bool {
+        do {
+            let enacted = try await Self.$current.withValue(self, operation: operation)
+            note(.finished(enacted: enacted))
+            return enacted
+        } catch {
+            note(.failed(uncertain: uncertain(error)))
+            throw error
+        }
+    }
+
+    /// Finalization can overlap a newer loop. Do not recover this scope by asking for the latest run.
+    func observeReport(_ operation: () async -> Void) async {
+        await Self.$reporting.withValue(self, operation: operation)
+        let event = lock.withLock {
+            createdID = nil
+            readID = nil
+            return reportEvent
+        }
+        note(event)
+    }
+
+    /// No identifier enters a frame or the user-facing history.
     func created(_ id: UUID?) {
-        lock.withLock { createdID = id }
+        lock.withLock {
+            sawCreation = true
+            createdID = id
+        }
         note(.created)
     }
 
-    func selected(_ id: UUID?) {
+    func selected(_ id: UUID?, objectID: AnyHashable? = nil) {
         let link: HorizonLink = lock.withLock {
-            defer { createdID = nil }
+            sawSelection = true
+            readID = objectID
             guard let createdID, let id else { return .missing }
             return createdID == id ? .same : .different
         }
         note(.selected(link))
+    }
+
+    func saved(_ id: UUID?, objectID: AnyHashable) {
+        let (created, selected, newID, previousID) = lock.withLock { (sawCreation, sawSelection, createdID, readID) }
+        let mark: HorizonMark
+        if !created { mark = .noCreation }
+        else if let newID, let id { mark = newID == id ? .same : .different }
+        else { mark = .missingID }
+        let relation: HorizonLink
+        if !selected { relation = .notRead }
+        else if let previousID { relation = previousID == objectID ? .same : .different }
+        else { relation = .missing }
+        report(mark, readToWrite: relation)
+    }
+
+    func report(_ mark: HorizonMark, readToWrite: HorizonLink = .notRead) {
+        lock.withLock { reportEvent = .reported(mark, readToWrite: readToWrite) }
     }
 
     func note(_ event: HorizonEvent) {

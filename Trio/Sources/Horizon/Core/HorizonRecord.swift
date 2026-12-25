@@ -10,6 +10,12 @@ enum HorizonLink: String, Sendable {
     case notRead, same, different, missing
 }
 
+/// What was observed at reportEnacted, a second lookup after execution.
+enum HorizonMark: String, Sendable {
+    case pending, notObserved, noRow, failed, unchanged
+    case same, different, missingID, noCreation
+}
+
 /// "Returned" means the *driver call* returned without an error. There is deliberately no "delivered".
 enum HorizonReply: String, Sendable {
     case unknown, pending, notCalled, returned, error, uncertainDelivery
@@ -28,6 +34,7 @@ enum HorizonEvent: Equatable, Sendable {
     case returned(HorizonCommand)
     case finished(enacted: Bool)
     case failed(uncertain: Bool)
+    case reported(HorizonMark, readToWrite: HorizonLink)
 }
 
 struct HorizonFrame: Equatable, Sendable {
@@ -53,6 +60,8 @@ struct HorizonRecord: Identifiable, Equatable, Sendable {
     private(set) var outcome: Outcome = .inProgress
     private(set) var saveFailed = false
     private(set) var link: HorizonLink = .notRead
+    private(set) var mark: HorizonMark = .pending
+    private(set) var readToWrite: HorizonLink = .notRead
     private(set) var basal: HorizonReply = .unknown
     private(set) var bolus: HorizonReply = .unknown
     private var phase: Phase = .initial
@@ -62,6 +71,13 @@ struct HorizonRecord: Identifiable, Equatable, Sendable {
 
     var hasUncertainReply: Bool { basal == .uncertainDelivery || bolus == .uncertainDelivery }
     var hasLinkProblem: Bool { saveFailed || link == .different || link == .missing }
+    var hasReportProblem: Bool {
+        switch mark {
+        case .pending, .notObserved, .unchanged: return false
+        case .same: return readToWrite == .different || readToWrite == .missing
+        case .different, .missingID, .noCreation, .failed, .noRow: return true
+        }
+    }
 
     func reply(to command: HorizonCommand) -> HorizonReply {
         command == .basal ? basal : bolus
@@ -71,7 +87,7 @@ struct HorizonRecord: Identifiable, Equatable, Sendable {
     mutating func receive(_ frame: HorizonFrame) {
         guard frame.run == id, outcome != .incomplete else { return }
         if events.indices.contains(frame.index), events[frame.index] == frame.event { return }
-        guard frame.index == events.count, phase != .ended else {
+        guard frame.index == events.count else {
             invalidate()
             return
         }
@@ -126,6 +142,18 @@ struct HorizonRecord: Identifiable, Equatable, Sendable {
             seal(.preparationFailed)
         case (.manual, .failed(false)):
             seal(.manual)
+        case let (.ended, .reported(result, relation)) where mark == .pending:
+            // A successful save has a second row to compare iff a first lookup was observed.
+            let saved = [.same, .different, .missingID, .noCreation].contains(result)
+            let comparable = saved && link != .notRead
+            guard result != .pending, comparable == (relation != .notRead),
+                  !saved || (result == .noCreation) == !events.contains(.created)
+            else {
+                invalidate()
+                return
+            }
+            mark = result
+            readToWrite = relation
         default:
             invalidate()
         }
@@ -145,6 +173,8 @@ struct HorizonRecord: Identifiable, Equatable, Sendable {
         basal = .unknown
         bolus = .unknown
         link = .notRead
+        mark = .pending
+        readToWrite = .notRead
         saveFailed = false
         events.removeAll()
     }

@@ -91,19 +91,24 @@ def analyze(cases, results, observations):
     return dict(scores=scores, cases=details)
 
 
-def evaluate():
+def paired(cases):
     for path in (MANAGER, OPEN_APS):
         verify_disabled_source(path)
-    groups = {"primary": primary(), "edges": list(challenges()), "shapes": list(fixture_cases())}
-    cases = [c for group in groups.values() for c in group]
-    if [len(g) for g in groups.values()] != [48, 40, 14]:
-        raise RuntimeError("unplanned matrix change")
     BUILD.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
         base = run_cases(Path(tmp), cases)
         control = run_cases(Path(tmp), cases, release=False)
         research = run_cases(Path(tmp), cases, release=False, enabled=True)
     receipts = [check_io(*args, i) for i, args in enumerate(zip(cases, base, control, research, strict=True), 1)]
+    return base, receipts
+
+
+def evaluate():
+    groups = {"primary": primary(), "edges": list(challenges()), "shapes": list(fixture_cases())}
+    cases = [c for group in groups.values() for c in group]
+    if [len(g) for g in groups.values()] != [48, 40, 14]:
+        raise RuntimeError("unplanned matrix change")
+    base, receipts = paired(cases)
     report = {"reference": BASE, "pairedRuns": len(cases), "executionDifferences": 0}
     start = 0
     for key, tests in groups.items():

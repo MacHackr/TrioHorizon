@@ -1,0 +1,1067 @@
+{
+  "executionDifferences": 0,
+  "extra": {
+    "cases": [
+      {
+        "creationToMark": "failed",
+        "creationToRead": "same",
+        "name": "closed/both/report-fetch-fails/first/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "failed",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "failed",
+        "creationToRead": "same",
+        "name": "closed/both/report-fetch-fails/prior/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "failed",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "noRow",
+        "creationToRead": "same",
+        "name": "closed/both/report-no-row/first/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "noRow",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "noRow",
+        "creationToRead": "same",
+        "name": "closed/both/report-no-row/prior/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "noRow",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "missingID",
+        "creationToRead": "same",
+        "name": "closed/both/report-missing-id/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "missingID",
+        "creationToRead": "same",
+        "name": "closed/both/report-missing-id/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "failed",
+        "creationToRead": "same",
+        "name": "closed/both/report-save-fails/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "failed",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "failed",
+        "creationToRead": "same",
+        "name": "closed/both/report-save-fails/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "failed",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "unchanged",
+        "creationToRead": "same",
+        "name": "closed/both/report-unchanged/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "unchanged",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "unchanged",
+        "creationToRead": "same",
+        "name": "closed/both/report-unchanged/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "unchanged",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/both/report-clone/first/60",
+        "readToMark": "different",
+        "reported": "other",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/both/report-clone/prior/60",
+        "readToMark": "different",
+        "reported": "other",
+        "result": "saved",
+        "selected": "new"
+      }
+    ],
+    "count": 12,
+    "marks": {
+      "failed": 4,
+      "missingID": 2,
+      "noRow": 2,
+      "same": 2,
+      "unchanged": 2
+    },
+    "rows": {
+      "different": 2,
+      "notRead": 8,
+      "same": 2
+    }
+  },
+  "h1": {
+    "cases": [
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/idle/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/idle/suspended/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/idle/manual/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "notObserved",
+        "creationToRead": "notRead",
+        "name": "open/idle/ok/first/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "notObserved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/basal/suspended/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/basal/manual/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "notObserved",
+        "creationToRead": "notRead",
+        "name": "open/basal/ok/first/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "notObserved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/basal-error/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/basal-uncertain/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/bolus/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/bolus/suspended/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/bolus/manual/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "notObserved",
+        "creationToRead": "notRead",
+        "name": "open/bolus/ok/first/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "notObserved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/bolus/bolus-error/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/bolus/bolus-uncertain/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/both/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/both/suspended/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/both/manual/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "notObserved",
+        "creationToRead": "notRead",
+        "name": "open/both/ok/first/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "notObserved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/both/basal-error/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/both/basal-uncertain/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/both/bolus-error/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/both/bolus-uncertain/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/idle/ok/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/idle/suspended/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/idle/manual/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "notObserved",
+        "creationToRead": "notRead",
+        "name": "open/idle/ok/prior/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "notObserved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/ok/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/basal/suspended/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/basal/manual/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "notObserved",
+        "creationToRead": "notRead",
+        "name": "open/basal/ok/prior/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "notObserved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/basal-error/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/basal-uncertain/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/bolus/ok/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/bolus/suspended/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/bolus/manual/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "notObserved",
+        "creationToRead": "notRead",
+        "name": "open/bolus/ok/prior/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "notObserved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/bolus/bolus-error/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/bolus/bolus-uncertain/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/both/ok/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/both/suspended/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/both/manual/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "notObserved",
+        "creationToRead": "notRead",
+        "name": "open/both/ok/prior/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "notObserved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/both/basal-error/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/both/basal-uncertain/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/both/bolus-error/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/both/bolus-uncertain/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "noRow",
+        "creationToRead": "notRead",
+        "name": "closed/both/no-row/first/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "noRow",
+        "selected": null
+      },
+      {
+        "creationToMark": "noRow",
+        "creationToRead": "notRead",
+        "name": "closed/both/no-row/prior/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "noRow",
+        "selected": null
+      },
+      {
+        "creationToMark": "failed",
+        "creationToRead": "notRead",
+        "name": "closed/both/fetch-fails/first/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "failed",
+        "selected": null
+      },
+      {
+        "creationToMark": "failed",
+        "creationToRead": "notRead",
+        "name": "closed/both/fetch-fails/prior/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "failed",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/both/read-fails/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/both/read-fails/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "noRow",
+        "creationToRead": "notRead",
+        "name": "closed/both/save-fails/first/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "noRow",
+        "selected": null
+      },
+      {
+        "creationToMark": "different",
+        "creationToRead": "different",
+        "name": "closed/both/save-fails/prior/60",
+        "readToMark": "same",
+        "reported": "old",
+        "result": "saved",
+        "selected": "old"
+      },
+      {
+        "creationToMark": "different",
+        "creationToRead": "different",
+        "name": "closed/both/foreign-row/first/60",
+        "readToMark": "same",
+        "reported": "other",
+        "result": "saved",
+        "selected": "other"
+      },
+      {
+        "creationToMark": "different",
+        "creationToRead": "different",
+        "name": "closed/both/foreign-row/prior/60",
+        "readToMark": "same",
+        "reported": "other",
+        "result": "saved",
+        "selected": "other"
+      },
+      {
+        "creationToMark": "different",
+        "creationToRead": "same",
+        "name": "closed/both/late-row/first/60",
+        "readToMark": "different",
+        "reported": "other",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "different",
+        "creationToRead": "same",
+        "name": "closed/both/late-row/prior/60",
+        "readToMark": "different",
+        "reported": "other",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/both/pump-gone/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/both/pump-gone/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "missingID",
+        "creationToRead": "missing",
+        "name": "closed/both/missing-id/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "missingID",
+        "creationToRead": "missing",
+        "name": "closed/both/missing-id/prior/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "noRow",
+        "creationToRead": "notRead",
+        "name": "closed/both/calculation-fails/first/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "noRow",
+        "selected": null
+      },
+      {
+        "creationToMark": "noCreation",
+        "creationToRead": "notRead",
+        "name": "closed/both/calculation-fails/prior/60",
+        "readToMark": "notRead",
+        "reported": "old",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/both/invalid-cgm/first/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "closed/both/invalid-cgm/prior/60",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/zero/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/no-duration/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/negative/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "basalTesting/zero/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "basalTesting/basal/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "basalTesting/idle/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "lowGlucoseSuspend/zero/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "lowGlucoseSuspend/basal/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "lowGlucoseSuspend/idle/ok/first/60",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/ok/first/-1",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/ok/first/299",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/ok/first/300",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/ok/first/301",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/ok/first/330",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/ok/first/331",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/ok/first/630",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/ok/first/631",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/ok/first/1801",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "closed/basal/ok/first/86401",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "notObserved",
+        "creationToRead": "notRead",
+        "name": "open/idle/device-issue/first/60",
+        "readToMark": "notRead",
+        "reported": null,
+        "result": "notObserved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "low-bg-falling",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "high-bg-rising-smb",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "post-meal-cob-active",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "temp-target-active",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "override-active",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "dynamic-isf-logarithmic",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "dynamic-isf-sigmoid",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "autosens-resistance",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "autosens-sensitivity",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "smb-disabled-temp-only",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "suspend-resume",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "dense-pump-history-24h",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "notRead",
+        "name": "stale-bg-error",
+        "readToMark": "notRead",
+        "reported": "new",
+        "result": "saved",
+        "selected": null
+      },
+      {
+        "creationToMark": "same",
+        "creationToRead": "same",
+        "name": "winter-standard-time",
+        "readToMark": "same",
+        "reported": "new",
+        "result": "saved",
+        "selected": "new"
+      }
+    ],
+    "count": 102,
+    "marks": {
+      "different": 5,
+      "failed": 2,
+      "missingID": 2,
+      "noCreation": 1,
+      "noRow": 4,
+      "notObserved": 9,
+      "same": 79
+    },
+    "rows": {
+      "different": 2,
+      "notRead": 39,
+      "same": 61
+    }
+  },
+  "pairedRuns": 114,
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

@@ -118,7 +118,7 @@ final class ForecastValue {
 }
 
 typealias NSManagedObjectID = OrefDetermination
-final class OrefDetermination {
+final class OrefDetermination: NSObject {
     var id: UUID?
     var deliverAt, timestamp: Date?
     var insulinSensitivity, currentTarget, eventualBG, carbRatio, glucose, reservoir: NSDecimalNumber?
@@ -128,7 +128,11 @@ final class OrefDetermination {
     var isUploadedToNS = false
     var enacted = false
     var key = "new"
-    init(context: NSManagedObjectContext? = nil) { context?.pending = self }
+    init(context: NSManagedObjectContext? = nil) {
+        super.init()
+        context?.pending = self
+        context?.store.sawCreation = true
+    }
     func addToForecasts(_: Forecast) {}
 }
 
@@ -136,7 +140,13 @@ final class NSManagedObjectContext {
     let store: Store
     var name: String?
     var pending: OrefDetermination?
-    var hasChanges: Bool { true }
+    var hasChanges: Bool {
+        if name == "reportEnacted", store.input.condition == "report-unchanged" {
+            store.markResult = "unchanged"
+            return false
+        }
+        return true
+    }
     init(_ store: Store) { self.store = store }
     func perform<T>(_ f: () throws -> T) async rethrows -> T { try f() }
     func existingObject(with row: NSManagedObjectID) throws -> Any {
@@ -146,6 +156,14 @@ final class NSManagedObjectContext {
             if store.input.condition == "missing-id" { row.id = nil }
         } else if name == "reportEnacted" {
             store.reported = row.key
+            if store.input.condition == "report-missing-id" { row.id = nil }
+            store.missingAtWrite = row.id == nil
+            // Changes to an unsaved context do not mutate the previously stored row.
+            if ["report-save-fails", "report-unchanged"].contains(store.input.condition) {
+                let draft = OrefDetermination()
+                draft.id = row.id
+                return draft
+            }
         }
         return row
     }
@@ -153,6 +171,12 @@ final class NSManagedObjectContext {
         if let row = pending {
             if store.input.condition == "save-fails" { throw LabError.storage }
             store.rows.append(row)
+        } else if name == "reportEnacted" {
+            if store.input.condition == "report-save-fails" {
+                store.markResult = "failed"
+                throw LabError.storage
+            }
+            store.markResult = "saved"
         }
     }
 }
@@ -167,6 +191,9 @@ final class CoreDataStack {
 final class Store {
     let input: Case
     var selected, reported: String?
+    var markResult = "notObserved"
+    var sawCreation = false
+    var missingAtWrite = false
     var rows: [OrefDetermination] = []
     var reads = 0
     init(_ input: Case) {
@@ -185,12 +212,18 @@ final class Store {
 
     func fetchLastDeterminationObjectID(predicate: NSPredicate) async throws -> [NSManagedObjectID] {
         reads += 1
-        if input.condition == "no-row" { return [] }
-        if input.condition == "fetch-fails" { throw LabError.storage }
-        if input.condition == "foreign-row" && reads == 1 || input.condition == "late-row" && reads == 2 {
+        markResult = "noRow"
+        if input.condition == "no-row" || input.condition == "report-no-row" && reads == 2 { return [] }
+        if input.condition == "fetch-fails" || input.condition == "report-fetch-fails" && reads == 2 {
+            markResult = "failed"
+            throw LabError.storage
+        }
+        if input.condition == "foreign-row" && reads == 1 ||
+            ["late-row", "report-clone"].contains(input.condition) && reads == 2
+        {
             let foreign = OrefDetermination()
             foreign.key = "other"
-            foreign.id = UUID()
+            foreign.id = input.condition == "report-clone" ? rows.last?.id : UUID()
             foreign.deliverAt = LabClock.now
             foreign.reason = "outside"
             rows.append(foreign)
@@ -221,6 +254,9 @@ struct LabResult: Encodable {
     var rows: [Row]
     var selected: String?
     var reported: String?
+    var markResult: String
+    var sawCreation: Bool
+    var missingAtWrite: Bool
     var ring: Color
     var shown: Row?
     var loopAge: Int?
@@ -307,7 +343,8 @@ final class Fixture {
                                         hasEnactedDetermination: shown?.timestamp != nil,
                                         secondsSinceLastLoop: Double(loopAge ?? 100_000))
         let result = LabResult(calls: pump.calls, rows: store.rows.map(Row.init),
-                               selected: store.selected, reported: store.reported, ring: color,
+                               selected: store.selected, reported: store.reported, markResult: store.markResult,
+                               sawCreation: store.sawCreation, missingAtWrite: store.missingAtWrite, ring: color,
                                shown: shown.map(Row.init), loopAge: loopAge, error: lastErrorText,
                                loopStatus: loopStatRecord.loopStatus, effects: effects)
         #if TRIO_HORIZON
@@ -323,6 +360,8 @@ final class Fixture {
                     "bolus": record.bolus.rawValue,
                     "outcome": record.outcome.rawValue,
                     "link": record.link.rawValue,
+                    "mark": record.mark.rawValue,
+                    "readToWrite": record.readToWrite.rawValue,
                     "saveFailed": String(record.saveFailed)
                 ])
             }

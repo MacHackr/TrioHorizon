@@ -397,13 +397,13 @@ final class BaseAPSManager: APSManager, Injectable {
                 loopStatus: "Starting",
                 interval: interval
             )
+            #if TRIO_HORIZON
+                let observation = HorizonMonitor.recorder.begin(at: loopStartDate)
+            #endif
 
             do {
                 #if TRIO_HORIZON
-                    let enacted = try await HorizonMonitor.recorder.observe(
-                        at: loopStartDate,
-                        uncertain: HorizonMonitor.uncertain
-                    ) {
+                    let enacted = try await observation.observe(uncertain: HorizonMonitor.uncertain) {
                         try await self.executeLoop(loopStatRecord: &loopStatRecord)
                     }
                 #else
@@ -413,13 +413,25 @@ final class BaseAPSManager: APSManager, Injectable {
                     [.carbs, .pumpHistory, .overrides, .tempTargets, .profiles],
                     source: "APSManager"
                 )
+                #if TRIO_HORIZON
+                    await observation.observeReport {
+                        await self.finalizeLoop(enacted: enacted, loopStatRecord: loopStatRecord)
+                    }
+                #else
                 await finalizeLoop(enacted: enacted, loopStatRecord: loopStatRecord)
+                #endif
             } catch {
                 let endDate = Date()
                 loopStatRecord.end = endDate
                 loopStatRecord.duration = roundDouble((endDate - loopStatRecord.start).timeInterval / 60, 2)
                 loopStatRecord.loopStatus = error.localizedDescription
+                #if TRIO_HORIZON
+                    await observation.observeReport {
+                        await self.finalizeLoop(error: error, loopStatRecord: loopStatRecord)
+                    }
+                #else
                 await finalizeLoop(error: error, loopStatRecord: loopStatRecord)
+                #endif
             }
 
             // End the background task
@@ -908,7 +920,7 @@ final class BaseAPSManager: APSManager, Injectable {
             do {
                 let determination = try context.existingObject(with: determinationID) as? OrefDetermination
                 #if TRIO_HORIZON
-                    observation?.selected(determination?.id)
+                    observation?.selected(determination?.id, objectID: determinationID)
                 #endif
 
                 let rate = determination?.rate
@@ -950,11 +962,17 @@ final class BaseAPSManager: APSManager, Injectable {
     }
 
     private func reportEnacted(wasEnacted: Bool) async {
+        #if TRIO_HORIZON
+            let observation = HorizonRun.reporting
+        #endif
         do {
             guard let determinationID = try await determinationStorage
                 .fetchLastDeterminationObjectID(predicate: NSPredicate.predicateFor30MinAgoForDetermination).first
             else {
                 debug(.loop, "No recent determination to mark as enacted")
+                #if TRIO_HORIZON
+                    observation?.report(.noRow)
+                #endif
                 return
             }
 
@@ -965,6 +983,9 @@ final class BaseAPSManager: APSManager, Injectable {
                     .existingObject(with: determinationID) as? OrefDetermination
                 else {
                     debug(.loop, "Determination to mark as enacted no longer exists")
+                    #if TRIO_HORIZON
+                        observation?.report(.noRow)
+                    #endif
                     return
                 }
 
@@ -972,11 +993,25 @@ final class BaseAPSManager: APSManager, Injectable {
                 determinationUpdated.enacted = wasEnacted
                 determinationUpdated.isUploadedToNS = false
 
+                #if TRIO_HORIZON
+                    guard context.hasChanges else {
+                        observation?.report(.unchanged)
+                        return
+                    }
+                    let observedID = determinationUpdated.id
+                #else
                 guard context.hasChanges else { return }
+                #endif
                 try context.save()
+                #if TRIO_HORIZON
+                    observation?.saved(observedID, objectID: determinationID)
+                #endif
                 debug(.loop, "Determination marked as \(wasEnacted ? "enacted" : "not enacted")")
             }
         } catch {
+            #if TRIO_HORIZON
+                observation?.report(.failed)
+            #endif
             warning(.storage, "Saving the enacted status failed", error: error)
         }
     }

@@ -33,3 +33,9 @@ Die Einschätzungen beziehen sich auf das jetzige Projekt. „Sicherheit“ mein
 ## 03 · Maßstab
 
 Ein Verfahren, das immer „unbekannt“ sagt, kann leicht wenige falsche Behauptungen erzeugen. Deshalb werden sowohl unbelegte Aussagen als auch beantwortbare Fragen gemessen. Der Vergleich muss auch den ungestörten Fall enthalten, in dem das Bestehende ausreicht. Aus technischer Zuordnung darf weder ein Gewinn an Lebensqualität noch eine Senkung medizinischer Risiken abgeleitet werden. Für diese Fragen sind eigene Studien nötig.
+
+## 04 · Zuordnung nach Freigabe des Loops
+
+Der erste Beobachter verglich die berechnete und die zur Ausführung gelesene UUID. In H1 blieb ein Wechsel beim nachträglichen Markieren unsichtbar. Nun begleitet ein zweiter, separat gebundener Task-Kontext den Aufruf von `finalizeLoop`. Er bleibt dem ursprünglichen Lauf zugeordnet, auch wenn dessen Sperre bereits frei ist. Ein Rückgriff auf „letzter Lauf“ würde genau das untersuchte Problem wiederholen.
+
+Bis zur Rückkehr bleiben die neue UUID und gegebenenfalls die unveränderliche Lese-Objektkennung kurz lokal im Beobachter. An der Grenze zu Core Data wird der Beobachter vor dem Wechsel in den Kontext erfasst. Kein zusätzlicher Abruf, kein Halten eines verwalteten Objekts, kein Warten auf die Ansicht. Der Vergleich der Objektkennungen ergänzt die UUID-Prüfung bei kopierter UUID. Nach der Rückkehr werden beide Kennungen freigegeben. Die Zeit der Ausführung und der Speicherbedarf auf iOS sind noch nicht vermessen. Die Grenzen beschreibt [H2](../Results/H2.md).

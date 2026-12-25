@@ -59,3 +59,11 @@ Der Befehl erzeugt drei unabhängige Swift-Programme mit denselben Laborgrenzen.
 Die Prüfung vergleicht jeden einzelnen Testfall einschließlich Aufrufreihenfolge und Argumenten, eingegangenen Fehlern, gespeicherten Markierungen, Ringfarbe, ausgewählter Zeile und Spy-Aufrufen an den Grenzen. Die App- und Betriebssystemwirkung hinter diesen Grenzen ist ungetestet. Verglichen wird auch das maschinenlesbare Ergebnis mit [H1.json](../Results/H1.json). `--write` dient der gezielten Aktualisierung dieser Ergebnisdatei. Die Felder `status`, `extended`, `horizon` und `truth` sind Paare in der Reihenfolge Basal, Bolus. `null` in den Antwortpaaren ist eine Enthaltung. `error` ist ein allgemeiner Rückgabefehler, `uncertainDelivery` die explizite Ungewissheit des Treibers.
 
 In der App ist der Aufzeichnungspfad nur im Forschungsbuild aktiv. Der Schalter ist für die iOS-Simulation vorgesehen. Es wird keine Zielkonfiguration im Xcode-Projekt geändert.
+
+## Spätes Speichern
+
+```bash
+python3 Horizon/Lab/identity.py
+```
+
+[H2](../Results/H2.md) wiederholt die 102 Paarvergleiche und ergänzt sechs Störungen mit und ohne Vorlauf. Das Double prüft, welche Zeile beim ersten und zweiten Zugriff adressiert wurde und ob der Speicheraufruf zurückkehrte. Es bildet weder Transaktionen noch die Core-Data-Persistenz vollständig ab. `creationToRead` und `creationToMark` beziehen sich auf die UUID der neu angelegten Berechnung. `readToMark` vergleicht die beiden abgerufenen Objektkennungen. `notRead` bedeutet hier, dass kein vergleichbares Paar aus Lesen und erfolgreichem Speichern vorliegt. Das Programm vergleicht mit [H2.json](../Results/H2.json). `--write` aktualisiert ausschließlich diesen Laborbericht.

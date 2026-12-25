@@ -86,3 +86,7 @@ Die nur per TRIO_HORIZON aktivierten Beobachtungspunkte umschließen reguläre A
 ## 2026-12-25 · Folgeversuche zu H1 festgelegt
 
 Die beiden erst beim Markieren abweichenden Fälle und die enge Verteilung des H1-Vorteils motivieren [H2 und H3](Horizon/Research/FOLLOW_UP.md). Endpunkte, Störungen und Gegenproben vor der nächsten Implementierung beschrieben. Die Ergebnisse von H1 sind bereits bekannt. Folgeversuche daher explorativ. Nur Dokumentation, gegen das H1-Protokoll und die Fallliste geprüft.
+
+## 2026-12-25 · H2 · Nachträgliche Zuordnung über die Freigabe hinaus
+
+Getrennte Beobachtung des Markierens in `APSManager`, temporärer ID-Vergleich im Swift-Kern, Double und [H2-Bericht](Horizon/Results/H2.md). Zwei Wiederholungen mit je 114 Fällen pro Programm. Kein beobachteter Ausführungsunterschied. Beide bekannten späten Zeilenwechsel und beide kopierten UUIDs durch Objektvergleich erkannt. Der UUID-Vergleich allein übersieht die Kopien. H1 unverändert reproduziert. Sechs Release-Charakterisierungen, 20 strikte Swift-Tests und beide Syntaxprüfungen bestanden. Eine zunächst zu komplexe Swift-Testexpression bekam eine explizite Typangabe. Echte Core-Data-Zugriffe und Timing auf iOS bleiben offen.

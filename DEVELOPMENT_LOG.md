@@ -66,3 +66,7 @@ Ziel ist eine Entwicklung mit prüfbarem Nutzen im Alltag. [Evidenznotiz](Horizo
 ## 2026-12-25 · Versuchsplan H1 vor Implementierung
 
 [Prüffragen, Vergleichsverfahren und Abbruchkriterien](Horizon/Research/PROTOCOL.md) für zwei Treiberaufrufe und getrennte Störfälle festgelegt. Die Basisauswertung bekommt bewusst zusätzliche Informationen als starke Vergleichsbedingung. Die Matrix zählt unterscheidbare Verläufe. Die Prüfung umfasst keine Personen und keine reale Pumpe. Es liegen noch keine H1-Messergebnisse vor.
+
+## 2026-12-25 · Planformen des unveränderten Swift-Algorithmus
+
+Mit [frosty.py](Horizon/Lab/frosty.py) die Swift-Quellen des Release-Commits unabhängig vom Arbeitsstand kompiliert. 14 synthetische Szenarien reproduziert, beide Planmerkmale in allen 14 Referenzdateien bestätigt. Acht enthalten beide Merkmale, fünf nur Basal, eines keines. Ein reiner Bolusplan fehlt im Set. Der Fall mit alten Glukosedaten ist kein Beleg für einen erfolgreichen Loop. Die vollständige Golden-Abweichung in vier Fällen bleibt offen.

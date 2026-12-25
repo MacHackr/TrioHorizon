@@ -1,0 +1,75 @@
+{
+  "plans": [
+    {
+      "basal": true,
+      "bolus": false,
+      "scenario": "low-bg-falling"
+    },
+    {
+      "basal": true,
+      "bolus": true,
+      "scenario": "high-bg-rising-smb"
+    },
+    {
+      "basal": true,
+      "bolus": true,
+      "scenario": "post-meal-cob-active"
+    },
+    {
+      "basal": true,
+      "bolus": false,
+      "scenario": "temp-target-active"
+    },
+    {
+      "basal": true,
+      "bolus": true,
+      "scenario": "override-active"
+    },
+    {
+      "basal": true,
+      "bolus": true,
+      "scenario": "dynamic-isf-logarithmic"
+    },
+    {
+      "basal": true,
+      "bolus": true,
+      "scenario": "dynamic-isf-sigmoid"
+    },
+    {
+      "basal": true,
+      "bolus": true,
+      "scenario": "autosens-resistance"
+    },
+    {
+      "basal": true,
+      "bolus": false,
+      "scenario": "autosens-sensitivity"
+    },
+    {
+      "basal": true,
+      "bolus": false,
+      "scenario": "smb-disabled-temp-only"
+    },
+    {
+      "basal": true,
+      "bolus": true,
+      "scenario": "suspend-resume"
+    },
+    {
+      "basal": true,
+      "bolus": false,
+      "scenario": "dense-pump-history-24h"
+    },
+    {
+      "basal": false,
+      "bolus": false,
+      "scenario": "stale-bg-error"
+    },
+    {
+      "basal": true,
+      "bolus": true,
+      "scenario": "winter-standard-time"
+    }
+  ],
+  "source": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

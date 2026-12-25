@@ -18,6 +18,8 @@ Für eine spätere Freigabe **ausschließlich in MacHackr/TrioHorizon** unter *S
 
 ## Prüfen
 
+Die beiden Vorspanne in [README.md](../../README.md) und [NOTICE.md](../../NOTICE.md) kennzeichnen den geänderten Stand. Beim Prüfen der Verweise wird außerdem der unveränderte Rest dieser beiden Dateien byteweise gegen das Release kontrolliert.
+
 Mit `python3 Horizon/verify.py --quick --links` lassen sich die statischen Verweise offline prüfen. [links.py](links.py) kontrolliert lokale Ziele in beiden HTML-Seiten, Stylesheets und den Projektdokumenten, einschließlich der verwendeten Sprungmarken und HTML-Beschriftungsbezüge. Bei den Codezitaten werden Pfade und Zeilenbereiche aus den Git-Objekten geprüft. Für die Treiber müssen LoopKit, OmnipodKit, MinimedKit, DanaKit, MedtrumKit und TandemKit lokal initialisiert sein. Die Prüfung kontrolliert die Verweise auf die Versionsstände der Submodule im Release. Andere externe Seiten und wissenschaftliche Quellen werden dabei nicht abgerufen. Die inhaltliche Zuordnung einer Textaussage zu einer Codezeile bleibt eine manuelle Prüfung.
 
 Die Browserprüfung verwendet Python mit Playwright und startet vorübergehend einen Server auf der lokalen Schnittstelle unter dem Projektpfad `/TrioHorizon/`. Sie bricht unerwartete Netzanforderungen ab. Die optionalen Testwerkzeuge sind keine Laufzeitabhängigkeiten. In einer eigenen Python-Umgebung mit den jeweiligen Systembibliotheken installieren, sofern noch nicht verfügbar.

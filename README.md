@@ -1,3 +1,15 @@
+# Trio Horizon
+
+**Eigenständige experimentelle Variante von Trio 1.1.0 „Frosty“ · geändert am 25. Dezember 2026 · [AGPL-3.0-or-later](LICENSE.txt).** Keine klinische Validierung. Ausschließlich für Forschung mit synthetischen Beispielen. Kein Einsatz zur Therapie.
+
+Was lässt sich nach einer Unterbrechung über den letzten automatischen Aufruf sagen? Das Loop-Protokoll zeigt getrennt für Basalrate und Bolus, welche Antwort die Software erhalten hat und wo Information fehlt. Eine Antwort des Treibers kann eine tatsächliche Insulinabgabe weder bestätigen noch ausschließen.
+
+**[Forschung und Ergebnisse](Horizon/README.md)** · **[Website und Datenlabor starten](Horizon/Site/README.md)** · [Risiken](Horizon/Research/SAFETY.md) · [Entwicklungsprotokoll](DEVELOPMENT_LOG.md)
+
+Der Code dieser Variante liegt auf `custom/development`. Die [Referenz](https://github.com/MacHackr/TrioHorizon/tree/baseline/v1.1.0) bleibt unverändert. Der Versuch ist standardmäßig abgeschaltet und nur für den iOS-Simulator vorgesehen. Die folgenden Originalhinweise einschließlich der Installationswege beziehen sich auf das offizielle Trio. [Änderungshinweis und Urheberrechte](NOTICE.md)
+
+---
+
 # Trio &nbsp;&nbsp;&nbsp;[![Discord](https://img.shields.io/discord/1020905149037813862?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.triodocs.org)
 
 ## Introduction

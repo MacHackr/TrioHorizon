@@ -1,3 +1,11 @@
+# Trio Horizon · Notice of modification
+
+Modified on 25 December 2026 in MacHackr/TrioHorizon. This independent research variant of Trio v1.1.0 adds simulator-only loop observation and a status panel, synthetic experiments, tests, research documentation and a static project website. The [project overview](Horizon/README.md) and [development log](DEVELOPMENT_LOG.md) describe these changes. The modified program is distributed under the GNU Affero General Public License, version 3 or later. See [LICENSE.txt](LICENSE.txt). The [site credits](Horizon/Site/README.md) identify additional font licenses.
+
+The original Trio notices follow.
+
+---
+
 # Notice
 
 Trio — an open source automated insulin delivery (OS-AID) system for iOS.

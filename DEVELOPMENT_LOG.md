@@ -288,3 +288,9 @@ Je 17 erfolgreiche Browserprüfungen in Chromium 156, Firefox 153 und WebKit 26.
 ## 2026-12-25 · Sicherheitsgrenzen für weitere Forschung
 
 Der [Risikobericht](Horizon/Research/SAFETY.md) ordnet die Softwarebefunde aus H1 bis H12 möglichen Fehlinterpretationen zu. Grenzen der Erfassung, bestehende Datenflüsse, kurze Speicherung der Kennungen, verbleibende Zeit- und Fehlerrisiken sowie Kriterien für einen Stopp sind getrennt dokumentiert. Gegen den Quellcode von Recorder, Journal, getrennten Meldungen und Ansicht sowie die Ergebnisse geprüft. Die lokale Verweisprüfung bestand. Eine formelle Risikobeurteilung, klinische Bewertung und Untersuchungen mit Menschen stehen aus.
+
+## 2026-12-25 · Einstieg und Übergabe im Entwicklungsbranch
+
+Der [Überblick](Horizon/README.md) verbindet Demo, Vergleichsgruppen, Grenzen, Studienplan und zwölf Versuchsreihen mit den Befehlen zum Wiederholen. In [README](README.md) und [NOTICE](NOTICE.md) kennzeichnen Vorspanne die eigenständige Änderung und Lizenz. Die ursprünglichen Texte bleiben bytegleich erhalten. Die [Arbeitsregeln](AGENTS.md) enthalten den unmittelbaren Push nach jedem Zwischenstand und den Einstieg in die Prüfungen.
+
+Die acht Ergebnisangaben der Vergleichstabelle wurden gegen H1, H3a und H5 kontrolliert. Die Prüfung mit `--links` vergleicht die beiden Originaltexte nun dauerhaft mit dem Release und prüft die Verweise der Vorspanne. 537 lokale und 66 feste Git-Verweise erfolgreich geprüft. Kein Eingriff in die Lizenzdatei, die Referenz oder den Veröffentlichungsstatus.

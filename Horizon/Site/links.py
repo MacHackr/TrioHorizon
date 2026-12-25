@@ -112,11 +112,15 @@ def main():
     urls = {path: page.urls for path, page in pages.items()}
     for css in DOCS.rglob("*.css"):
         urls[css] = re.findall(r"""url\(["']?([^)"']+)""", css.read_text())
-    for doc in [ROOT / "AGENTS.md", ROOT / "DEVELOPMENT_LOG.md", ROOT / "README.md",
+    for doc in [ROOT / "AGENTS.md", ROOT / "DEVELOPMENT_LOG.md", ROOT / "README.md", ROOT / "NOTICE.md",
                 *(ROOT / "Horizon").glob("*.md"), *(ROOT / "Horizon").glob("[A-Z]*/*.md")]:
         text = doc.read_text()
-        if doc == ROOT / "README.md":
-            text = text.partition("# Trio &nbsp;")[0]
+        if doc in (ROOT / "README.md", ROOT / "NOTICE.md"):
+            original = subprocess.check_output(["git", "show", f"{BASE}:{doc.name}"], cwd=ROOT)
+            content = doc.read_bytes()
+            if not content.endswith(original):
+                raise ValueError(f"{doc.name}: original release notice or instructions changed")
+            text = content.removesuffix(original).decode()
         urls[doc] = re.findall(r"\]\(([^)\s]+)\)", text)
     modules = module_sources()
     results = Counter()

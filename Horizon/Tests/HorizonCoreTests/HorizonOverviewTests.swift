@@ -62,7 +62,7 @@ struct HorizonOverviewTests {
                 #expect(view.earlier.count == (merge ? 1 : 2))
                 #expect(view.latest?.id == 3)
                 #expect(view.earlier.flatMap(\.records) == Array(source.records.dropFirst()))
-                #expect(view.earlierUncertainty == (first == .uncertain || second == .uncertain))
+                #expect((view.earlierNotice == .uncertainty) == (first == .uncertain || second == .uncertain))
                 #expect(HorizonOverview(source).earlier.count == 2)
             }
         }
@@ -82,13 +82,13 @@ struct HorizonOverviewTests {
     @Test func firstEvictionAndRestart() {
         let routine = Array(repeating: Sample.idle, count: 11)
         let retained = HorizonOverview(history([.uncertain] + routine), groupRepeats: true)
-        #expect(retained.earlierUncertainty && !retained.hasOmissions)
+        #expect(retained.earlierNotice == .uncertainty && !retained.hasOmissions)
         #expect(retained.earlier.map { $0.records.count } == [10, 1])
         let evicted = HorizonOverview(history([.uncertain] + routine + [.idle]), groupRepeats: true)
-        #expect(!evicted.earlierUncertainty && evicted.hasOmissions)
+        #expect(evicted.earlierNotice == nil && evicted.hasOmissions)
         #expect(evicted.earlier.map { $0.records.count } == [11])
         let empty = HorizonOverview(HorizonJournal())
-        #expect(empty.latest == nil && empty.earlier.isEmpty && !empty.earlierUncertainty)
+        #expect(empty.latest == nil && empty.earlier.isEmpty && empty.earlierNotice == nil)
     }
 }
 
@@ -127,5 +127,69 @@ struct HorizonTextTests {
         #expect(en.boundary.contains("cannot confirm or rule out insulin delivery"))
         let mismatch = de.summary(history([.copied]).records[0])
         #expect(mismatch.caveat != nil && mismatch.details.last?.contains("verschiedene Zeilen") == true)
+    }
+}
+
+@Suite("Context survives without guessing a command")
+struct HorizonContextTests {
+    private let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+
+    @Test func allSubsetsWithAndWithoutUncertainty() {
+        for explicit in [false, true] {
+            let path: [HorizonEvent] = [
+                .began(t0), .created, .calculationReady, .automatic, .selected(.same),
+                .calling(.basal), .returned(.basal), .calling(.bolus), .failed(uncertain: explicit),
+                .reported(.same, readToWrite: .same)
+            ]
+            var flagged = 0
+            var invalid = 0
+            for mask in 0 ..< (1 << path.count) {
+                var item = HorizonRecord(id: 1)
+                for i in path.indices where mask & (1 << i) != 0 {
+                    item.receive(.init(run: 1, index: i, event: path[i]))
+                }
+                let hasGap = mask & (mask + 1) != 0
+                let received = explicit && mask & (1 << 8) != 0
+                #expect(item.hasUnverifiedSignal == (hasGap && received))
+                #expect(item.hasUncertainReply == (!hasGap && received))
+                if hasGap {
+                    invalid += 1
+                    #expect(item.outcome == .incomplete)
+                    #expect(item.basal == .unknown && item.bolus == .unknown)
+                    for text in HorizonText.allCases {
+                        #expect((text.summary(item).caveat != nil) == received)
+                    }
+                }
+                if item.hasUnverifiedSignal { flagged += 1 }
+            }
+            #expect(invalid == 1013)
+            #expect(flagged == (explicit ? 510 : 0))
+        }
+    }
+
+    @Test func contradictionDoesNotPromoteOrEraseAnUnverifiedSignal() {
+        var journal = history([.uncertain])
+        journal.receive(.init(run: 1, index: 2, event: .manual))
+        let entry = journal.records[0]
+        #expect(!entry.hasUncertainReply && entry.hasUnverifiedSignal)
+        #expect(HorizonText.german.summary(entry).caveat?.contains("Unbestätigter Hinweis") == true)
+        #expect(HorizonOverview(journal).earlierNotice == nil)
+        journal.receive(.init(run: 2, index: 0, event: .began(t0.addingTimeInterval(300))))
+        #expect(HorizonOverview(journal).earlierNotice == .unverifiedSignal)
+        var broken = history([.broken]).records[0]
+        broken.receive(.init(run: 99, index: 5, event: .failed(uncertain: true)))
+        #expect(!broken.hasUnverifiedSignal)
+    }
+
+    @Test func previousGenericErrorsAndGapsHaveDistinctNonCurrentDescriptions() {
+        #expect(HorizonOverview(history([.error, .idle])).earlierNotice == .callError)
+        #expect(HorizonOverview(history([.waiting, .idle])).earlierNotice == .incomplete)
+        #expect(HorizonOverview(history([.broken, .error, .idle])).earlierNotice == .callError)
+        #expect(HorizonOverview(history([.uncertain, .error, .idle])).earlierNotice == .uncertainty)
+        #expect(HorizonOverview(history([.idle, .error])).earlierNotice == nil)
+        for text in HorizonText.allCases {
+            let notices: [HorizonOverview.EarlierNotice] = [.uncertainty, .unverifiedSignal, .callError, .incomplete]
+            #expect(Set(notices.map(text.earlier)).count == notices.count)
+        }
     }
 }

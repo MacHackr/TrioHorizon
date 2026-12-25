@@ -57,7 +57,8 @@ private enum Example: String, CaseIterable {
         }
         if self == .gap {
             sequence += 1 // The observed basal reply is lost on the way to the journal.
-            advance("Lücke im Protokoll", [.calling(.bolus), .returned(.bolus), .finished(enacted: true), marked])
+            advance("Lücke im Protokoll", [.calling(.bolus)])
+            advance("Unbestätigter Hinweis", [.failed(uncertain: true), marked])
             return snapshots
         }
         advance("Basalrückmeldung eingetroffen", [.returned(.basal)])

@@ -121,6 +121,12 @@ class Pages(unittest.TestCase):
             p.locator("#phase").press("ArrowLeft")
             self.assertEqual(p.locator("#phase").input_value(), str(len(frames) - 1))
         self.assertEqual(before["basal"], before["bolus"])
+        p.select_option("#other-case", "gap")
+        self.assertIn("Unbestätigter Hinweis", p.locator("#caveat").inner_text())
+        self.assertEqual(p.locator(".reply strong").all_text_contents(), ["Unbekannt", "Unbekannt"])
+        p.locator("#back").click()
+        self.assertIn("Lücke", p.locator("#demo-takeaway").inner_text())
+        self.assertFalse(p.locator("#caveat").is_visible())
 
     def test_results_and_retention(self):
         p = self.start()

@@ -10,9 +10,13 @@ struct HorizonGroup: Identifiable, Equatable, Sendable {
 }
 
 struct HorizonOverview: Equatable, Sendable {
+    enum EarlierNotice: Equatable, Sendable {
+        case uncertainty, unverifiedSignal, callError, incomplete
+    }
+
     let latest: HorizonRecord?
     let earlier: [HorizonGroup]
-    let earlierUncertainty: Bool
+    let earlierNotice: EarlierNotice?
     let hasOmissions: Bool
     let clockMovedBackwards: Bool
 
@@ -21,7 +25,18 @@ struct HorizonOverview: Equatable, Sendable {
         hasOmissions = journal.hasOmissions
         clockMovedBackwards = journal.clockMovedBackwards
         let history = journal.records.dropFirst()
-        earlierUncertainty = history.contains(where: \.hasUncertainReply)
+        // One short note above the full history. No inference that an earlier signal is current.
+        if history.contains(where: \.hasUncertainReply) {
+            earlierNotice = .uncertainty
+        } else if history.contains(where: \.hasUnverifiedSignal) {
+            earlierNotice = .unverifiedSignal
+        } else if history.contains(where: { $0.outcome == .driverFailed }) {
+            earlierNotice = .callError
+        } else if history.contains(where: { $0.outcome == .incomplete }) {
+            earlierNotice = .incomplete
+        } else {
+            earlierNotice = nil
+        }
         var groups: [HorizonGroup] = []
         for record in history {
             if groupRepeats, !journal.clockMovedBackwards, let previous = groups.last,

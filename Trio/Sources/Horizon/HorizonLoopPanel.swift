@@ -57,7 +57,7 @@ struct HorizonLoopPanel: View {
             } else {
                 Text(verbatim: copy.empty)
             }
-            if view.earlierUncertainty { notice(copy.earlierUncertainty) }
+            if let earlier = view.earlierNotice { notice(copy.earlier(earlier)) }
             if view.clockMovedBackwards { notice(copy.clock) }
             if view.hasOmissions { notice(copy.omissions) }
             if !view.earlier.isEmpty { history(view) }

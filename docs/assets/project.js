@@ -25,10 +25,10 @@
     bolus: "Der erste Aufruf kehrte ohne Fehler zurück. Erst beim automatischen Bolus meldete der Treiber Ungewissheit.",
     regular: "Beide Aufrufe kehrten ohne Fehler zurück. Das sagt etwas über die Kommunikation mit der Pumpensoftware aus.",
     idle: "Der Loop endete regulär. Für keinen der beiden Schritte wurde der Treiber aufgerufen.",
-    paused: "Die App beobachtete eine pausierte Pumpe. Der Loop endete ohne einen der beiden Aufrufe.",
+    paused: "Die App erkannte eine Pumpenpause. Der Loop endete ohne einen der beiden Aufrufe.",
     error: "Der Bolusaufruf endete mit einem allgemeinen Fehler. Auch dabei bleibt der physische Ausgang offen.",
     pending: "Die Bolusantwort steht aus. Eine Verzögerung und eine verlorene Antwort sehen bis hierhin gleich aus.",
-    gap: "Eine Meldung fehlt in der Reihenfolge. Die Ansicht zieht die Aussagen zu beiden Aufrufen zurück.",
+    gap: "Eine Meldung fehlt. Ein späterer Hinweis bleibt erkennbar, doch die Spur reicht für keine der beiden Aufrufantworten.",
     changed: "Die App las eine Berechnung und markierte später eine andere Zeile. Die Aufrufe selbst ändern sich dadurch nicht.",
     separate: "Eine spätere Meldung kann auch zu einem anderen Ereignis gehören. Sie wird keinem Aufruf nachträglich zugewiesen."
   };
@@ -100,8 +100,10 @@
     byId("caveat").hidden = !caveat;
     text("caveat", caveat || "");
     byId("details").replaceChildren(...sample.details.map(line => make("p", line)));
-    text("demo-takeaway", finished ? summary[selected] :
-      "Der Abschluss dieses Loops ist noch offen. Ein bisher fehlender Aufruf kann noch folgen.");
+    const ongoing = sample.outcome === "incomplete"
+      ? "Die Reihenfolge weist eine Lücke auf. Die Ansicht zieht die Aussagen zu beiden Aufrufen zurück."
+      : "Der Abschluss dieses Loops ist noch offen. Ein bisher fehlender Aufruf kann noch folgen.";
+    text("demo-takeaway", finished ? summary[selected] : ongoing);
     text("boundary", demo.boundary);
     if (announce) {
       text("demo-live", [label, sample.step, "Temporäre Basalrate", sample.replies[0],

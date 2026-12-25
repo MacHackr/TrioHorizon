@@ -66,10 +66,13 @@ struct HorizonRecord: Identifiable, Equatable, Sendable {
     private(set) var bolus: HorizonReply = .unknown
     private var phase: Phase = .initial
     private var events: [HorizonEvent] = []
+    private var receivedUncertainty = false
 
     init(id: UInt64) { self.id = id }
 
     var hasUncertainReply: Bool { basal == .uncertainDelivery || bolus == .uncertainDelivery }
+    // On a malformed stream retain only the presence of the token, never its attribution.
+    var hasUnverifiedSignal: Bool { outcome == .incomplete && receivedUncertainty }
     var hasLinkProblem: Bool { saveFailed || link == .different || link == .missing }
     var hasReportProblem: Bool {
         switch mark {
@@ -85,7 +88,9 @@ struct HorizonRecord: Identifiable, Equatable, Sendable {
 
     /// Exact repeats are harmless. Never "repair" missing evidence with a later callback.
     mutating func receive(_ frame: HorizonFrame) {
-        guard frame.run == id, outcome != .incomplete else { return }
+        guard frame.run == id else { return }
+        if case .failed(uncertain: true) = frame.event { receivedUncertainty = true }
+        guard outcome != .incomplete else { return }
         if events.indices.contains(frame.index), events[frame.index] == frame.event { return }
         guard frame.index == events.count else {
             invalidate()

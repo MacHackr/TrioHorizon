@@ -74,6 +74,9 @@ def exhibit(h1, h2):
     late = demo["samples"]["separate"][-1]
     if not late["separate"] or late["states"] != demo["samples"]["regular"][-1]["states"]:
         raise ValueError("separate message altered command responses")
+    damaged = demo["samples"]["gap"][-1]
+    if not damaged.get("caveat") or damaged["states"] != ["unknown", "unknown"]:
+        raise ValueError("an unverified mention must be visible but cannot identify a command")
     return demo
 
 

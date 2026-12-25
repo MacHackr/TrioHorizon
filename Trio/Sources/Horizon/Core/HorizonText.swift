@@ -28,11 +28,29 @@ enum HorizonText: CaseIterable, Sendable {
         )
     }
 
-    var earlierUncertainty: String {
-        text(
-            "In einem früheren Lauf meldete der Treiber eine ungewisse Abgabe. Spätere Läufe klären das nicht.",
-            "The driver reported uncertain delivery in an earlier run. Later runs cannot resolve it."
-        )
+    func earlier(_ notice: HorizonOverview.EarlierNotice) -> String {
+        switch notice {
+        case .uncertainty:
+            return text(
+                "In einem früheren Lauf meldete der Treiber eine ungewisse Abgabe. Spätere Läufe klären das nicht.",
+                "The driver reported uncertain delivery in an earlier run. Later runs cannot resolve it."
+            )
+        case .unverifiedSignal:
+            return text(
+                "Im früheren Verlauf gibt es einen unbestätigten Hinweis auf ungewisse Abgabe. Die Zuordnung ist offen.",
+                "An earlier, incomplete record mentions uncertain delivery. The report and its source are unverified."
+            )
+        case .callError:
+            return text(
+                "In einem früheren Lauf kam ein Aufruffehler zurück. Ob Insulin abgegeben wurde, bleibt offen.",
+                "An earlier call returned an error. Whether insulin was delivered remains unknown."
+            )
+        case .incomplete:
+            return text(
+                "Ein früherer Lauf ist unvollständig erfasst. Seine Aufrufergebnisse sind unbekannt.",
+                "An earlier run has an incomplete record. Its call results are unknown."
+            )
+        }
     }
 
     var session: String {
@@ -80,7 +98,12 @@ enum HorizonText: CaseIterable, Sendable {
 
     func summary(_ item: HorizonRecord) -> HorizonSummary {
         let caveat: String?
-        if item.link == .different || item.mark == .different || item.readToWrite == .different {
+        if item.hasUnverifiedSignal {
+            caveat = text(
+                "Unbestätigter Hinweis auf ungewisse Abgabe in der lückenhaften Spur. Keine sichere Zuordnung.",
+                "Unverified mention of uncertain delivery in the incomplete record. No reliable attribution."
+            )
+        } else if item.link == .different || item.mark == .different || item.readToWrite == .different {
             caveat = text("Die Datensatzkennungen passen nicht zusammen.", "The record identifiers do not match.")
         } else if item.hasLinkProblem || item.hasReportProblem {
             caveat = text("Speicherung oder Zuordnung unklar.", "Storage or record matching is unclear.")
@@ -113,9 +136,9 @@ enum HorizonText: CaseIterable, Sendable {
         case .calculationOnly:
             return text("Nur Berechnung", "Calculation only")
         case .suspended:
-            return text("Die Pumpe war pausiert", "The pump was suspended")
+            return text("Die App erkannte eine Pumpenpause", "The app detected a pump suspension")
         case .manual:
-            return text("Eine manuelle temporäre Basalrate war aktiv", "A manual temporary basal rate was active")
+            return text("Die App erkannte eine manuelle temporäre Basalrate", "The app detected a manual temporary basal rate")
         case .noCommand:
             return text("Kein automatischer Aufruf", "No automatic call")
         case .returned:

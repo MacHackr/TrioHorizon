@@ -154,3 +154,7 @@ Die [Messung an der Warteschlange](Horizon/Results/H7.md) vergleicht den Monitor
 ## 2026-12-25 · H7 · Kosten der Übergabe getrennt gemessen
 
 Ergänzende [Zeitmessung](Horizon/Results/H7.md#explorative-zeitmessung-des-transports) mit einem kontrollierten Empfänger unter Linux. Bei Abholung nach jedem Lauf war die Zeit auf der Erzeugerseite in 20/20 Paaren größer, nach jeweils 128 Läufen in 20/20 Paaren geringer. Rohwerte und getrennte Befehle für Nachrechnung und neue Messungen hinterlegt. `timing.py --measure`, `timing.py` und erneuter Abgleich von H7 bestanden. Keine Latenzaussage über ein iPhone oder die Behandlung.
+
+## 2026-12-25 · Hinweise bei widersprüchlicher Spur
+
+[Entscheidung 08](Horizon/Research/DECISIONS.md#08--qualität-der-spur-von-der-zuordnung-trennen) trennt einen unbestätigten Hinweis von einem verlässlich erfassten Aufrufergebnis. Die ältere Historie nennt auch allgemeine Aufruffehler und Lücken. Die Web-Demo zeigt eine ausgelassene und eine später eingehende Meldung. 35 Swift-Tests einschließlich 2.048 Teilfolgen der Kontextprüfung, H3b, H7, Swift-Simulator-Syntax und alle neun Browserprüfungen einschließlich axe-core bestanden. Native Darstellung und menschliche Interpretation bleiben ungeprüft.

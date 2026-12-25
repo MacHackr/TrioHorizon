@@ -6,7 +6,7 @@ func measureBatches(loops: Int, batch: Int) -> [Int] {
     precondition(loops >= batch && batch > 0 && loops.isMultiple(of: batch))
     let events: [HorizonEvent] = [
         .created, .calculationReady, .automatic, .selected(.same), .calling(.basal), .returned(.basal),
-        .calling(.bolus), .returned(.bolus), .finished(enacted: true), .reported(.same, readToWrite: .same)
+        .calling(.bolus), .returned(.bolus), .finished(enacted: true), .reported(.same, readToWrite: .same, uncertain: false)
     ]
     var number = 0
     var submitting: UInt64 = 0

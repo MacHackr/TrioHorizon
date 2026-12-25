@@ -35,7 +35,7 @@ enum HorizonEvent: Equatable, Sendable {
     case unconfirmedCalls(uncertain: Bool)
     case finished(enacted: Bool)
     case failed(uncertain: Bool)
-    case reported(HorizonMark, readToWrite: HorizonLink)
+    case reported(HorizonMark, readToWrite: HorizonLink, uncertain: Bool)
 }
 
 struct HorizonFrame: Equatable, Sendable {
@@ -96,6 +96,13 @@ struct HorizonRecord: Identifiable, Equatable, Sendable {
             invalidate()
             return
         }
+        // A disagreement (including a missing exit) can only preserve a mention.
+        // The second copy comes from the same observation and cannot establish a call.
+        if case let .reported(_, _, repeated) = frame.event, receivedUncertainty != repeated {
+            receivedUncertainty = true
+            invalidate()
+            return
+        }
         guard outcome != .incomplete else { return }
         if events.indices.contains(frame.index), events[frame.index] == frame.event { return }
         guard frame.index == events.count else {
@@ -153,7 +160,7 @@ struct HorizonRecord: Identifiable, Equatable, Sendable {
             seal(.preparationFailed)
         case (.manual, .failed(false)):
             seal(.manual)
-        case let (.ended, .reported(result, relation)) where mark == .pending:
+        case let (.ended, .reported(result, relation, _)) where mark == .pending:
             // A successful save has a second row to compare iff a first lookup was observed.
             let saved = [.same, .different, .missingID, .noCreation].contains(result)
             let comparable = saved && link != .notRead

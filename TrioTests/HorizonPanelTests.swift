@@ -10,7 +10,7 @@ struct HorizonPanelTests {
         let events: [HorizonEvent] = [
             .began(Date(timeIntervalSince1970: 1_800_000_000)), .created, .calculationReady, .automatic,
             .selected(.same), .calling(.basal), .returned(.basal), .calling(.bolus),
-            .failed(uncertain: true), .reported(.different, readToWrite: .different)
+            .failed(uncertain: true), .reported(.different, readToWrite: .different, uncertain: true)
         ]
         var journal = HorizonJournal()
         for (index, event) in events.enumerated() {

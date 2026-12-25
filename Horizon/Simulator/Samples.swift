@@ -65,18 +65,19 @@ struct ViewerSample: Sendable, Identifiable {
         let plan = ready + [.automatic, .selected(.same)]
         let basal: [HorizonEvent] = [.calling(.basal), .returned(.basal)]
         let bolus: [HorizonEvent] = [.calling(.bolus), .returned(.bolus)]
-        let matched: HorizonEvent = .reported(.same, readToWrite: .same)
+        let matched: HorizonEvent = .reported(.same, readToWrite: .same, uncertain: false)
+        let flagged: HorizonEvent = .reported(.same, readToWrite: .same, uncertain: true)
         let done: [HorizonEvent] = [.finished(enacted: true), matched]
         let first = plan + basal
         let both = first + bolus
         let idle = plan + done
-        let uncertain = first + [.calling(.bolus), .failed(uncertain: true), matched]
-        let paused = ready + [.automatic, .suspended, .finished(enacted: false), .reported(.same, readToWrite: .notRead)]
-        let open = ready + [.finished(enacted: false), .reported(.notObserved, readToWrite: .notRead)]
+        let uncertain = first + [.calling(.bolus), .failed(uncertain: true), flagged]
+        let paused = ready + [.automatic, .suspended, .finished(enacted: false), .reported(.same, readToWrite: .notRead, uncertain: false)]
+        let open = ready + [.finished(enacted: false), .reported(.notObserved, readToWrite: .notRead, uncertain: false)]
         // A task covers both H1 prehistories. A prior database row in H1 is not an
         // observation from the current viewer session. check.py verifies both cases.
         return [
-            ViewerSample(.task(46), [plan + [.calling(.basal), .failed(uncertain: true), matched]]),
+            ViewerSample(.task(46), [plan + [.calling(.basal), .failed(uncertain: true), flagged]]),
             ViewerSample(.task(15), [plan + [.calling(.bolus), .failed(uncertain: false), matched]]),
             ViewerSample(.task(42), [paused]),
             ViewerSample(.task(17), [both + done]),
@@ -84,14 +85,14 @@ struct ViewerSample: Sendable, Identifiable {
             ViewerSample(.task(9), [plan + [.calling(.basal), .failed(uncertain: false), matched]]),
             ViewerSample(.task(25), [idle]),
             ViewerSample(.task(11), [plan + bolus + done]),
-            ViewerSample(.task(40), [plan + [.calling(.bolus), .failed(uncertain: true), matched]]),
+            ViewerSample(.task(40), [plan + [.calling(.bolus), .failed(uncertain: true), flagged]]),
             ViewerSample(.task(21), [plan + [.calling(.basal), .failed(uncertain: false), matched]]),
             ViewerSample(.task(44), [open]),
             ViewerSample(.task(5), [first + done]),
             ViewerSample(.empty, []),
             ViewerSample(.waiting, [first + [.calling(.bolus)]]),
             ViewerSample(.gap, [uncertain], skipFirstReturn: true),
-            ViewerSample(.changed, [both + [.finished(enacted: true), .reported(.different, readToWrite: .different)]]),
+            ViewerSample(.changed, [both + [.finished(enacted: true), .reported(.different, readToWrite: .different, uncertain: false)]]),
             ViewerSample(.separate, [both + done], report: .driverError),
             ViewerSample(.earlier, [uncertain] + Array(repeating: idle, count: 11)),
             ViewerSample(.evicted, [uncertain] + Array(repeating: idle, count: 12)),

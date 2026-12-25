@@ -42,10 +42,10 @@ private enum Example: String, CaseIterable {
         advance("Loop gestartet", [.began(date)])
         advance("Berechnung abgeschlossen", [.created, .calculationReady, .automatic])
         if self == .paused {
-            advance("Pause gemeldet", [.suspended, .finished(enacted: false), .reported(.same, readToWrite: .notRead)])
+            advance("Pause gemeldet", [.suspended, .finished(enacted: false), .reported(.same, readToWrite: .notRead, uncertain: false)])
             return snapshots
         }
-        let marked = HorizonEvent.reported(.same, readToWrite: .same)
+        let marked = HorizonEvent.reported(.same, readToWrite: .same, uncertain: self == .basal || self == .bolus || self == .gap)
         if self == .idle {
             advance("Ohne Auftrag beendet", [.selected(.same), .finished(enacted: true), marked])
             return snapshots
@@ -70,7 +70,7 @@ private enum Example: String, CaseIterable {
             break
         case .changed:
             advance("Beide Antworten eingetroffen", [.returned(.bolus), .finished(enacted: true)])
-            advance("Andere Zeile markiert", [.reported(.different, readToWrite: .different)])
+            advance("Andere Zeile markiert", [.reported(.different, readToWrite: .different, uncertain: false)])
         case .separate, .regular:
             advance("Beide Antworten eingetroffen", [.returned(.bolus), .finished(enacted: true), marked])
             if self == .separate { advance("Spätere Treibermeldung", [], separate: .driverError) }

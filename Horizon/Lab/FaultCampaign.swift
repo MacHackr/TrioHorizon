@@ -29,31 +29,31 @@ private func paths() -> [Path] {
     let plan = automatic + [.selected(.same)]
     let basal = plan + [.calling(.basal), .returned(.basal)]
     let bolus: [HorizonEvent] = [.calling(.bolus), .returned(.bolus)]
-    let success: [HorizonEvent] = [.finished(enacted: true), .reported(.same, readToWrite: .same)]
+    let success: [HorizonEvent] = [.finished(enacted: true), .reported(.same, readToWrite: .same, uncertain: false)]
     let failed: HorizonEvent = .failed(uncertain: false)
     let skipped: HorizonEvent = .finished(enacted: false)
-    let markOnly: HorizonEvent = .reported(.same, readToWrite: .notRead)
+    let markOnly: HorizonEvent = .reported(.same, readToWrite: .notRead, uncertain: false)
     var cases = [
-        Path(start + [failed, .reported(.noCreation, readToWrite: .notRead)], .calculationFailed),
+        Path(start + [failed, .reported(.noCreation, readToWrite: .notRead, uncertain: false)], .calculationFailed),
         Path(start + [.created, failed, markOnly], .calculationFailed),
-        Path(ready + [skipped, .reported(.notObserved, readToWrite: .notRead)], .calculationOnly),
-        Path(automatic + [failed, .reported(.noRow, readToWrite: .notRead)], .preparationFailed),
+        Path(ready + [skipped, .reported(.notObserved, readToWrite: .notRead, uncertain: false)], .calculationOnly),
+        Path(automatic + [failed, .reported(.noRow, readToWrite: .notRead, uncertain: false)], .preparationFailed),
         Path(automatic + [.manual, failed, markOnly], .manual),
         Path(automatic + [.suspended, skipped, markOnly], .suspended),
         Path(plan + success, .noCommand),
         Path(basal + success, .returned, .returned),
         Path(plan + bolus + success, .returned, .notCalled, .returned),
         Path(basal + bolus + success, .returned, .returned, .returned),
-        Path(basal + [.finished(enacted: true), .reported(.same, readToWrite: .different)], .returned, .returned),
-        Path(plan + [.finished(enacted: true), .reported(.failed, readToWrite: .notRead)], .noCommand),
-        Path(automatic + [.selected(.missing), .finished(enacted: true), .reported(.missingID, readToWrite: .same)],
+        Path(basal + [.finished(enacted: true), .reported(.same, readToWrite: .different, uncertain: false)], .returned, .returned),
+        Path(plan + [.finished(enacted: true), .reported(.failed, readToWrite: .notRead, uncertain: false)], .noCommand),
+        Path(automatic + [.selected(.missing), .finished(enacted: true), .reported(.missingID, readToWrite: .same, uncertain: false)],
              .noCommand),
         Path(start + [.created, .saveFailed, .calculationReady, .automatic, .selected(.different),
-                      .finished(enacted: true), .reported(.different, readToWrite: .same)], .noCommand)
+                      .finished(enacted: true), .reported(.different, readToWrite: .same, uncertain: false)], .noCommand)
     ]
     for uncertain in [false, true] {
         let reply: HorizonReply = uncertain ? .uncertainDelivery : .error
-        let error: [HorizonEvent] = [.failed(uncertain: uncertain), .reported(.same, readToWrite: .same)]
+        let error: [HorizonEvent] = [.failed(uncertain: uncertain), .reported(.same, readToWrite: .same, uncertain: uncertain)]
         cases.append(Path(plan + [.calling(.basal)] + error, .driverFailed, reply))
         cases.append(Path(plan + [.calling(.bolus)] + error, .driverFailed, .notCalled, reply))
         cases.append(Path(basal + [.calling(.bolus)] + error, .driverFailed, .returned, reply))
@@ -128,12 +128,32 @@ private struct Campaign {
             var foreign = stream
             foreign.insert(HorizonFrame(run: 99, index: i, event: .manual), at: i)
             check("otherRunAtRecord", reduce(foreign) == full)
-            // A well-formed substitution with the original index is outside the fault guarantee.
+            // Corrupt one indication or both, and keep the interval before the report visible.
             if case let .failed(uncertain) = stream[i].event, path.outcome == .driverFailed {
-                var silent = stream
-                silent[i] = HorizonFrame(run: 1, index: i, event: .failed(uncertain: !uncertain))
-                let changed = reduce(silent)
-                check("undetectedPayloadChanges", changed.outcome == .driverFailed
+                let last = count - 1
+                guard case let .reported(mark, relation, repeated) = stream[last].event else {
+                    preconditionFailure("missing report in the intact example")
+                }
+                precondition(uncertain == repeated && i + 1 == last)
+                var exitOnly = stream
+                exitOnly[i] = HorizonFrame(run: 1, index: i, event: .failed(uncertain: !uncertain))
+                let interim = reduce(Array(exitOnly.dropLast()))
+                check("wrongBeforeReport", interim.outcome == .driverFailed
+                    && interim.hasUncertainReply != full.hasUncertainReply)
+                let after = reduce(exitOnly)
+                check("exitMismatch", rejected(after) && after.hasUnverifiedSignal)
+                var reportOnly = stream
+                reportOnly[last] = HorizonFrame(run: 1, index: last,
+                    event: .reported(mark, readToWrite: relation, uncertain: !repeated))
+                let conflict = reduce(reportOnly)
+                check("reportMismatch", rejected(conflict) && conflict.hasUnverifiedSignal)
+                if !uncertain {
+                    check("spuriousUnverifiedReport", conflict.hasUnverifiedSignal)
+                    check("spuriousUnverifiedExit", after.hasUnverifiedSignal)
+                }
+                exitOnly[last] = reportOnly[last]
+                let changed = reduce(exitOnly)
+                check("undetectedJointChanges", changed.outcome == .driverFailed
                     && changed.hasUncertainReply != full.hasUncertainReply)
             }
         }

@@ -1,0 +1,425 @@
+{
+  "campaign": {
+    "conflictingDuplicates": 683,
+    "detectedGaps": 7501,
+    "empty": 20,
+    "emptyAfterRestart": 1,
+    "exactDuplicates": 683,
+    "exitMismatch": 6,
+    "intact": 20,
+    "interleavedReports": 3420,
+    "interruptedRuns": 2220,
+    "missingFinalReport": 20,
+    "openPrefixes": 111,
+    "otherRunAtRecord": 151,
+    "reportMismatch": 6,
+    "spuriousUnverifiedExit": 3,
+    "spuriousUnverifiedReport": 3,
+    "transpositions": 532,
+    "undetectedJointChanges": 6,
+    "wrongBeforeReport": 6
+  },
+  "controls": {
+    "H1": {
+      "both": {
+        "complete": 2,
+        "correct": 12,
+        "emittedPerProgram": 264,
+        "falseNotCalled": 0,
+        "incompleteRuns": 0,
+        "openRuns": 48,
+        "previousUncertainty": {
+          "lost": 8,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "questions": 96,
+        "runs": 48,
+        "uncertainty": {
+          "lost": 8,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 84,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "exit": {
+        "complete": 0,
+        "correct": 0,
+        "emittedPerProgram": 312,
+        "falseNotCalled": 0,
+        "incompleteRuns": 48,
+        "openRuns": 0,
+        "previousUncertainty": {
+          "lost": 8,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "questions": 96,
+        "runs": 48,
+        "uncertainty": {
+          "lost": 0,
+          "right": 0,
+          "unassigned": 8,
+          "wrong": 0
+        },
+        "unknown": 96,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "intact": {
+        "complete": 48,
+        "correct": 96,
+        "emittedPerProgram": 360,
+        "falseNotCalled": 0,
+        "incompleteRuns": 0,
+        "openRuns": 0,
+        "previousUncertainty": {
+          "lost": 0,
+          "right": 8,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "questions": 96,
+        "runs": 48,
+        "uncertainty": {
+          "lost": 0,
+          "right": 8,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "report": {
+        "complete": 48,
+        "correct": 96,
+        "emittedPerProgram": 312,
+        "falseNotCalled": 0,
+        "incompleteRuns": 0,
+        "openRuns": 0,
+        "previousUncertainty": {
+          "lost": 0,
+          "right": 8,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "questions": 96,
+        "runs": 48,
+        "uncertainty": {
+          "lost": 0,
+          "right": 8,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      }
+    },
+    "H5": {
+      "both": {
+        "complete": 16,
+        "correct": 58,
+        "emittedPerProgram": 500,
+        "falseNotCalled": 0,
+        "incompleteRuns": 0,
+        "openRuns": 70,
+        "previousUncertainty": {
+          "lost": 21,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "questions": 140,
+        "runs": 70,
+        "uncertainty": {
+          "lost": 21,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 82,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "exit": {
+        "complete": 0,
+        "correct": 0,
+        "emittedPerProgram": 570,
+        "falseNotCalled": 0,
+        "incompleteRuns": 70,
+        "openRuns": 0,
+        "previousUncertainty": {
+          "lost": 21,
+          "right": 0,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "questions": 140,
+        "runs": 70,
+        "uncertainty": {
+          "lost": 0,
+          "right": 0,
+          "unassigned": 21,
+          "wrong": 0
+        },
+        "unknown": 140,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "intact": {
+        "complete": 70,
+        "correct": 140,
+        "emittedPerProgram": 640,
+        "falseNotCalled": 0,
+        "incompleteRuns": 0,
+        "openRuns": 0,
+        "previousUncertainty": {
+          "lost": 0,
+          "right": 21,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "questions": 140,
+        "runs": 70,
+        "uncertainty": {
+          "lost": 0,
+          "right": 21,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      },
+      "report": {
+        "complete": 70,
+        "correct": 140,
+        "emittedPerProgram": 570,
+        "falseNotCalled": 0,
+        "incompleteRuns": 0,
+        "openRuns": 0,
+        "previousUncertainty": {
+          "lost": 0,
+          "right": 21,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "questions": 140,
+        "runs": 70,
+        "uncertainty": {
+          "lost": 0,
+          "right": 21,
+          "unassigned": 0,
+          "wrong": 0
+        },
+        "unknown": 0,
+        "wrong": 0,
+        "wrongErrorSite": 0,
+        "wrongRuns": 0
+      }
+    }
+  },
+  "executionDifferences": 0,
+  "previous": "dec69115a2184d318ce3b453c4d5ee629f4c6888",
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485",
+  "repeated": {
+    "H1": {
+      "active": 7032,
+      "controls": 48,
+      "counterexamples": [],
+      "groups": {
+        "before": {
+          "complete": 24,
+          "correct": 48,
+          "falseNotCalled": 0,
+          "questions": 48,
+          "runs": 24,
+          "uncertainty": {
+            "lost": 0,
+            "right": 0,
+            "unassigned": 0,
+            "wrong": 0
+          },
+          "unknown": 0,
+          "wrong": 0,
+          "wrongErrorSite": 0,
+          "wrongRuns": 0
+        },
+        "first": {
+          "complete": 0,
+          "correct": 0,
+          "falseNotCalled": 0,
+          "questions": 2336,
+          "runs": 1168,
+          "uncertainty": {
+            "lost": 0,
+            "right": 0,
+            "unassigned": 384,
+            "wrong": 0
+          },
+          "unknown": 2336,
+          "wrong": 0,
+          "wrongErrorSite": 0,
+          "wrongRuns": 0
+        },
+        "intactExit": {
+          "complete": 24,
+          "correct": 48,
+          "falseNotCalled": 0,
+          "questions": 2336,
+          "runs": 1168,
+          "uncertainty": {
+            "lost": 0,
+            "right": 8,
+            "unassigned": 376,
+            "wrong": 0
+          },
+          "unknown": 2288,
+          "wrong": 0,
+          "wrongErrorSite": 0,
+          "wrongRuns": 0
+        },
+        "last": {
+          "complete": 0,
+          "correct": 0,
+          "falseNotCalled": 0,
+          "questions": 2336,
+          "runs": 1168,
+          "uncertainty": {
+            "lost": 0,
+            "right": 0,
+            "unassigned": 384,
+            "wrong": 0
+          },
+          "unknown": 2336,
+          "wrong": 0,
+          "wrongErrorSite": 0,
+          "wrongRuns": 0
+        },
+        "selection": {
+          "complete": 0,
+          "correct": 0,
+          "falseNotCalled": 0,
+          "questions": 2336,
+          "runs": 1168,
+          "uncertainty": {
+            "lost": 0,
+            "right": 0,
+            "unassigned": 384,
+            "wrong": 0
+          },
+          "unknown": 2336,
+          "wrong": 0,
+          "wrongErrorSite": 0,
+          "wrongRuns": 0
+        },
+        "selection+first": {
+          "complete": 0,
+          "correct": 0,
+          "falseNotCalled": 0,
+          "questions": 2336,
+          "runs": 1168,
+          "uncertainty": {
+            "lost": 0,
+            "right": 0,
+            "unassigned": 384,
+            "wrong": 0
+          },
+          "unknown": 2336,
+          "wrong": 0,
+          "wrongErrorSite": 0,
+          "wrongRuns": 0
+        },
+        "selection+last": {
+          "complete": 0,
+          "correct": 0,
+          "falseNotCalled": 0,
+          "questions": 2336,
+          "runs": 1168,
+          "uncertainty": {
+            "lost": 0,
+            "right": 0,
+            "unassigned": 384,
+            "wrong": 0
+          },
+          "unknown": 2336,
+          "wrong": 0,
+          "wrongErrorSite": 0,
+          "wrongRuns": 0
+        }
+      }
+    },
+    "H5": {
+      "active": 206,
+      "controls": 70,
+      "counterexamples": [],
+      "groups": {
+        "complete": {
+          "complete": 70,
+          "correct": 140,
+          "falseNotCalled": 0,
+          "questions": 140,
+          "runs": 70,
+          "uncertainty": {
+            "lost": 0,
+            "right": 21,
+            "unassigned": 0,
+            "wrong": 0
+          },
+          "unknown": 0,
+          "wrong": 0,
+          "wrongErrorSite": 0,
+          "wrongRuns": 0
+        },
+        "first": {
+          "complete": 0,
+          "correct": 0,
+          "falseNotCalled": 0,
+          "questions": 136,
+          "runs": 68,
+          "uncertainty": {
+            "lost": 0,
+            "right": 0,
+            "unassigned": 21,
+            "wrong": 0
+          },
+          "unknown": 136,
+          "wrong": 0,
+          "wrongErrorSite": 0,
+          "wrongRuns": 0
+        },
+        "selection": {
+          "complete": 0,
+          "correct": 0,
+          "falseNotCalled": 0,
+          "questions": 136,
+          "runs": 68,
+          "uncertainty": {
+            "lost": 0,
+            "right": 0,
+            "unassigned": 21,
+            "wrong": 0
+          },
+          "unknown": 136,
+          "wrong": 0,
+          "wrongErrorSite": 0,
+          "wrongRuns": 0
+        }
+      }
+    }
+  }
+}

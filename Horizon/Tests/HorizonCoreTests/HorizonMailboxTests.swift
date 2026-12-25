@@ -38,7 +38,7 @@ struct HorizonMailboxTests {
             for id in 1 ... runs {
                 tasks.addTask {
                     let result: HorizonMark = id.isMultiple(of: 2) ? .noRow : .noCreation
-                    return mailbox.offer(HorizonFrame(run: id, index: 2, event: .reported(result, readToWrite: .notRead)))
+                    return mailbox.offer(HorizonFrame(run: id, index: 2, event: .reported(result, readToWrite: .notRead, uncertain: false)))
                 }
             }
             for source: HorizonSignal.Source in [.driverError, .deviceStatus] {
@@ -62,7 +62,7 @@ struct HorizonMailboxTests {
         let events: [HorizonEvent] = [
             .began(t0), .created, .calculationReady, .automatic, .selected(.same),
             .calling(.basal), .returned(.basal), .calling(.bolus), .failed(uncertain: true),
-            .reported(.different, readToWrite: .different)
+            .reported(.different, readToWrite: .different, uncertain: true)
         ]
         let stream = events.enumerated().map { HorizonFrame(run: 1, index: $0.offset, event: $0.element) }
         for start in stream.indices {

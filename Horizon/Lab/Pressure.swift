@@ -66,7 +66,7 @@ private struct Trial {
     mutating func report() {
         if let (observer, run, index) = previous {
             let link: HorizonLink = run.isMultiple(of: 3) ? .different : .same
-            let event: HorizonEvent = .reported(.same, readToWrite: link)
+            let event: HorizonEvent = .reported(.same, readToWrite: link, uncertain: run.isMultiple(of: 8))
             observer.note(event)
             frame(run, index, event)
             previous = nil

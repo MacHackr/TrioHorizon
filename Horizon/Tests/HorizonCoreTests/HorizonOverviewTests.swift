@@ -13,27 +13,27 @@ private enum Sample: CaseIterable {
         let first = plan + [.calling(.basal), .returned(.basal)]
         let second: [HorizonEvent] = [.calling(.bolus), .returned(.bolus)]
         let finish: HorizonEvent = .finished(enacted: true)
-        let success: [HorizonEvent] = [finish, .reported(.same, readToWrite: .same)]
-        let mark: HorizonEvent = .reported(.same, readToWrite: .notRead)
+        let success: [HorizonEvent] = [finish, .reported(.same, readToWrite: .same, uncertain: false)]
+        let mark: HorizonEvent = .reported(.same, readToWrite: .notRead, uncertain: false)
         switch self {
-        case .open: return ready + [.finished(enacted: false), .reported(.notObserved, readToWrite: .notRead)]
+        case .open: return ready + [.finished(enacted: false), .reported(.notObserved, readToWrite: .notRead, uncertain: false)]
         case .idle: return plan + success
         case .basal: return first + success
         case .bolus: return plan + second + success
         case .both: return first + second + success
         case .error, .uncertain:
-            return first + [.calling(.bolus), .failed(uncertain: self == .uncertain), .reported(.same, readToWrite: .same)]
+            return first + [.calling(.bolus), .failed(uncertain: self == .uncertain), .reported(.same, readToWrite: .same, uncertain: self == .uncertain)]
         case .waiting: return first + [.calling(.bolus)]
         case .paused: return automatic + [.suspended, .finished(enacted: false), mark]
         case .manual: return automatic + [.manual, .failed(uncertain: false), mark]
         case .broken: return plan + [.returned(.basal)]
         case .unsaved:
             return [.created, .saveFailed, .calculationReady, .automatic, .selected(.different),
-                    finish, .reported(.different, readToWrite: .same)]
-        case .copied: return plan + [finish, .reported(.same, readToWrite: .different)]
-        case .late: return plan + [finish, .reported(.different, readToWrite: .different)]
+                    finish, .reported(.different, readToWrite: .same, uncertain: false)]
+        case .copied: return plan + [finish, .reported(.same, readToWrite: .different, uncertain: false)]
+        case .late: return plan + [finish, .reported(.different, readToWrite: .different, uncertain: false)]
         case .reportPending: return plan + [finish]
-        case .reportFailed: return plan + [finish, .reported(.failed, readToWrite: .notRead)]
+        case .reportFailed: return plan + [finish, .reported(.failed, readToWrite: .notRead, uncertain: false)]
         }
     }
 }
@@ -166,7 +166,7 @@ struct HorizonTextTests {
                 let events: [HorizonEvent] = [
                     .began(Date()), .created, .calculationReady, .automatic, .selected(matched ? .same : .different),
                     .calling(basal ? .basal : .bolus), .failed(uncertain: true),
-                    .reported(matched ? .same : .different, readToWrite: .same)
+                    .reported(matched ? .same : .different, readToWrite: .same, uncertain: true)
                 ]
                 var item = HorizonRecord(id: 1)
                 for (index, event) in events.enumerated() {
@@ -187,7 +187,7 @@ struct HorizonTextTests {
     @Test func genericErrorCanCoincideWithAlertAndMatchingProblem() throws {
         let events: [HorizonEvent] = [
             .began(Date()), .created, .calculationReady, .automatic, .selected(.different),
-            .calling(.basal), .failed(uncertain: false), .reported(.different, readToWrite: .same)
+            .calling(.basal), .failed(uncertain: false), .reported(.different, readToWrite: .same, uncertain: false)
         ]
         var item = HorizonRecord(id: 1)
         for (index, event) in events.enumerated() {
@@ -210,7 +210,7 @@ struct HorizonContextTests {
             let path: [HorizonEvent] = [
                 .began(t0), .created, .calculationReady, .automatic, .selected(.same),
                 .calling(.basal), .returned(.basal), .calling(.bolus), .failed(uncertain: explicit),
-                .reported(.same, readToWrite: .same)
+                .reported(.same, readToWrite: .same, uncertain: explicit)
             ]
             var flagged = 0
             var invalid = 0
@@ -220,7 +220,7 @@ struct HorizonContextTests {
                     item.receive(.init(run: 1, index: i, event: path[i]))
                 }
                 let hasGap = mask & (mask + 1) != 0
-                let received = explicit && mask & (1 << 8) != 0
+                let received = explicit && mask & ((1 << 8) | (1 << 9)) != 0
                 #expect(item.hasUnverifiedSignal == (hasGap && received))
                 #expect(item.hasUncertainReply == (!hasGap && received))
                 if hasGap {
@@ -234,7 +234,7 @@ struct HorizonContextTests {
                 if item.hasUnverifiedSignal { flagged += 1 }
             }
             #expect(invalid == 1013)
-            #expect(flagged == (explicit ? 510 : 0))
+            #expect(flagged == (explicit ? 766 : 0))
         }
     }
 

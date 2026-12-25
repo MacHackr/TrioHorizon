@@ -55,6 +55,7 @@ Gezählt sind eindeutige richtige Antworten. In diesen Vergleichen blieben die �
 | [H13 · Benachrichtigungsplanung](Results/H13.md) | Zwei verschiedene Fehler können dieselbe Alarmkennung tragen. In 36 von 160 gezielt konstruierten Paaren gab es für die zweite Anforderung keinen neuen Planungsaufruf. Weder Zustellung noch Wahrnehmung geprüft. |
 | [H14 · Überspringen belegen](Results/H14.md) | Im selben H1-Versuch mit 90 verdeckten Aufrufen zog die nächste Fassung alle 180 Antworten zurück. Kein falscher Ausschluss in dieser Gruppe. Eine erfundene Negativmeldung kann weiterhin täuschen. |
 | [H15 · Abschluss](Results/H15.md) | Ein gemeinsam mit der Gültigkeit übermittelter Abschluss verhindert im Versuch falsche Antworten. Bei seinem Entzug geht auch die Ungewissheit verloren. |
+| [H16 · Hinweis erhalten](Results/H16.md) | Bei fehlendem Abschluss und intakter Nachbearbeitung blieben in einer H1-Störgruppe 384 von 384 Hinweisen ohne Zuordnung erhalten. Bei Verlust beider Nachrichten fehlen die Hinweise. |
 
 Die Messreihen überschneiden sich. Fallzahlen nicht addieren und keine Häufigkeiten im Alltag ableiten. Die Berichte verlinken Daten und Programme. Ältere negative Befunde bleiben in der Entwicklungshistorie nachvollziehbar.
 

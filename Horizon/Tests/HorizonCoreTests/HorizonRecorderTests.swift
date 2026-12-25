@@ -364,6 +364,70 @@ struct HorizonRecorderTests {
 
 @Suite("Finalization scope")
 struct HorizonFinalizationTests {
+    @Test func aLateIndicationRemainsInTheCorrectRun() async {
+        struct Failure: Error {}
+        let spy = FrameSpy()
+        let recorder = HorizonRecorder { spy.append($0) }
+        let first = recorder.begin(at: Date())
+        let id = UUID()
+        do {
+            _ = try await first.observe(classify: { _ in .uncertainDelivery }) {
+                first.created(id)
+                first.note(.calculationReady)
+                first.note(.automatic)
+                first.selected(id, objectID: 1)
+                first.note(.calling(.basal))
+                first.recordFailure(.basal)
+                first.recordBranches(.init(basal: true, bolus: nil))
+                throw Failure()
+            }
+        } catch { #expect(error is Failure) }
+        await first.observeReport {
+            let second = recorder.begin(at: Date())
+            _ = await second.observe(classify: { _ in .other }) {
+                second.created(UUID())
+                second.note(.calculationReady)
+                return false
+            }
+            await second.observeReport {}
+            first.saved(id, objectID: 1)
+        }
+        #expect(spy.frames.count == 13)
+        #expect(spy.frames.last?.event == .reported(.same, readToWrite: .same, uncertain: true))
+        var journal = HorizonJournal()
+        for frame in spy.frames where frame.event != .failed(uncertain: true) { journal.receive(frame) }
+        #expect(journal.records.map(\.id) == [2, 1])
+        #expect(journal.records.map(\.hasUnverifiedSignal) == [false, true])
+        #expect(journal.records[0].outcome == .calculationOnly)
+        #expect(journal.records[1].outcome == .incomplete)
+        #expect(journal.records[1].basal == .unknown)
+        #expect(HorizonOverview(journal).earlierNotice == .unverifiedSignal)
+    }
+
+    @Test func anUnobservedOrContradictoryExitCannotGainAnAttribution() {
+        let prefix: [HorizonEvent] = [
+            .began(Date()), .created, .calculationReady, .automatic, .selected(.same), .calling(.basal)
+        ]
+        for exit in [HorizonEvent.failed(uncertain: true), .failed(uncertain: false), nil] {
+            for repeated in [false, true] {
+                let report = HorizonEvent.reported(.same, readToWrite: .same, uncertain: repeated)
+                let sequence = prefix + [exit, report].compactMap { $0 }
+                var record = HorizonRecord(id: 1)
+                for (i, event) in sequence.enumerated() {
+                    record.receive(.init(run: 1, index: i, event: event))
+                }
+                if exit == .failed(uncertain: repeated) {
+                    #expect(record.outcome == .driverFailed)
+                    #expect(record.hasUncertainReply == repeated)
+                } else {
+                    #expect(record.basal == .unknown && record.bolus == .unknown)
+                    #expect(record.outcome == .incomplete)
+                    #expect(record.hasUnverifiedSignal == (repeated || exit == .failed(uncertain: true)))
+                }
+            }
+        }
+    }
+
     @Test func rowReferencesDoNotEnterFramesOrOutliveFinalization() async {
         let spy = FrameSpy()
         let recorder = HorizonRecorder { spy.append($0) }
@@ -387,7 +451,7 @@ struct HorizonFinalizationTests {
         }
         #expect(retained == nil)
         #expect(HorizonRun.reporting == nil)
-        #expect(spy.frames.last?.event == .reported(.same, readToWrite: .different))
+        #expect(spy.frames.last?.event == .reported(.same, readToWrite: .different, uncertain: false))
         #expect(!String(reflecting: spy.frames).contains(id.uuidString))
     }
 
@@ -414,7 +478,7 @@ struct HorizonFinalizationTests {
         }
         #expect(spy.frames.suffix(2).map(\.run) == [2, 1])
         #expect(spy.frames.suffix(2).map(\.event) == [
-            .reported(.notObserved, readToWrite: .notRead), .reported(.different, readToWrite: .different)
+            .reported(.notObserved, readToWrite: .notRead, uncertain: false), .reported(.different, readToWrite: .different, uncertain: false)
         ])
     }
 }

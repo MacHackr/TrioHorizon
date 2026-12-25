@@ -99,3 +99,11 @@ Eine nicht eingegangene positive Aufrufmeldung ist kein eigenständiger Nachweis
 Der Swift-Parser erlaubt keine isoliert bedingte Einfügung eines `else`-Teils. Zwei im Quelltext sichtbare Fassungen des kurzen Abschnitts sind nur mit der zusätzlichen [automatischen Prüfung gegen den Release](../Lab/branch_source.py) vertretbar. Sie lässt im aktiven Zweig ausschließlich die Beobachtungseinfügungen und im deaktivierten Zweig keine Abweichung zu. Die vorherige Prüfung der ganzen deaktivierten Datei bleibt bestehen. Vor einem Wechsel der Referenz müssen beide Zweige überprüft werden. Diese Pflegekosten gehören zur weiteren Bewertung des Prototyps.
 
 Ein widersprüchlicher Lauf liefert vorerst keine Zuordnung. Das opfert auch einzelne korrekte Antworten. Eine schrittweise Auskunft trotz beschädigter Spur müsste ihre Voraussetzungen und möglichen Fehlinterpretationen separat prüfen. Die Anzeige behält „Kein Aufruf erfasst“ bei. Eine absichtlich falsche Negativmeldung oder ein Fehler in der Abschlussprüfung selbst liegt außerhalb des Auslassungsmodells.
+
+## 14 · Eine vollständige Schlussmeldung und ein wiederholtes Merkmal
+
+[H15](../Results/H15.md) zeigt zwei Grenzen der ersten Zweigprüfung. Die Zuverlässigkeit muss Teil der Abschlussmeldung selbst sein. Ein beobachteter Pumpenfehler ohne beobachtete Auswahl ist außerdem Grund zur Enthaltung. Die Typprüfung darf einen Fehler allein keiner Aufrufstelle zuordnen.
+
+Bei Verlust des einzigen Abschlusses verschwinden auch darin enthaltene Hinweise. [H16](../Results/H16.md) übermittelt daher die Angabe zur ausdrücklichen Ungewissheit ein zweites Mal in der schon vorhandenen Nachricht über die spätere Zeilenprüfung. Der Empfänger verwendet sie ausschließlich zur Gegenprüfung oder zum Erhalten eines unbestätigten Hinweises. Keine Wiederholung von Fehlertext, Aufrufart oder Aufrufargumenten. Die ursprüngliche Alarmierung bleibt getrennt.
+
+Die Änderung schützt weder vor einem gemeinsamen Verlust noch vor einer gemeinsam falschen Angabe. Ein Konflikt kann einen unbegründeten Hinweis hinterlassen. Die Zeit bis zur späteren Überprüfung und die Wirkung solcher Hinweise sind vor einer weitergehenden Nutzung zu untersuchen. Für eine Alternative, die mit jeder Zuordnung bis zum späteren Bericht wartet, müssten auch das Ausbleiben dieses Berichts und der Preis einer verspäteten Information bewertet werden.

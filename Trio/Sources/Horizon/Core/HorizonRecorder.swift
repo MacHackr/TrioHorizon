@@ -56,7 +56,9 @@ final class HorizonRun: @unchecked Sendable {
     // App callers pass immutable NSManagedObjectID values, never managed objects or contexts.
     private var readID: AnyHashable?
     private var sawSelection = false
-    private var reportEvent: HorizonEvent = .reported(.notObserved, readToWrite: .notRead)
+    private var reportMark: HorizonMark = .notObserved
+    private var reportLink: HorizonLink = .notRead
+    private var explicitUncertainty = false
 
     fileprivate init(number: UInt64, enqueue: @escaping HorizonRecorder.Sink) {
         self.number = number
@@ -97,6 +99,8 @@ final class HorizonRun: @unchecked Sendable {
 
     private func finish(_ terminal: HorizonEvent, failure: HorizonFailure? = nil) {
         let agrees = lock.withLock {
+            // Repeat this bit in the existing report, even when the ordinary exit is invalid.
+            explicitUncertainty = failure == .uncertainDelivery
             if let failure, failure != .other, !sawSelection { return false }
             if case .failed = terminal, sawSelection {
                 let last: HorizonCommand? = observed.bolus ? .bolus : (observed.basal ? .basal : nil)
@@ -127,7 +131,7 @@ final class HorizonRun: @unchecked Sendable {
         let event = lock.withLock {
             createdID = nil
             readID = nil
-            return reportEvent
+            return HorizonEvent.reported(reportMark, readToWrite: reportLink, uncertain: explicitUncertainty)
         }
         note(event)
     }
@@ -165,7 +169,10 @@ final class HorizonRun: @unchecked Sendable {
     }
 
     func report(_ mark: HorizonMark, readToWrite: HorizonLink = .notRead) {
-        lock.withLock { reportEvent = .reported(mark, readToWrite: readToWrite) }
+        lock.withLock {
+            reportMark = mark
+            reportLink = readToWrite
+        }
     }
 
     func note(_ event: HorizonEvent) {

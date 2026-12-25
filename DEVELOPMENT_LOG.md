@@ -368,3 +368,9 @@ Der [einteilige Abschluss](Horizon/Results/H15.md) enthält das Ergebnis der Pr�
 ## 2026-12-25 · Gegenproben vor dem zweiten Hinweis erhalten
 
 Die Prüfungen von H3b und H15 verwenden für den letzten Stand ohne wiederholten Hinweis die Fassung `dec69115a`. Die frühere Empfängerprüfung und alle 7.032 bzw. 206 H15-Fälle pro Beobachter waren damit erneut erfolgreich und ergaben unveränderte Messdateien. Die H16-Version mit geänderter Nachbearbeitung wird separat geprüft. Der historische Vergleich bleibt dadurch auch bei geänderter Form der Ereignisse ausführbar.
+
+## 2026-12-25 · H16 · Bestehenden Bericht um einen Wahrheitswert ergänzen
+
+[Messung](Horizon/Results/H16.md) und [technische Entscheidung](Horizon/Research/DECISIONS.md). Ein zusätzlicher Wahrheitswert in der vorhandenen Nachbearbeitung erhält bei fehlendem Abschluss einen unbestätigten Hinweis. Keine nachträgliche Aufrufzuordnung. In der H15-Gruppe mit Entzug des ersten Abschlussbeitrags gingen 0 statt 384 ungewisse Hinweise verloren. Keine andere Aufrufantwort in den 7.032 und 206 Wiederholungen. Bei 48 bzw. 70 zusätzlichen Grundfällen mit jeweils vier Bedingungen blieben Programmablauf und Zahl der Ereignisse gleich. Fehlten beide Beiträge, gingen alle 8 bzw. 21 Hinweise verloren.
+
+Sechs einzeln vertauschte Fehlerangaben wurden erst mit Eintreffen des zweiten Beitrags erkannt. Bei drei ursprünglich allgemeinen Fehlern blieb jeweils ein unbegründeter unbestätigter Hinweis. Sechs gemeinsame Verfälschungen blieben unerkannt. H3b-Kontrollen erneut geprüft. 48 optimierte Swift-Tests, 18 Chromium-Tests, Demo- und Betrachterabgleich, die weiteren Gruppen der Schnellprüfung und lokale Verweise erfolgreich. Keine Apple-SDK-Prüfung. Die vollständige Wiederholung aller Laborversuche läuft. Die Darstellung der letzten drei Versuche folgt.

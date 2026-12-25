@@ -17,7 +17,7 @@ python3 Horizon/verify.py
 python3 Horizon/verify.py --release --web --links
 ```
 
-- `--quick` prüft die Trennung von App und Forschungscode, den Swift-Kern, die Aufgabenzuordnung und den Webexport einschließlich der 48 Vergleichsfälle. Der vollständige Lauf prüft zusätzlich die Release-Szenarien, die Charakterisierung und H1 bis H15. Die Zeitwerte in H7 werden aus den hinterlegten Blöcken nachgerechnet.
+- `--quick` prüft die Trennung von App und Forschungscode, den Swift-Kern, die Aufgabenzuordnung und den Webexport einschließlich der 48 Vergleichsfälle. Der vollständige Lauf prüft zusätzlich die Release-Szenarien, die Charakterisierung und H1 bis H16. Die Zeitwerte in H7 werden aus den hinterlegten Blöcken nachgerechnet.
 - `--release` aktiviert die Optimierung für die Swift-Pakettests. `--web` ergänzt die [Browsertests](../Site/README.md). Die Prüfung für das Apple-SDK ist bei fehlendem Xcode ausdrücklich als übersprungen markiert. Details stehen in `build/horizon/verify/`.
 - `--links` prüft die statischen Verweise und Codezitate offline. Dazu werden zusätzlich die fünf in der [Treiberanalyse](../Research/DRIVERS.md) zitierten Pumpen-Submodule benötigt.
 - `--reference` startet zusätzlich die **beiden ursprünglichen Testsuiten**. Der [separate Läufer](legacy.py) entpackt hierzu die benötigten Pfade aus dem exakt fixierten Git-Objekt mit `git archive` und `tar` in ein temporäres Verzeichnis unter `build/horizon/`. Er setzt die Testoptionen aus dem [Referenzprotokoll](../../DEVELOPMENT_LOG.md#referenztests-unter-linux), deaktiviert die Aufzeichnung neuer Referenzwerte und stellt unter Linux den lokalen Kompatibilitätsadapter bereit. Ein fehlgeschlagener Test bleibt ein Fehler mit Exitcode 1, auch bei den vier bekannten Abweichungen. Die Zusammenfassung liegt in `build/horizon/reference-status.json`.
@@ -211,3 +211,11 @@ python3 Horizon/Lab/terminal.py
 ```
 
 [H15](../Results/H15.md) prüft zuerst den [vorherigen Stand](../Results/H15-before.json) anhand des archivierten Beobachters `10377ccf25328b4fc1cc4f953fefca9afaa0748f`. Danach werden die gleichen Entnahmen an der Auswahl und der ersten oder letzten Abschlussmeldung mit dem einteiligen Abschluss ausgeführt. Die Entnahmen liegen vor der Erzeugung einer Nummer. Der erste und letzte Teil bezeichnen bei einem einzigen Ereignis dieselbe Stelle. `--before-only` wiederholt nur die ursprünglichen Gegenbeispiele.
+
+## H16 · Ungewissheit in der Nachbearbeitung
+
+```bash
+python3 Horizon/Lab/redundancy.py
+```
+
+[H16](../Results/H16.md) prüft H15 am aktuellen Beobachter, anschließend beide Nachrichten einzeln und gemeinsam sowie die Ersetzungen aus H3b. Die früheren Ergebnisse H3b und H15 bleiben auf `dec69115a2184d318ce3b453c4d5ee629f4c6888` nachprüfbar. Die erweiterten Wiederholungen und die zusätzlichen Eingriffe liegen in [H16.json](../Results/H16.json). Die Sichtbarkeit beim Empfänger wird an den Ereignissen geprüft. Weder ein Bildschirm noch eine Zeitdauer bis zur Darstellung werden gemessen.

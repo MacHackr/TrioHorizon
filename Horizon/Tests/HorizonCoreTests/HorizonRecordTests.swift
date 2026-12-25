@@ -163,7 +163,7 @@ struct HorizonJournalTests {
 struct HorizonReportTests {
     @Test func delayedReportAppearsOnItsOriginalRecordOnly() {
         var journal = HorizonJournal()
-        let late = frames(both + [.reported(.different, readToWrite: .different)]).last!
+        let late = frames(both + [.reported(.different, readToWrite: .different, uncertain: false)]).last!
         for item in frames(both) + frames(both, run: 2) { journal.receive(item) }
         #expect(journal.records.map(\.mark) == [.pending, .pending])
         journal.receive(late)
@@ -182,24 +182,24 @@ struct HorizonReportTests {
     }
 
     @Test func copiedUUIDCannotHideRowSwitch() {
-        let copy = record(both + [.reported(.same, readToWrite: .different)])
+        let copy = record(both + [.reported(.same, readToWrite: .different, uncertain: false)])
         #expect(copy.outcome == .returned && copy.hasReportProblem)
         #expect(!copy.hasLinkProblem)
-        let absent = record(begin + [.failed(uncertain: false), .reported(.noCreation, readToWrite: .notRead)])
+        let absent = record(begin + [.failed(uncertain: false), .reported(.noCreation, readToWrite: .notRead, uncertain: false)])
         #expect(absent.outcome == .calculationFailed && absent.hasReportProblem)
         #expect(absent.mark == .noCreation)
     }
 
     @Test func impossibleReportsAreRejected() {
-        let early = HorizonEvent.reported(.same, readToWrite: .same)
+        let early = HorizonEvent.reported(.same, readToWrite: .same, uncertain: false)
         let sequences: [[HorizonEvent]] = [
             ready + [early],
             both + [early, early],
-            both + [.reported(.pending, readToWrite: .notRead)],
-            both + [.reported(.same, readToWrite: .notRead)],
-            both + [.reported(.noCreation, readToWrite: .same)],
-            both + [.reported(.failed, readToWrite: .different)],
-            begin + [.failed(uncertain: false), .reported(.same, readToWrite: .notRead)]
+            both + [.reported(.pending, readToWrite: .notRead, uncertain: false)],
+            both + [.reported(.same, readToWrite: .notRead, uncertain: false)],
+            both + [.reported(.noCreation, readToWrite: .same, uncertain: false)],
+            both + [.reported(.failed, readToWrite: .different, uncertain: false)],
+            begin + [.failed(uncertain: false), .reported(.same, readToWrite: .notRead, uncertain: false)]
         ]
         for sequence in sequences {
             let item = record(sequence)

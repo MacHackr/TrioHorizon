@@ -157,6 +157,7 @@ class Pages(unittest.TestCase):
             self.assertEqual(p.locator("#pending-count").inner_text(), f"Früher 512 · jetzt {waiting}")
         p.locator("#warten summary").click()
         p.locator('#warten a[href*="pending"]').click()
+        p.wait_for_url(self.base + "index.html?fall=pending#demo", wait_until="load")
         self.assertEqual(p.locator("#other-case").input_value(), "pending")
         self.assertIn("Antwort offen", p.locator("#bolus strong").inner_text())
 

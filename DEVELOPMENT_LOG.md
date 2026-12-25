@@ -174,3 +174,7 @@ Hinweis bei allgemeinem Aufruffehler im Simulatorentwurf und der Webdemo. [Daten
 ## 2026-12-25 · Release-Abgrenzung und Vergleich der Originalpakete
 
 [Quellen- und Schalterprüfung](Horizon/Lab/guards.py) mit unnormalisierten Bytes, zwei negativen Kontrolltests, sechs isolierten Compilerfällen und Syntaxprüfung. Alles einschließlich H1 bestanden. Im aktuellen Checkout die beiden ursprünglichen Paketbefehle mit allen Testoptionen erneut ausgeführt. GlucoseSmoothing 28/28. AlgorithmPackage 233/234 mit vier Abweichungen desselben parametrisierten Tests. Bei allen vier JSON-Vergleichen nur die bekannten Felder `rate` und `reason` mit identischem Zahlenwechsel wie am 23. Dezember. Neu erzeugte Diagnoseausgaben nach `build/horizon/` verschoben. Keine Referenzwerte geändert. Apple-SDK und Vollbuild weiterhin offen.
+
+## 2026-12-25 · Gemeinsamer Prüfbefehl und isolierte Originaltests
+
+[Prüfbefehl](Horizon/verify.py) mit Kurzmodus, optimierten Swift-Tests, optionaler Browserprüfung und isoliertem Export der Originaltests. Der erste Kurzlauf zeigte ein Rennen im Browsertest beim Seitenwechsel. Auf Zieladresse und Ladeereignis synchronisiert. `python3 Horizon/verify.py --release --web` anschließend mit 18 bestandenen Schritten, darunter H1 bis H8 und elf Browserprüfungen, Apple-SDK übersprungen. [Originaltests im lokalen Release-Export](Horizon/Lab/legacy.py) separat ausgeführt. Exitcodes 0 und 1 mit denselben vier Felddifferenzen bei 28 und 234 Tests. Keine erzeugten Ausgaben in den Referenzverzeichnissen.

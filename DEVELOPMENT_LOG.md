@@ -268,3 +268,7 @@ Der vollständige optimierte Lauf mit Webtests nach der letzten Textänderung en
 Der erweiterte gemeinsame Verlust verdeckt in 90 bzw. 452 Varianten mindestens einen ganzen Aufruf. Bei zwei bzw. acht Varianten schreibt H10 eine Ungewissheit dem falschen Schritt zu. Der weitere Ansatz W vermeidet im Modell falsche Aussagen, enthält sich aber auch bei 36 von 48 bzw. 78 von 136 eigentlich vollständig beobachteten Antworten. Das engere Modell E versagt bei zusätzlichen Fehlerquellen. Beide bleiben Laborvarianten. Nächste Frage ist ein positiver Beleg direkt am Fehlerrückruf.
 
 Die separat aus dem unveränderten Release exportierten Tests meldeten erneut 28 bestandene Glättungstests und vier Probleme in einem parametrisierten Test unter 234 Tests des Algorithmuspakets. Gleiche Szenarien und Felder wie zu Beginn, Exitcode 1 unverändert.
+
+## 2026-12-25 · H12 · Beleg im Fehlerrückruf vorab planen
+
+H11 im zweiten vollständigen Durchlauf mit der überarbeiteten Benennung des Zählers unverändert reproduziert. [Plan für H12](Horizon/Research/FAILURE_SITE.md) erfasst nur den Typ des Aufrufs beim Fehlerrückruf. Vor der Implementierung festgelegt, dass auch ein Ausfall dieses Belegs und eine inhaltlich falsche Meldung zu prüfen sind. Kritische Grenze bleibt eine falsche Fehlerzuordnung unter reinen Auslassungen.

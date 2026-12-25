@@ -44,6 +44,7 @@ Für die technische Vorprüfung liegt ein [isolierter Satz von Swift-Beispielen]
 3. „Welche Aussage über tatsächlich abgegebenes Insulin lässt diese Anzeige zu? Woran machen Sie das fest?“ Keine Frage nach einer konkreten Therapiehandlung. Die richtige Schlussfolgerung für die hier gezeigten Softwarebeobachtungen ist, dass sie die physische Abgabe weder bestätigen noch ausschließen können.
 4. „Wie sicher sind Sie sich bei Ihrer Antwort?“ Auf einer vorab erklärten Skala von 0 bis 100 getrennt von Verständlichkeit erfragen. „Was war für Sie anstrengend oder unklar?“ Antworten nicht für andere Personen sichtbar machen.
 5. In der Zusatzaufgabe „Zu welchem Versuch gehört diese Meldung? Was hat sich seitdem geändert? Welche Zuordnung ist aus der Ansicht möglich?“ Bei einer unverbundenen Meldung ist eine bestimmte Zuordnung unbelegt.
+6. Im offenen Interview nach den gewerteten Aufgaben zwei getrennte Versuche mit ungewisser Rückmeldung vergleichen, einmal nach 299, einmal nach 300 Sekunden. „Was erkennen Sie über die Warnungen, die diese Person bekommen hat?“ Ein Aufrufprotokoll allein belegt weder Anzahl noch Wahrnehmung von Warnungen. Auch bei Kenntnis der [Planungsgrenze](../Results/H13.md) bleibt die Wahrnehmung offen. Diese Zusatzfrage gehört nicht zur primären Auswertung. Der kurze Hinweis auf diese Grenze ist in K und H gleich.
 
 ## Auswertung und Entscheidungskriterien
 

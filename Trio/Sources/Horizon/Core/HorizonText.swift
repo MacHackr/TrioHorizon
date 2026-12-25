@@ -130,10 +130,20 @@ enum HorizonText: CaseIterable, Sendable {
         } else {
             matching = nil
         }
-        let scope = item.basal == .error || item.bolus == .error ? text(
-            "Trio kann bei diesem Fehler auch vor ungewisser Abgabe warnen. Das Protokoll erfasst keine Alarme.",
-            "Trio may also warn of uncertain delivery for this error. This record does not show alerts."
-        ) : nil
+        let scope: String?
+        if item.hasUncertainReply {
+            scope = text(
+                "Ob eine Warnung ankam, ist hier nicht erfasst.",
+                "This record cannot tell whether an alert reached you."
+            )
+        } else if item.basal == .error || item.bolus == .error {
+            scope = text(
+                "Trio kann bei diesem Fehler auch vor ungewisser Abgabe warnen. Das Protokoll erfasst keine Alarme.",
+                "Trio may also warn of uncertain delivery for this error. This record does not show alerts."
+            )
+        } else {
+            scope = nil
+        }
         let notices = [matching, scope].compactMap { $0 }
         return HorizonSummary(
             headline: headline(item), basal: reply(item.basal), bolus: reply(item.bolus),

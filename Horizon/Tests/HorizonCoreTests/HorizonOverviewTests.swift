@@ -137,7 +137,8 @@ struct HorizonTextTests {
                 let summary = copy.summary(row)
                 #expect(summary.basal == copy.reply(row.basal))
                 #expect(summary.bolus == copy.reply(row.bolus))
-                #expect((summary.caveat != nil) == (row.hasLinkProblem || row.hasReportProblem || condition == .error))
+                let expected = row.hasLinkProblem || row.hasReportProblem || condition == .error || condition == .uncertain
+                #expect((summary.caveat != nil) == expected)
                 #expect(!summary.headline.isEmpty && !summary.details.isEmpty)
             }
         }
@@ -157,6 +158,30 @@ struct HorizonTextTests {
         #expect(en.boundary.contains("cannot confirm or rule out insulin delivery"))
         let mismatch = de.summary(history([.copied]).records[0])
         #expect(mismatch.caveat != nil && mismatch.details.last?.contains("verschiedene Zeilen") == true)
+    }
+
+    @Test func warningReceiptIsOutsideBothUncertainCallResults() throws {
+        for basal in [false, true] {
+            for matched in [false, true] {
+                let events: [HorizonEvent] = [
+                    .began(Date()), .created, .calculationReady, .automatic, .selected(matched ? .same : .different),
+                    .calling(basal ? .basal : .bolus), .failed(uncertain: true),
+                    .reported(matched ? .same : .different, readToWrite: .same)
+                ]
+                var item = HorizonRecord(id: 1)
+                for (index, event) in events.enumerated() {
+                    item.receive(.init(run: 1, index: index, event: event))
+                }
+                let message = try #require(HorizonText.german.summary(item).caveat)
+                let english = try #require(HorizonText.english.summary(item).caveat)
+                #expect(message.contains("Ob eine Warnung ankam, ist hier nicht erfasst."))
+                #expect(english.contains("cannot tell whether an alert reached you"))
+                #expect(message.contains("Datensatzkennungen") == !matched)
+                #expect(english.contains("identifiers") == !matched)
+                #expect(item.hasUncertainReply)
+            }
+        }
+        #expect(HorizonText.german.summary(history([.both]).records[0]).caveat == nil)
     }
 
     @Test func genericErrorCanCoincideWithAlertAndMatchingProblem() throws {

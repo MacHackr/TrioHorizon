@@ -306,3 +306,7 @@ Alle 3.456 Aufgabenpositionen der CSV-Datei separat gegen die Fälle und die gep
 [Evidenznotiz](Horizon/Research/EVIDENCE.md) und [Suchprotokoll](Horizon/Research/SEARCH.md) um die gezielte Nachsuche nach H12 ergänzt. Berichte zu Pumpenereignissen haben keinen zuverlässigen Nutzungsnenner. Die behördliche Mitteilung zur Wahrnehmung von Smartphone-Warnungen zeigt eine zusätzliche Grenze der Messung am App-Aufruf. Die Einordnung der Verlustmodelle und der balancierten Versuchsplanung erfolgt nachträglich. Volltexte und Abstracts getrennt gekennzeichnet. Die lokale Verweisprüfung bestand.
 
 Aus einem reinen Git-Export der benötigten Projektdateien funktionierten der frisch kompilierte Swift-Kern mit 42 Tests, die Prüfung der Paare und alle 17 Chromium-Prüfungen. Alle 14 Webdateien waren im Export enthalten und unverändert. Kein gesonderter Arbeitsbranch und kein zusätzlicher Worktree.
+
+## 2026-12-25 · H13 · Prüfgrenze vor dem Benachrichtigungsdienst
+
+Nach H8 ist die Weitergabe einer Alarmanforderung offen. Der [Prüfplan](Horizon/Research/NOTIFICATIONS.md) trennt die Startprüfung des Loops von der Weitergabe einer Meldung. Zwei unterschiedliche fehlgeschlagene Aufrufe können dieselbe Kennung liefern. Gegenproben zu Zeitgrenzen, Quittierung, Rückzug, Fehler der Systemplanung, Konfiguration und Instanzwechsel festgelegt. Bisher nur Quelltextanalyse, keine Ausführung von H13. Keine Änderungen an der App.

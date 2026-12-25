@@ -1,0 +1,15 @@
+{
+  "conflictingDuplicates": 683,
+  "detectedGaps": 7501,
+  "empty": 20,
+  "emptyAfterRestart": 1,
+  "exactDuplicates": 683,
+  "intact": 20,
+  "interleavedReports": 3420,
+  "interruptedRuns": 2220,
+  "missingFinalReport": 20,
+  "openPrefixes": 111,
+  "otherRunAtRecord": 151,
+  "transpositions": 532,
+  "undetectedPayloadChanges": 6
+}

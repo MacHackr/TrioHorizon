@@ -75,3 +75,11 @@ python3 Horizon/Lab/alternatives.py
 ```
 
 [H3a](../Results/H3a.md) vergleicht zwei knappere Beobachtungen, Reihen mit identischer Fortsetzung und Paare mit unterschiedlichen, vor der App verborgenen Labels. Der vorhandene Info-Aufruf wird unmittelbar vor Übergabe an den Logger erfasst. Es wird kein reales Log eingelesen. In den Reihen setzt eine neue Fixture den Zeitverlauf fort und übernimmt die modellierten Speicherzeilen, den letzten Fehler und die Zeit des letzten Erfolgs. Ohne `series` bleiben die einzelnen Fälle isoliert. Das Journal hat die reale Kapazitätsgrenze. Das Programm prüft [H3a.json](../Results/H3a.json).
+
+## Fehler im Beobachtungsstrom
+
+```bash
+python3 Horizon/Lab/stress.py
+```
+
+[H3b](../Results/H3b.md) kompiliert den unveränderten Swift-Kern mit einem eigenen Testprogramm. Dieses enumeriert Teilfolgen sowie ausgewählte Fehlerklassen. Die vorgegebenen Erwartungen zu unerkannten Inhaltsänderungen sind negative Kontrollen. Das Programm vergleicht mit [H3b.json](../Results/H3b.json).

@@ -94,3 +94,7 @@ Getrennte Beobachtung des Markierens in `APSManager`, temporärer ID-Vergleich i
 ## 2026-12-25 · H3a · Eine einfachere Alternative erreicht Gleichstand
 
 [Vergleich mit einem Fehlerbit und bestehendem Info-Aufruf](Horizon/Results/H3a.md) in insgesamt 129 Laborläufen je Programm zweimal reproduziert. B mit jeder der beiden Ergänzungen erreicht ebenfalls 96 von 96. Der nachträgliche Logvergleich korrigiert eine zu weite Lesart der ersten Charakterisierung. 8 falsche Antworten bei 16 Fragen unter gezieltem Verlust des Logsignals in einer naiven Tabelle. Nach einem identischen Erfolg ein Statusbild trotz fünf verschiedener Anfänge. Alle vier früheren Fehler blieben bis zur elften Fortsetzung im Journal und wurden bei der zwölften verdrängt. Acht Paare mit verborgenen Labels bleiben ununterscheidbar. Sechs Charakterisierungen sowie H1 und H2 erneut bestanden. Kein Nachweis menschlichen Nutzens.
+
+## 2026-12-25 · H3b · Systematische Störungen am Eingang des Journals
+
+[20 Swift-Pfade und ihre 7.672 Teilfolgen](Horizon/Results/H3b.md). 7.501 erkennbare Lücken führten zur Enthaltung. 3.420 Überlagerungen bei der späten Meldung blieben korrekt zugeordnet. Sechs inhaltlich veränderte, weiter gültig nummerierte Fehlermeldungen wurden sämtlich akzeptiert. Diese negative Kontrolle begrenzt die Aussagekraft des Protokolls. Optimiert in Swift-5-Sprache zweimal und unoptimiert in Swift-6-Sprache einmal identische Zählwerte. Die Pfade sind vorgegeben, keine endlose oder reale Gerätekommunikation.

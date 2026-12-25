@@ -82,3 +82,7 @@ Der [Swift-Kern](Trio/Sources/Horizon/Core) trennt Basal- und Bolus-Rückmeldung
 ## 2026-12-25 · H1 · Beobachtung am echten Ausführungspfad
 
 Die nur per TRIO_HORIZON aktivierten Beobachtungspunkte umschließen reguläre Ausführungen. [H1](Horizon/Results/H1.md) ergab in zwei Läufen 96 von 96 korrekt zugeordneten Aufruffragen gegenüber 80 mit den erweiterten Bestandsdaten. Die 102 Fälle pro Variante zeigten keine Abweichung an den verglichenen Ausführungsgrenzen. Beide Schalterstellungen wurden zusätzlich syntaktisch geparst. Keine iOS- oder klinische Prüfung. Die spätere Markierung eines anderen Datensatzes blieb in zwei gezielten Gegenbeispielen unerkannt. Diese Grenze wird gesondert untersucht.
+
+## 2026-12-25 · Folgeversuche zu H1 festgelegt
+
+Die beiden erst beim Markieren abweichenden Fälle und die enge Verteilung des H1-Vorteils motivieren [H2 und H3](Horizon/Research/FOLLOW_UP.md). Endpunkte, Störungen und Gegenproben vor der nächsten Implementierung beschrieben. Die Ergebnisse von H1 sind bereits bekannt. Folgeversuche daher explorativ. Nur Dokumentation, gegen das H1-Protokoll und die Fallliste geprüft.

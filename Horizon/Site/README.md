@@ -10,6 +10,12 @@ python3 -m http.server 4193 --bind 127.0.0.1 --directory docs
 
 Ein guter Einstieg ist der Wechsel zwischen „Fehler beim Basalaufruf“ und „Fehler beim Bolusaufruf“. Danach im Datenlabor Fall 48 und die Ansicht „Erweitert und mit Logzeile“ vergleichen. Die eingebetteten Daten sind synthetisch. Die Seiten speichern keine Eingaben. Nur ausdrücklich gewählte weiterführende Links verlassen die Website.
 
+### Einen Vergleich nachvollziehen
+
+Sechs Beispiele der Startseite haben eine direkte Entsprechung in den 48 H1-Fällen. Der Link neben dem Belegtext führt genau zum genannten Fall. Die Nummern im hellen Feld des Berichts wechseln zwischen den Verläufen, die mit den jeweils gewählten Informationen vereinbar sind. Oben steht die im Labor vorgegebene Lösung. Die erste Tabellenzeile zeigt, was sich unabhängig davon aus diesen Informationen ableiten lässt.
+
+„Direktlink zu Fall …“ bezieht sich auf den gewählten H1-Fall und dessen Informationsstand. Zum Beispiel öffnet `labor.html?fall=46&sicht=erweitert#fall` den Vergleich mit Fall 48. Als `sicht` gibt es `status`, `erweitert` und `protokoll`. Ohne gültige Fallnummer von 1 bis 48 startet die Standardansicht. Die acht Fälle mit Zeitverlauf lassen sich auch mit `#zeitbezug` öffnen. Diese Links enthalten ausschließlich vordefinierte Fallnummern und Ansichten. Andere Eingaben werden nicht in die Adresse übernommen. Ohne JavaScript bleibt der statische Beispielfall 48 sichtbar.
+
 ## GitHub Pages vorbereiten
 
 Die komplette [Startseite](../../docs/index.html) und das [Datenlabor](../../docs/labor.html) verwenden relative Pfade. `docs/.nojekyll` erlaubt statische Auslieferung ohne Generator. Das Repository benötigt keinen zusätzlichen Workflow. Die Veröffentlichung ist eine separate Entscheidung. Vor einer Freigabe die Sichtbarkeit prüfen, auch bei einem privaten Repository kann eine Pages-Seite öffentlich werden.

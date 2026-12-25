@@ -49,6 +49,19 @@
 
   function original() {
     const reference = demo.reference[selected];
+    const number = reference ? data.cases.findIndex(row => row.name === reference.name) + 1 : 0;
+    const example = byId("example-case");
+    example.hidden = number === 0;
+    if (number) {
+      example.querySelector("span").textContent = "Fall " + number + " im Labor";
+      example.href = "labor.html?fall=" + number + "#fall";
+    } else {
+      example.removeAttribute("href");
+    }
+    const timed = Object.hasOwn(data.times, number) ? number : 48;
+    const clockLink = byId("compare-times");
+    clockLink.querySelector("span").textContent = "Zeiten in Fall " + timed + " vergleichen";
+    clockLink.href = "labor.html?fall=" + timed + "#zeitbezug";
     const pane = byId("old-status");
     pane.replaceChildren();
     byId("status-words").hidden = !reference?.ringLabel;

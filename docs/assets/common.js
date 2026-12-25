@@ -1,6 +1,13 @@
 "use strict";
 
-(() => {
+// A direct link must not show the static fallback case while the data bundle is loading.
+// Without scripts the labelled fallback remains accessible.
+if (new URLSearchParams(location.search).has("fall")) {
+  document.documentElement.classList.add("pending-case");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.documentElement.classList.remove("pending-case");
   const button = document.querySelector(".menu-button");
   const mast = document.querySelector(".masthead");
   const links = Array.from(document.querySelectorAll("#nav a"));
@@ -56,4 +63,4 @@
     addEventListener("resize", update);
     update();
   }
-})();
+});

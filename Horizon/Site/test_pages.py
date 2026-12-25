@@ -145,6 +145,7 @@ class Pages(unittest.TestCase):
         examples = p.evaluate("window.HorizonData.demo.samples")
         self.assertEqual(len(examples), 10)
         references = p.evaluate("window.HorizonData.demo.reference")
+        study = p.evaluate("window.HorizonData.cases.map(item => item.name)")
         series = json.loads((DOCS.parent / "Horizon/Results/H18.json").read_text())
         readings = {case["name"]: view for case, view in
                     zip(series["cases"], series["locales"]["de_DE"]["primary"], strict=True)}
@@ -157,6 +158,12 @@ class Pages(unittest.TestCase):
             else:
                 p.select_option("#other-case", slug)
             view = readings.get(references.get(slug, {}).get("name"))
+            self.assertEqual(p.locator("#example-case").is_visible(), view is not None)
+            if view:
+                number = study.index(references[slug]["name"]) + 1
+                self.assertEqual(p.locator("#example-case").get_attribute("href"), f"labor.html?fall={number}#fall")
+            else:
+                self.assertIsNone(p.locator("#example-case").get_attribute("href"))
             self.assertEqual(p.locator("#status-words").evaluate("el => el.hidden"), view is None)
             self.assertEqual(p.locator("#release-label").text_content(), view["label"] if view else "")
             self.assertEqual(p.locator("#release-title").text_content(), view["sheet"]["title"] if view else "")
@@ -631,6 +638,66 @@ class Pages(unittest.TestCase):
         p = self.start("labor.html", width=320)
         self.assertEqual(static, p.locator(selector).all_text_contents())
 
+    def test_delayed_data_does_not_show_the_wrong_case(self):
+        p = self.start(width=375)
+        paths = (("labor.html?fall=46#fall", "#case-id", "Fall 46"),
+                 ("index.html?fall=bolus#demo", "#bolus strong", "Abgabe laut Treiber ungewiss"))
+        for path, target, result in paths:
+            with self.subTest(path=path):
+                held = []
+                p.route("**/assets/data.js", lambda route: held.append(route))
+                p.goto(self.base + path, wait_until="commit")
+                p.locator(target).wait_for(state="attached")
+                self.assertEqual(len(held), 1)
+                self.assertFalse(p.locator(target).is_visible())
+                held[0].continue_()
+                p.wait_for_load_state()
+                self.assertTrue(p.locator(target).is_visible())
+                self.assertEqual(p.locator(target).inner_text(), result)
+                p.unroute("**/assets/data.js")
+        # A missing data object still allows a clearly identified fallback.
+        p.route("**/assets/data.js", lambda route: route.fulfill(status=200, content_type="text/javascript", body=""))
+        p.goto(self.base + "labor.html?fall=46#fall")
+        self.assertIn("Daten fehlen", p.locator("#layer-copy").inner_text())
+        self.assertEqual(p.locator("#case-id").inner_text(), "Fall 48")
+        self.assertTrue(p.locator("#case-id").is_visible())
+        self.assertFalse(p.locator("#peer-controls").is_visible())
+
+    def test_switch_matched_cases_and_open_exact_links(self):
+        p = self.start("index.html?fall=basal#demo", width=375)
+        p.locator("#example-case").click()
+        p.wait_for_load_state()
+        self.assertEqual(p.locator("#case-id").inner_text(), "Fall 46")
+        self.assertEqual(p.locator("#time-run").text_content(), "H1 · Fall 46")
+        peer = p.locator('#peer-controls [aria-label^="Fall 48 "]')
+        peer.press("Enter")
+        self.assertTrue(peer.evaluate("el => el === document.activeElement"))
+        self.assertEqual(peer.get_attribute("aria-pressed"), "true")
+        self.assertEqual(p.locator("#case-id").inner_text(), "Fall 48")
+        self.assertIn("Ungewissheit beim Bolus", p.locator("#case-name").inner_text())
+        self.assertEqual(p.locator("#prior [aria-pressed=true]").inner_text(), "48")
+        p.select_option("#layer", "extended")
+        self.assertEqual(p.locator("#peer-controls button").all_text_contents(), ["46", "48"])
+        p.locator("#peer-controls button").first.press("Space")
+        p.locator("#case-link").click()
+        p.wait_for_load_state()
+        self.assertEqual(p.locator("#case-id").inner_text(), "Fall 46")
+        self.assertEqual(p.locator("#layer").input_value(), "extended")
+        self.assertIn("Erweiterte Daten", p.locator("#layer-name").inner_text())
+        self.assertEqual(p.locator("#layer + .selected-value").inner_text(), "Erweiterte Daten")
+        p.locator('.lab-topics [href="#zeitbezug"]').click()
+        p.locator("#clocks").wait_for(state="visible")
+        self.assertEqual(p.locator("#time-run").inner_text(), "H1 · Fall 46")
+        p.goto(self.base + "labor.html?fall=24&sicht=protokoll#zeitbezug")
+        self.assertEqual(p.locator("#time-run").inner_text(), "H1 · Fall 24")
+        self.assertEqual(p.locator("#layer").input_value(), "extendedWithLog")
+        self.assertFalse(p.locator("#peer-controls").is_visible())
+        for invalid in ("49", "0", "constructor", "3e1"):
+            p.goto(self.base + "labor.html?fall=" + invalid + "&sicht=erweitert#fall")
+            self.assertEqual(p.locator("#case-id").inner_text(), "Fall 48")
+            self.assertEqual(p.locator("#layer").input_value(), "status")
+            self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 375)
+
     def test_equivalence_classes_and_download(self):
         p = self.start("labor.html")
         self.assertEqual(p.locator(".tiles button").count(), 48)
@@ -645,6 +712,8 @@ class Pages(unittest.TestCase):
               return {
                 peers: [...document.querySelectorAll('.tiles button.peer')].map(el=>Number(el.textContent)),
                 selected: [...document.querySelectorAll('.tiles button[aria-pressed=true]')].map(el=>Number(el.textContent)),
+                alternatives: [...document.querySelectorAll('#peer-controls button')].map(el=>Number(el.textContent)),
+                link: document.querySelector('#case-link').getAttribute("href"),
                 responses: [...document.querySelectorAll('#answers td')].map(el=>el.textContent)
               };
             })""")
@@ -653,6 +722,9 @@ class Pages(unittest.TestCase):
                 group = [i for i, peer in enumerate(rows, 1) if peer["groups"][layer] == row["groups"][layer]]
                 self.assertEqual(sample["selected"], [n])
                 self.assertEqual(sample["peers"], [i for i in group if i != n])
+                self.assertEqual(sample["alternatives"], group if len(group) > 1 else [])
+                view = {"status": "status", "extended": "erweitert", "extendedWithLog": "protokoll"}[layer]
+                self.assertEqual(sample["link"], f"labor.html?fall={n}&sicht={view}#fall")
                 answers = []
                 for column in range(2):
                     options = {rows[i-1]["truth"][column] for i in group}

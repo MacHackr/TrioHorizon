@@ -13,7 +13,7 @@
   <link rel="preload" href="assets/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <script defer src="assets/data.js"></script>
-  <script defer src="assets/common.js"></script>
+  <script src="assets/common.js"></script>
   <script defer src="assets/project.js"></script>
 </head>
 <body id="oben">
@@ -119,7 +119,7 @@
                 <p><strong>Ringtext im Labor</strong><br><span id="release-label">Closed Loop, Loop läuft normal, letzter Loop vor 5 Minuten</span></p>
                 <p><strong>Titel im Statusblatt</strong><br><span id="release-title">Zuletzt durchgeführt um 08:56</span></p>
               </div>
-              <a class="text-link" href="labor.html#zeitbezug">Zeitpunkte im Labor vergleichen <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
+              <a class="text-link" id="compare-times" href="labor.html#zeitbezug"><span>Zeitpunkte im Labor vergleichen</span> <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
             </details>
           </article>
           <article class="after">
@@ -157,7 +157,10 @@
 
       <div class="demo-meta">
         <p id="source-note">Synthetischer Fall aus H1 und H2 mit Ringtext und Titel aus H18. Die Schritte sind zusammengefasst.</p>
-        <a href="labor.html#aufbau">Versuchsaufbau <svg class="icon " aria-hidden="true" focusable="false"><use href="#arrow"></use></svg></a>
+        <div class="demo-links">
+          <a id="example-case" class="js-only" href="labor.html#fall" hidden><span>Zum passenden Fall</span><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
+          <a href="labor.html#aufbau">Versuchsaufbau <svg class="icon " aria-hidden="true" focusable="false"><use href="#arrow"></use></svg></a>
+        </div>
       </div>
       <details class="glossary">
         <summary>Loop, Basalrate, Bolus und Treiber kurz erklärt</summary>

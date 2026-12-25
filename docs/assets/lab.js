@@ -10,6 +10,10 @@
     return;
   }
   const rows = data.cases;
+  const query = new URLSearchParams(location.search);
+  const requested = rows.findIndex((_, i) => String(i + 1) === query.get("fall"));
+  const layerNames = {status: "status", extended: "erweitert", extendedWithLog: "protokoll"};
+  const initialLayer = Object.keys(layerNames).find(key => layerNames[key] === query.get("sicht"));
   const plans = {
     idle: "Kein Auftrag geplant", basal: "Nur Basalrate geplant",
     bolus: "Nur Bolus geplant", both: "Basalrate und Bolus geplant"
@@ -38,6 +42,32 @@
   }
 
   const context = row => row.prior ? "Mit vorherigem Erfolg" : "Ohne vorherigen Erfolg";
+
+  function showPeers(matches, selected) {
+    const controls = byId("peer-controls");
+    const group = matches.join(", ");
+    write("peer-numbers", group);
+    byId("peer-numbers").hidden = matches.length > 1;
+    controls.hidden = matches.length < 2;
+    // Keep the focused control in place when switching within the same group.
+    if (controls.dataset.members !== group) {
+      controls.dataset.members = group;
+      controls.replaceChildren();
+      if (matches.length > 1) {
+        for (const id of matches) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = id;
+          button.setAttribute("aria-label", "Fall " + id + " · " + name(rows[id - 1]));
+          button.addEventListener("click", () => change(id - 1));
+          controls.append(button);
+        }
+      }
+    }
+    for (const button of controls.children) {
+      button.setAttribute("aria-pressed", String(Number(button.textContent) === selected));
+    }
+  }
 
   function change(index, announce = true) {
     active = index;
@@ -72,7 +102,11 @@
     write("case-name", name(selected));
     write("case-plan", (selected.mode === "open" ? "Offener" : "Geschlossener") + " Loop · " + plans[selected.plan]);
     write("possible", count === 1 ? "1 möglicher Fall" : count + " mögliche Fälle");
-    write("peer-numbers", matches.join(", "));
+    showPeers(matches, index + 1);
+    const visibility = byId("layer").selectedOptions[0].label;
+    write("layer-name", "Gewählte Daten · " + visibility);
+    write("case-link", "Direktlink zu Fall " + (index + 1));
+    byId("case-link").setAttribute("href", "labor.html?fall=" + (index + 1) + "&sicht=" + layerNames[layer] + "#fall");
     write("case-idea", hypothesis[ambiguity]);
     const cells = byId("answers").querySelectorAll("td");
     values.flat().forEach((value, i) => {
@@ -81,7 +115,8 @@
     });
     if (announce) {
       write("lab-live", "Fall " + (index + 1) + ". " + byId("possible").textContent +
-        ". Basal " + replies[inferred[0]] + ". Bolus " + replies[inferred[1]] + ". " + hypothesis[ambiguity]);
+        ". " + visibility + ". Basal " + replies[inferred[0]] + ". Bolus " + replies[inferred[1]] +
+        ". Testtreiber. Basal " + replies[selected.truth[0]] + ". Bolus " + replies[selected.truth[1]] + ".");
     }
   }
 
@@ -124,6 +159,11 @@
     target.click();
     setTimeout(() => URL.revokeObjectURL(target.href), 5000);
   });
+  if (requested >= 0) {
+    active = requested;
+    byId("layer").value = initialLayer || "status";
+    byId("layer").dispatchEvent(new Event("input"));
+  }
   change(active, false);
 
   const number = n => n.toLocaleString("de-DE");
@@ -401,6 +441,12 @@
   timePoint.addEventListener("input", showClocks);
   byId("time-case").addEventListener("change", showClocks);
   byId("time-prior").addEventListener("change", showClocks);
+  if (Object.hasOwn(data.times, requested + 1)) {
+    const prior = rows[requested].prior ? 24 : 0;
+    byId("time-case").value = requested + 1 - prior;
+    byId("time-prior").value = prior;
+    for (const id of ["time-case", "time-prior"]) byId(id).dispatchEvent(new Event("input"));
+  }
   addEventListener("pageshow", showClocks);
   showClocks();
 

@@ -284,3 +284,7 @@ H11 am vorherigen Stand `4e437bb8e` separat reproduziert. 714 und 2.954 aktive H
 Zwei neue interaktive Ansichten für [vereinbare Abläufe](docs/labor.html#belege) und den [Nachweis des Fehlerorts](docs/labor.html#fehlerort). 384 Kombinationen aus Beobachtung und Fehlerannahme sowie zwölf Darstellungen der H12-Vergleiche mit richtigen, offenen und falschen Antworten. Der Export lädt die Messwerte aus dem Projekt und prüft die möglichen Antwortpaare mit Swift und Python.
 
 Je 17 erfolgreiche Browserprüfungen in Chromium 156, Firefox 153 und WebKit 26.5 einschließlich beider axe-core-Prüfungen. Zusätzliche Sichtprüfung der erweiterten Bedienung auf 320, 390 und 1.360 Pixeln. Keine Tests mit Menschen, VoiceOver oder realen Geräten. Keine Veröffentlichung.
+
+## 2026-12-25 · Sicherheitsgrenzen für weitere Forschung
+
+Der [Risikobericht](Horizon/Research/SAFETY.md) ordnet die Softwarebefunde aus H1 bis H12 möglichen Fehlinterpretationen zu. Grenzen der Erfassung, bestehende Datenflüsse, kurze Speicherung der Kennungen, verbleibende Zeit- und Fehlerrisiken sowie Kriterien für einen Stopp sind getrennt dokumentiert. Gegen den Quellcode von Recorder, Journal, getrennten Meldungen und Ansicht sowie die Ergebnisse geprüft. Die lokale Verweisprüfung bestand. Eine formelle Risikobeurteilung, klinische Bewertung und Untersuchungen mit Menschen stehen aus.

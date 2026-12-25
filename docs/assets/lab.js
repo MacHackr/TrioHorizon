@@ -279,6 +279,29 @@
   byId("witness-controls").addEventListener("change", showCallback);
   showCallback();
 
+  function showHandoff() {
+    const first = byId("handoff-first").value;
+    const same = byId("handoff-key").value === "same";
+    const action = byId("handoff-action").value;
+    const seconds = Number(byId("handoff").querySelector("input:checked").value);
+    const row = data.notifications.find(r =>
+      r.first === first && r.same === same && r.seconds === seconds && r.action === action);
+    write("first-loop", "Erster Loop · " + (first === "basal" ? "Basalrate" : "Bolus"));
+    write("second-loop", "Zweiter Loop · " + (first === "basal" ? "Bolus" : "Basalrate"));
+    write("first-order", row.warnings ? "Auftrag mit Fehler" : "Auftrag erteilt");
+    write("second-order", row.secondHeld ? "Kein neuer Auftrag" : "Neuer Auftrag");
+    const total = row.adds === 1 ? "Ein Auftrag" : "Zwei Aufträge";
+    const context = !row.same ? "Der zweite Alarm hat eine andere Kennung."
+      : row.action === "new" ? "Der neue Manager hat keine gespeicherte Zeit."
+      : row.action === "retract" ? "Der Rückzug hat die Zeitgrenze zurückgesetzt."
+      : row.secondHeld ? "Für diese Kennung waren noch keine fünf Minuten vergangen."
+      : "Für diese Kennung waren mindestens fünf Minuten vergangen.";
+    write("handoff-result", total + " bei zwei Anforderungen. " + context);
+  }
+  byId("handoff").addEventListener("change", showHandoff);
+  addEventListener("pageshow", showHandoff);
+  showHandoff();
+
   function revealExperiment() {
     const target = byId(location.hash.slice(1));
     if (target?.matches(".experiments details")) target.open = true;

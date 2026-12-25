@@ -182,6 +182,20 @@ def callbacks():
     return values
 
 
+def notifications():
+    measured = report("H13")
+    pairs = measured["pairs"]
+    keys = {(r["first"], r["same"], r["action"], r["seconds"]) for r in pairs}
+    totals = measured["perProgram"]["pair"]
+    if (len(pairs) != 160 or len(keys) != 160 or totals["issue"] != 320
+            or sum(r["adds"] for r in pairs) != totals["add"]
+            or sum(r["warnings"] for r in pairs) != totals["warning"]
+            or sum(r["secondHeld"] for r in pairs) != 36
+            or any(r["adds"] != 2 - int(r["secondHeld"]) for r in pairs)):
+        raise ValueError("review H13 before presenting the notification counts")
+    return pairs
+
+
 def payload():
     h1, h2, h3a, h3b, h4, h5 = (report(k) for k in ("H1", "H2", "H3a", "H3b", "H4", "H5"))
     h6, h7, h8 = (report(k) for k in ("H6", "H7", "H8"))
@@ -217,7 +231,7 @@ def payload():
         reference=REFERENCE, demo=exhibit(h1, h2, h6), cases=rows, primary=primary,
         waits=h6["counts"], alerts=h8["variants"]["details"],
         diagnostics=diagnostics(original, rows), omissions=omissions(rows), possibilities=possibilities(),
-        callbacks=callbacks(),
+        callbacks=callbacks(), notifications=notifications(),
         backlog=[row for row in h7["bursts"] if row["workload"] == "mixed"],
         connected=h5["noPriorScores"], recovery=h3a["recovery"], damaged=h3b,
         storage=dict(original=h2["h1"]["rows"], additional=h2["extra"]["rows"]),
@@ -243,4 +257,5 @@ if __name__ == "__main__":
         OUT.write_text(rendered)
     if not OUT.exists() or OUT.read_text() != rendered:
         raise SystemExit("Exhibit data is stale. Review the lab reports and regenerate the site data.")
-    print("Verified 10 Swift sequences, 7 compared endpoints, 2 delayed calls, 48 primary runs, 384 H9 selections and 192 H11 patterns.")
+    print("Verified 10 Swift sequences, 7 compared endpoints, 2 delayed calls, 48 primary runs, "
+          "384 H9 selections, 192 H11 patterns and 160 H13 pairs.")

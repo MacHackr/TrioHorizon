@@ -163,6 +163,8 @@ class Pages(unittest.TestCase):
                     self.assertEqual(p.locator("#details p").all_text_contents(), frame["details"])
                     self.assertEqual(p.locator("#caveat").is_visible(),
                                      "caveat" in frame or "separate" in frame)
+                    if "uncertainDelivery" in frame["states"]:
+                        self.assertIn("Ob eine Warnung ankam", p.locator("#caveat").inner_text())
             self.assertTrue(p.locator("#next").is_disabled())
             p.locator("#phase").press("ArrowLeft")
             self.assertEqual(p.locator("#phase").input_value(), str(len(frames) - 1))
@@ -347,6 +349,53 @@ class Pages(unittest.TestCase):
                     self.assertEqual(offset, row["questions"])
                     self.assertTrue(p.locator("#witness-context").text_content())
                     self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
+
+    def test_notification_pairs(self):
+        p = self.start("labor.html#alarme", width=375)
+        p.locator('#alarme a[href="#weitergabe"]').click()
+        p.locator("#handoff").wait_for(state="visible")
+        selected = p.locator('#handoff input:checked')
+        self.assertEqual(selected.input_value(), "299")
+        self.assertEqual(p.locator("#second-order").inner_text(), "Kein neuer Auftrag")
+        selected.press("ArrowRight")
+        self.assertEqual(selected.input_value(), "300")
+        self.assertEqual(p.locator("#second-order").inner_text(), "Neuer Auftrag")
+        p.locator('#handoff input[value="299"]').check()
+        p.select_option("#handoff-action", "refused")
+        self.assertEqual(p.locator("#first-order").inner_text(), "Auftrag mit Fehler")
+        self.assertEqual(p.locator("#second-order").inner_text(), "Kein neuer Auftrag")
+        # Traverse all rendered combinations independently of the bundled lookup table.
+        observed = p.evaluate("""() => {
+            const node = key => document.getElementById(key);
+            const results = [];
+            for (const first of node('handoff-first').options)
+              for (const key of node('handoff-key').options)
+                for (const action of node('handoff-action').options) {
+                  for (const option of [first, key, action]) {
+                    option.selected = true;
+                    option.parentElement.dispatchEvent(new Event('change', { bubbles: true }));
+                  }
+                  for (const gap of node('handoff').querySelectorAll('input')) {
+                    gap.click();
+                    results.push([first.value, key.value, action.value, Number(gap.value),
+                        ...['first-loop','second-loop','first-order','second-order','handoff-result']
+                            .map(k => node(k).textContent)]);
+                  }
+                }
+            return results;
+        }""")
+        measured = json.loads((DOCS.parent / "Horizon/Results/H13.json").read_text())["pairs"]
+        rows = {(r["first"], r["same"], r["action"], r["seconds"]): r for r in measured}
+        self.assertEqual(len(observed), 160)
+        for first, key, action, gap, left, right, order, next_order, result in observed:
+            row = rows.pop((first, key == "same", action, gap))
+            self.assertIn("Basalrate" if first == "basal" else "Bolus", left)
+            self.assertIn("Bolus" if first == "basal" else "Basalrate", right)
+            self.assertEqual(order, "Auftrag mit Fehler" if row["warnings"] else "Auftrag erteilt")
+            self.assertEqual(next_order, "Kein neuer Auftrag" if row["secondHeld"] else "Neuer Auftrag")
+            self.assertTrue(result.startswith("Ein Auftrag" if row["adds"] == 1 else "Zwei Aufträge"))
+        self.assertFalse(rows)
+        self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 375)
 
     def test_mobile_menu_and_local_anchors(self):
         p = self.start(width=360)

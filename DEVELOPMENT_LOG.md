@@ -322,3 +322,9 @@ Die Messung bestand gegen die unabhängigen Fallkontrollen, die H8-Kontrollen un
 Die [gemeinsame Anzeige](Trio/Sources/Horizon/Core/HorizonText.swift) benennt jetzt bei ausdrücklich ungewisser Rückmeldung die Grenze der Alarmwahrnehmung. Die Einordnung der Rückmeldung bleibt gleich, ebenso die schon vorhandene Warnung bei einem allgemeinen Fehler. Die kompakte und ausführliche Versuchsansicht verwenden den gleichen Text. Der [Interviewplan](Horizon/Research/HUMAN_FACTORS.md) trennt eine Zusatzfrage zu Alarmen von den vorab bestimmten Endpunkten. Website-Daten aus dem Swift-Kern neu erzeugt.
 
 Zusätzlicher Swift-Test für beide Aufrufe, passende und unpassende Kennungen in Deutsch und Englisch. Acht Gruppen der Schnellprüfung mit Web- und Verweisprüfung bestanden, darunter 43 Swift- und 17 Chromium-Tests. Xcode fehlt. Kein Nachweis der Verständlichkeit.
+
+## 2026-12-25 · Datenlabor · die Zeit zwischen zwei Alarmanforderungen
+
+Unter [H13](docs/labor.html#weitergabe) zeigt die Website die 160 Messpaare. Acht einzeln wählbare Zeitabstände, beide Reihenfolgen, gleiche oder andere kritische Kennung und fünf Bedingungen. Der Hinweis auf die ausstehende Zustellprüfung bleibt auch ohne JavaScript erhalten. Den Forschungsabschnitt um Natale und den FDA-Hinweis ergänzt. Der Datenexport ist gegen die Summen und die Zahl der einzelnen Paare gesichert.
+
+Alle 18 Tests einschließlich der automatisierten axe-Prüfungen in Chromium 156, Firefox 153 und Playwright-WebKit 26.5 bestanden. Die neue Browserprüfung vergleicht jedes Paar mit der JSON-Datei, prüft den Tastaturwechsel bei 299 Sekunden und die Fehlerrückmeldung. Manuelle Bildprüfung bei 1.368 und 390 Pixeln. Die acht Zeiten stehen mobil in zwei Viererreihen, bei sehr großer Schrift in Zweierreihen. 589 lokale und 78 fixierte Git-Verweise geprüft. Kein Test mit Assistenztechnik oder echten Personen.

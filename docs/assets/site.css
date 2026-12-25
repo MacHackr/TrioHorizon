@@ -532,6 +532,27 @@ footer { border-top: 1px solid var(--rule); padding-block: 46px; }
 .probe p { margin: 0; font-size: .95rem; }
 .probe fieldset { border: 0; margin: 18px 0 0; padding: 0; min-width: 0; }
 .probe legend { font-weight: 620; font-size: .925rem; padding: 0; }
+#handoff { container: handoff / inline-size; }
+.gap-scale { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+@container handoff (max-width: 28rem) {
+  .gap-scale { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container handoff (max-width: 14rem) {
+  .gap-scale { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.gap-scale label { position: relative; }
+.gap-scale input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; opacity: 0; }
+.gap-scale span {
+  display: grid; place-items: center; min-height: 46px; border: 1px solid #82a499; border-radius: 9px;
+  background: white; font-variant-numeric: tabular-nums; color: var(--teal);
+}
+.gap-scale input:hover + span { border-color: var(--teal); }
+.gap-scale input:checked + span { background: var(--teal); color: white; border-color: var(--teal); font-weight: 800; text-decoration: underline; text-underline-offset: .22em; }
+.gap-scale input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (forced-colors: active) {
+  .gap-scale input:checked + span { outline: 2px solid Highlight; }
+  .gap-scale input:focus-visible + span { outline: 3px dashed ButtonText; }
+}
 #support-count { font-weight: 620; }
 #support-list { font-size: .95rem; padding-left: 1.15em; margin: .55em 0 0; }
 #support-list li + li { margin-top: .35em; }

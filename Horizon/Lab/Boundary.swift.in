@@ -1,6 +1,9 @@
 // Replaced markers come from the selected Swift source, see extract.py.
 // Everything else in this file is laboratory infrastructure, never linked to Trio.
 import Foundation
+#if HORIZON_PIPELINE
+@testable import Trio
+#endif
 
 enum LabClock {
     static var now = Date(timeIntervalSince1970: 1_800_000_000)
@@ -35,10 +38,13 @@ func info(_ category: Category, _ message: String) {
 }
 func warning(_: Category, _: String, error _: Error) {}
 
+#if !HORIZON_PIPELINE
 protocol JSON: Codable {}
 enum TempType: String, Codable { case absolute }
+#endif
 enum PumpManagerError: String, Error { case communication, uncertainDelivery }
 enum APSError: Error {
+    case glucoseError(message: String)
     case apsError(message: String)
     case manualBasalTemp(message: String)
     case pumpError(Error)
@@ -59,6 +65,7 @@ extension TimeInterval {
 }
 extension NSPredicate {
     static let predicateFor30MinAgoForDetermination = NSPredicate(value: true)
+    static let predicateForOneHourAgo = NSPredicate(value: true)
 }
 
 // LAB:models
@@ -318,6 +325,10 @@ final class Fixture {
     func roundDouble(_ value: Double, _ digits: Double) -> Double { value }
 
     init(_ input: Case, following prior: Fixture? = nil) {
+        #if HORIZON_PIPELINE
+        scenario = ParityScenarios.build(input.plan)
+        LabClock.now = scenario.clock
+        #endif
         self.input = input
         pump = PumpManager(input)
         determinationStorage = Store(input)
@@ -331,6 +342,9 @@ final class Fixture {
         }
     }
 
+    #if HORIZON_PIPELINE
+    // LAB:pipeline
+    #else
     // Only the two branches matter. These are synthetic sentinels, never recommendations.
     func determineBasal() async throws {
         if input.condition == "calculation-fails" { throw LabError.calculation }
@@ -347,6 +361,7 @@ final class Fixture {
         await processDetermination(plan, on: CoreDataStack.shared.newTaskContext())
         if input.condition == "invalid-cgm" { throw LabError.validation }
     }
+    #endif
 
     // LAB:storage
     // LAB:execute
@@ -357,6 +372,9 @@ final class Fixture {
         let loopStartDate = LabClock.now.addingTimeInterval(-2)
         let interval: Double? = nil
         // LAB:loop
+        #if HORIZON_PIPELINE
+        checkArguments()
+        #endif
         let store = determinationStorage
         // Home's fetch predicate is anchored when the controller is created.
         let shown = store.rows.filter {

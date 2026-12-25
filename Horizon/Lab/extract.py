@@ -1,5 +1,6 @@
 """Compile original Swift function bodies with the small boundary doubles in Boundary.swift.in."""
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -23,13 +24,14 @@ def member(text, begin):
     return between(text, begin, "\n    }\n") + "\n    }"
 
 
-def assemble(release=True):
+def assemble(release=True, integrated=False):
     def read(rel):
         return source(rel) if release else (ROOT / rel).read_text()
 
     aps, storage, ring = [read(f) for f in (MANAGER, OPEN_APS, RING)]
     mode = read("Trio/Sources/Models/DosingMode.swift")
     code = {
+        "pipeline": "",
         "models": read("Trio/Sources/Models/Determination.swift") + read("Trio/Sources/Models/LoopStats.swift"),
         "mode": between(mode, "enum AutomationLevel", "    /// Modes offered in Settings.") + "\n}",
         "decimal": read("Trio/Sources/APS/Extensions/DecimalExtensions.swift"),
@@ -43,6 +45,15 @@ def assemble(release=True):
         "enact": between(aps, "private func enactDetermination()", "    private func roundDouble("),
         "loop": between(aps, "var loopStatRecord = LoopStats(", "            // End the background task"),
     }
+    if integrated:
+        adapter = (LAB / "Pipeline.swift.in").read_text()
+        adapter = adapter.replace("// LAB:validation", member(aps, "private func determineBasal() async throws"))
+        adapter = adapter.replace("// LAB:persistence", between(
+            storage, "if var determination = orefDetermination, let deliverAt = determination.deliverAt {", "\n    }\n"))
+        code["pipeline"] = adapter
+        # Both algorithms and calls use the same release types and Decimal extension.
+        code["models"] = read("Trio/Sources/Models/LoopStats.swift")
+        code["decimal"] = ""
     template = (LAB / "Boundary.swift.in").read_text()
     for name, body in code.items():
         marker = "// LAB:" + name
@@ -54,18 +65,22 @@ def assemble(release=True):
     return template
 
 
-def run_cases(work: Path, cases, release=True, enabled=False):
+def run_cases(work: Path, cases, release=True, enabled=False, linked=None):
     if enabled and release:
         raise ValueError("the reference has no recorder")
     label = "Frosty" if release else ("Horizon" if enabled else "Control")
     program = work / (label + ".swift")
-    program.write_text(assemble(release))
+    program.write_text(assemble(release, linked is not None))
     binary = work / label
     flags = ["-DTRIO_HORIZON"] if enabled else []
     files = [] if release else [*sorted((APP / "Core").glob("*.swift")), APP / "HorizonMonitor.swift"]
-    subprocess.run(["swiftc", "-module-name", "LoopBoundary", "-swift-version", "5", "-parse-as-library", "-warnings-as-errors",
-                    *flags, *files, program, "-o", binary], check=True)
-    data = subprocess.check_output([binary], input=json.dumps(cases), text=True)
+    setup, fixtures, libraries = linked or (["-swift-version", "5", "-parse-as-library"], [], [])
+    if linked:
+        flags.append("-DHORIZON_PIPELINE")
+    subprocess.run(["swiftc", "-module-name", "LoopBoundary", *setup, "-warnings-as-errors",
+                    *flags, *files, program, *fixtures, *libraries, "-o", binary], check=True)
+    data = subprocess.check_output([binary], input=json.dumps(cases), text=True,
+                                   env={**os.environ, "TZ": "Europe/Berlin"})
     results = json.loads(data)
     if len(cases) != len(results):
         raise RuntimeError(f"incomplete replay of {BASE}")

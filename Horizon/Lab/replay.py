@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 
 from extract import MANAGER, OPEN_APS, run_cases
-from frosty import BASE, BUILD, LAB, ROOT, source
+from frosty import BASE, BUILD, LAB, ROOT, build_algorithm, source
 from matrix import KINDS, challenges, fixture_cases, oracle, primary, score, truth
 
 REPORT = LAB.parent / "Results" / "H1.json"
@@ -93,14 +93,15 @@ def analyze(cases, results, observations):
     return dict(scores=scores, cases=details)
 
 
-def paired(cases):
+def paired(cases, integrated=False):
     for path in (MANAGER, OPEN_APS, STATUS_VIEW, DEVICE):
         verify_disabled_source(path)
     BUILD.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
-        base = run_cases(Path(tmp), cases)
-        control = run_cases(Path(tmp), cases, release=False)
-        research = run_cases(Path(tmp), cases, release=False, enabled=True)
+        linked = build_algorithm(Path(tmp)) if integrated else None
+        base = run_cases(Path(tmp), cases, linked=linked)
+        control = run_cases(Path(tmp), cases, release=False, linked=linked)
+        research = run_cases(Path(tmp), cases, release=False, enabled=True, linked=linked)
     receipts = [check_io(*args, i) for i, args in enumerate(zip(cases, base, control, research, strict=True), 1)]
     return base, receipts
 

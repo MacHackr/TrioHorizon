@@ -1,0 +1,1167 @@
+{
+  "argumentChecks": 100,
+  "cases": [
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "low-bg-falling",
+      "shape": "basal",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "low-bg-falling",
+      "shape": "basal",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "low-bg-falling",
+      "shape": "basal",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "low-bg-falling",
+      "shape": "basal",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "high-bg-rising-smb",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "high-bg-rising-smb",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "high-bg-rising-smb",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "high-bg-rising-smb",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "error"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "high-bg-rising-smb",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "uncertainDelivery"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "high-bg-rising-smb",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "post-meal-cob-active",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "post-meal-cob-active",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "post-meal-cob-active",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "post-meal-cob-active",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "error"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "post-meal-cob-active",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "uncertainDelivery"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "post-meal-cob-active",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "temp-target-active",
+      "shape": "basal",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "temp-target-active",
+      "shape": "basal",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "temp-target-active",
+      "shape": "basal",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "temp-target-active",
+      "shape": "basal",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "override-active",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "override-active",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "override-active",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "override-active",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "error"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "override-active",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "uncertainDelivery"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "override-active",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "dynamic-isf-logarithmic",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "dynamic-isf-logarithmic",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "dynamic-isf-logarithmic",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "dynamic-isf-logarithmic",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "error"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "dynamic-isf-logarithmic",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "uncertainDelivery"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "dynamic-isf-logarithmic",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "dynamic-isf-sigmoid",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "dynamic-isf-sigmoid",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "dynamic-isf-sigmoid",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "dynamic-isf-sigmoid",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "error"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "dynamic-isf-sigmoid",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "uncertainDelivery"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "dynamic-isf-sigmoid",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "autosens-resistance",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "autosens-resistance",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "autosens-resistance",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "autosens-resistance",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "error"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "autosens-resistance",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "uncertainDelivery"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "autosens-resistance",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "autosens-sensitivity",
+      "shape": "basal",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "autosens-sensitivity",
+      "shape": "basal",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "autosens-sensitivity",
+      "shape": "basal",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "autosens-sensitivity",
+      "shape": "basal",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "smb-disabled-temp-only",
+      "shape": "basal",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "smb-disabled-temp-only",
+      "shape": "basal",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "smb-disabled-temp-only",
+      "shape": "basal",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "smb-disabled-temp-only",
+      "shape": "basal",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "suspend-resume",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "suspend-resume",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "suspend-resume",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "suspend-resume",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "error"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "suspend-resume",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "uncertainDelivery"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "suspend-resume",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "dense-pump-history-24h",
+      "shape": "basal",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "dense-pump-history-24h",
+      "shape": "basal",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "dense-pump-history-24h",
+      "shape": "basal",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "dense-pump-history-24h",
+      "shape": "basal",
+      "visible": null
+    },
+    {
+      "created": false,
+      "input": "ok",
+      "mark": "noRow",
+      "outcome": "calculationFailed",
+      "prior": false,
+      "replies": [
+        "notCalled",
+        "notCalled"
+      ],
+      "reported": null,
+      "ring": "secondary",
+      "scenario": "stale-bg-error",
+      "shape": "idle",
+      "visible": null
+    },
+    {
+      "created": false,
+      "input": "ok",
+      "mark": "noCreation",
+      "outcome": "calculationFailed",
+      "prior": true,
+      "replies": [
+        "notCalled",
+        "notCalled"
+      ],
+      "reported": "old",
+      "ring": "secondary",
+      "scenario": "stale-bg-error",
+      "shape": "idle",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": false,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "winter-standard-time",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "ok",
+      "mark": "same",
+      "outcome": "returned",
+      "prior": true,
+      "replies": [
+        "returned",
+        "returned"
+      ],
+      "reported": "new",
+      "ring": "loopGreen",
+      "scenario": "winter-standard-time",
+      "shape": "both",
+      "visible": "new"
+    },
+    {
+      "created": true,
+      "input": "basal-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "error",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "winter-standard-time",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "basal-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "uncertainDelivery",
+        "notCalled"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "winter-standard-time",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-error",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "error"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "winter-standard-time",
+      "shape": "both",
+      "visible": null
+    },
+    {
+      "created": true,
+      "input": "bolus-uncertain",
+      "mark": "same",
+      "outcome": "driverFailed",
+      "prior": false,
+      "replies": [
+        "returned",
+        "uncertainDelivery"
+      ],
+      "reported": "new",
+      "ring": "secondary",
+      "scenario": "winter-standard-time",
+      "shape": "both",
+      "visible": null
+    }
+  ],
+  "executionDifferences": 0,
+  "noPriorScores": {
+    "extended": {
+      "complete": 24,
+      "correct": 48,
+      "questions": 112,
+      "runs": 56,
+      "unknown": 64,
+      "wrong": 0
+    },
+    "extendedWithLog": {
+      "complete": 56,
+      "correct": 112,
+      "questions": 112,
+      "runs": 56,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "horizon": {
+      "complete": 56,
+      "correct": 112,
+      "questions": 112,
+      "runs": 56,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "status": {
+      "complete": 14,
+      "correct": 28,
+      "questions": 112,
+      "runs": 56,
+      "unknown": 84,
+      "wrong": 0
+    }
+  },
+  "outcomes": {
+    "calculationFailed": 2,
+    "driverFailed": 42,
+    "returned": 26
+  },
+  "pairedRuns": 70,
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

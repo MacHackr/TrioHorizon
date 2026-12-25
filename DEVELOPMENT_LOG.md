@@ -114,3 +114,7 @@ In fünf fixierten Implementierungen [konkrete Meldewege geprüft](Horizon/Resea
 ## 2026-12-25 · H4 · Separate Meldungen ohne erfundene Loop-Zuordnung
 
 Neuer Sitzungsbereich für den letzten ausdrücklich ungewissen Treiberfehler und Gerätestatus, allgemeine Aufruffehler sprachlich präzisiert. [H4](Horizon/Results/H4.md) zweimal mit 86 Folgen und 175 Eingaben je Fassung. Keine Veränderung bestehender Journalzeilen oder verglichener Aufrufe. Erster Lauf zeigte unterschiedliche Testmodulnamen bei verschachteltem Fehler. Ursache im Versuchsaufbau behoben, Vergleich bleibt vollständig. 29 Swift-Tests, sechs Charakterisierungen sowie H1, H2 und H3a erneut bestanden. Syntaxprüfung der vier instrumentierten App-Dateien mit Schalter bestanden. Keine reale Pumpe oder Prüfung von Gerätezuständen außerhalb der modellierten Grenze.
+
+## 2026-12-25 · H5 · Verbundener Replay mit unveränderter Swift-Pipeline
+
+[14 Release-Szenarien](Horizon/Results/H5.md) über die echte Laufzeitberechnung, Validierung und die Swift-Ausführungsausschnitte bis zum Treiberdouble verbunden. Zweimal 70 Eingaben und 100 geprüfte Aufrufe je Fassung ohne Abweichung an den modellierten Grenzen. Im Teilvergleich 112 von 112 für Horizon und die erweiterte Auswertung mit vollständig zugeordneter Infozeile. Der Fall alter Glukosedaten legt anders als der vereinfachte H1-Abbruch keine neue Zeile an. Mit Vorgeschichte markiert das Modell die frühere Zeile um. H1 und die 14 Planformen zusätzlich reproduziert. Reale Geräte und klinische Wirkung ungetestet.

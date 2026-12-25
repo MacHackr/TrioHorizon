@@ -91,3 +91,11 @@ python3 Horizon/Lab/signals.py
 ```
 
 [H4](../Results/H4.md) benötigt zusätzlich das im Release festgelegte LoopKit-Submodul. Das Programm liest dessen Fehlertyp aus dem referenzierten Git-Objekt, kompiliert die beiden [App-Ausschnitte](SignalRelay.swift.in) mit Doubles und startet je Sequenz einen neuen Prozess. Baseline, ausgeschalteter Schalter und Forschungsfassung durchlaufen dieselben 175 Eingaben. Nur die Forschungsfassung erhält vorgegebene synthetische Journalzustände zum Nachweis der Trennung. Verglichen wird mit [H4.json](../Results/H4.json). Die ursprünglichen vier App-Dateien müssen sich weiterhin ohne Schalter bytegenau rekonstruieren lassen.
+
+## Verbundener Swift-Versuch
+
+```bash
+python3 Horizon/Lab/connected.py
+```
+
+[H5](../Results/H5.md) kompiliert die 14 Szenarien und die Release-Bibliothek von `frosty.py` gemeinsam mit der jeweiligen Laborgrenze. Das feste Flag `HORIZON_PIPELINE` gehört nur zu diesem Labor. [Pipeline.swift.in](Pipeline.swift.in) ruft die komplette Szenario-Pipeline innerhalb des extrahierten Validierungswegs auf. Der resultierende Swift-Typ wird ohne erneute Kodierung an die App-Ausschnitte übergeben. Vergleich mit [H5.json](../Results/H5.json). Der Versuch sichert ausschließlich die Aufrufergebnisse und die zur Prüfung nötigen Kategorien.

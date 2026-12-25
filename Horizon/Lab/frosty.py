@@ -22,7 +22,7 @@ def source(path):
     return git("show", f"{BASE}:{path}")
 
 
-def run_probe(work):
+def build_algorithm(work):
     """Compile the selected source blobs, never switching or rewriting the checkout."""
     def run(*cmd):
         return subprocess.check_output(cmd, cwd=work, text=True, env={**os.environ, "TZ": "Europe/Berlin"})
@@ -58,10 +58,16 @@ def run_probe(work):
     libs = ["libTrio.a"]
     if sys.platform.startswith("linux"):
         libs.append("libCoreGraphics.a")
-    run("swiftc", *flags, *fixtures, LAB / "PlanProbe.swift", *libs, "-o", "plans")
-    plans = json.loads(run("./plans"))
+    return flags, fixtures, [work / lib for lib in libs]
+
+
+def run_probe(work):
+    flags, fixtures, libs = build_algorithm(work)
+    subprocess.run(["swiftc", *flags, *fixtures, LAB / "PlanProbe.swift", *libs, "-o", "plans"], cwd=work, check=True)
+    plans = json.loads(subprocess.check_output(["./plans"], cwd=work, env={**os.environ, "TZ": "Europe/Berlin"}))
     if len(plans) != 14 or len({p["scenario"] for p in plans}) != 14:
         raise RuntimeError("expected 14 distinct release scenarios")
+    tests = "TrioTests/OpenAPSSwiftTests/"
     for row in plans:
         ref = json.loads(source(tests + "Parity/goldens/" + row["scenario"] + "/determination.json"))
         shape = ref.get("rate") is not None and ref.get("duration") is not None, (ref.get("units") or 0) > 0

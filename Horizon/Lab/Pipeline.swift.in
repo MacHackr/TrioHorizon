@@ -1,0 +1,58 @@
+// Only the integrated experiment uses this adapter. The calculation never leaves memory.
+    let scenario: ParityScenario
+    private var calculation: Determination?
+    var openAPS: Fixture { self }
+    var settingsManager: Fixture { self }
+    var smoothGlucose: Bool { false }
+    var supportedBasalRates: [Double] { [] }
+    var iobFileDidUpdate: Subject<Void> { Subject { self.effects.append("iobUpdate") } }
+    var broadcaster: Fixture { self }
+    var storage: Fixture { self }
+    enum Monitor { case cob }
+    struct CobEntry { let cob: Decimal; let time: Date }
+    struct GlucoseStored { let date: Date?; let glucose: Int? }
+
+    func calculateAndStoreTDD() async throws {}
+    func createProfiles(for _: DosingMode) async throws {}
+    func fetchCurrentTempBasal(date: Date) async throws -> TempBasal { scenario.currentTemp }
+    func autosense() async throws -> Bool { true }
+    func save(_ entries: [CobEntry], as key: Monitor) { effects.append("cob") }
+    func notify(_ type: DeterminationObserver.Protocol, on queue: DispatchQueue,
+                _ callback: (DeterminationObserver) -> Void) { effects.append("notify") }
+
+    func fetchGlucose(on context: NSManagedObjectContext, predicate: NSPredicate, fetchLimit: Int) throws -> [GlucoseStored] {
+        let minimum = LabClock.now.addingTimeInterval(-3600)
+        return scenario.glucose.filter { $0.dateString >= minimum }.sorted { $0.dateString > $1.dateString }
+            .prefix(fetchLimit).map { GlucoseStored(date: $0.dateString, glucose: $0.glucose) }
+    }
+
+    // LAB:validation
+
+    func determineBasal(for: DosingMode, currentTemp: TempBasal, supportedBasalRates: [Double],
+                        shouldSmoothGlucose: Bool, clock: Date) async throws -> Determination? {
+        precondition(clock == scenario.clock)
+        let result = try ParityScenarios.runPipeline(scenario)
+        let orefDetermination = result.determination
+        calculation = orefDetermination
+        effects.append("pipeline")
+        let simulation = false
+        let context = CoreDataStack.shared.newTaskContext()
+        // LAB:persistence
+    }
+
+    func checkArguments() {
+        precondition(effects.filter { $0 == "pipeline" }.count == 1)
+        guard let calculation else { preconditionFailure("missing release output") }
+        for call in pump.calls {
+            precondition(call.automatic)
+            switch call.kind {
+            case "basal":
+                precondition(call.argument.bitPattern == calculation.rate?.nearestDouble.bitPattern)
+                guard let duration = calculation.duration else { preconditionFailure("missing duration") }
+                precondition(call.duration == duration.nearestDouble * 60)
+            case "bolus":
+                precondition(call.argument.bitPattern == calculation.units?.nearestDouble.bitPattern)
+            default: preconditionFailure("unexpected call")
+            }
+        }
+    }

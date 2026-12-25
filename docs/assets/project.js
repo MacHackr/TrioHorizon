@@ -34,7 +34,7 @@
   };
   const notes = {
     gap: "Lehrbeispiel zur ausgelassenen Meldung aus H3b.",
-    pending: "Lehrbeispiel zu einem abgeschnittenen Ablauf aus H3b.",
+    pending: "Beide Wartezustände sind mit den verzögerten Treiberantworten aus H6 abgeglichen.",
     separate: "Lehrbeispiel zu den getrennten Meldewegen aus H4."
   };
   const missing = {
@@ -133,7 +133,8 @@
       if (byId(id).disabled) phase.focus({ preventScroll: true });
     });
   }
-  choose("basal", false);
+  const requested = new URLSearchParams(location.search).get("fall");
+  choose(Object.hasOwn(demo.samples, requested) ? requested : "basal", false);
 
   const filters = {
     all: {

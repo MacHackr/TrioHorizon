@@ -49,7 +49,7 @@ def report(key):
     return data
 
 
-def exhibit(h1, h2):
+def exhibit(h1, h2, h6):
     demo = swift_examples()
     raw = h1["primary"]["cases"] + h1["edges"]["cases"]
     originals = {row["case"]["name"]: row for row in raw}
@@ -77,11 +77,17 @@ def exhibit(h1, h2):
     damaged = demo["samples"]["gap"][-1]
     if not damaged.get("caveat") or damaged["states"] != ["unknown", "unknown"]:
         raise ValueError("an unverified mention must be visible but cannot identify a command")
+    waiting = next(r for r in h6["cases"]
+                   if r["case"] == "closed/both/bolus-uncertain/prior/60" and r["cancelAt"] is None)
+    stops = [f["states"] for f in demo["samples"]["pending"] if "pending" in f["states"]]
+    if stops != waiting["beforeReply"]:
+        raise ValueError("the waiting example no longer matches the delayed callbacks")
     return demo
 
 
 def payload():
     h1, h2, h3a, h3b, h4, h5 = (report(k) for k in ("H1", "H2", "H3a", "H3b", "H4", "H5"))
+    h6, h7, h8 = (report(k) for k in ("H6", "H7", "H8"))
     primary = h1["primary"]["scores"].copy()
     primary["extendedWithLog"] = h3a["ablation"]["primary"]["extendedExistingBasalLog"]
     if any(v["questions"] != 96 for v in primary.values()) or primary["extendedWithLog"]["correct"] != 96:
@@ -111,7 +117,9 @@ def payload():
                 raise ValueError(f"equivalence class disagrees with {key} for {row['name']}")
             row[key] = inferred
     return dict(
-        reference=REFERENCE, demo=exhibit(h1, h2), cases=rows, primary=primary,
+        reference=REFERENCE, demo=exhibit(h1, h2, h6), cases=rows, primary=primary,
+        waits=h6["counts"], alerts=h8["variants"]["details"],
+        backlog=[row for row in h7["bursts"] if row["workload"] == "mixed"],
         connected=h5["noPriorScores"], recovery=h3a["recovery"], damaged=h3b,
         storage=dict(original=h2["h1"]["rows"], additional=h2["extra"]["rows"]),
         logLoss=h3a["ablation"]["omitOneActualLog"], signals=h4["comparison"],
@@ -136,4 +144,4 @@ if __name__ == "__main__":
         OUT.write_text(rendered)
     if not OUT.exists() or OUT.read_text() != rendered:
         raise SystemExit("Exhibit data is stale. Review the lab reports and regenerate the site data.")
-    print("Verified 10 Swift sequences, 7 compared endpoints and 48 primary results against H1 to H5.")
+    print("Verified 10 Swift sequences, 7 compared endpoints, 2 delayed calls and 48 primary results.")

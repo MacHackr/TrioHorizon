@@ -24,3 +24,9 @@ Beide Schriftfamilien werden lokal von der Website ausgeliefert. Die WOFF2-Datei
 - [Newsreader Italic](https://fonts.gstatic.com/s/newsreader/v26/cY9kfjOCX1hbuyalUrK439vogqC9yFZCYg7oRWaIP4obnf7fTXglsMwaT9ZHFjQ.woff2), optische Größe 60, Gewicht 500. [SIL Open Font License 1.1](../../docs/assets/fonts/newsreader-OFL.txt).
 
 Für Trio gelten [Lizenz](../../LICENSE.txt) und [Urheberhinweise](../../NOTICE.md).
+
+## Zusätzliche Experimente
+
+Die Wartepunkte im Beispiel „Antwort steht aus“ werden gegen die beiden zurückgehaltenen Rückgaben in [H6](../Results/H6.md) geprüft. Der Direktlink `index.html?fall=pending#demo` lädt dieses Beispiel. Der Endstatus der Referenz wird dabei nicht geschätzt. Das Beispiel „Lücke im Verlauf“ entfernt eine Antwort und lässt danach einen ausdrücklichen, nicht verlässlich zuordenbaren Hinweis eintreffen.
+
+Im Datenlabor lädt `labor.html#rueckstau` die drei Abholrhythmen der Mischfolge aus [H7](../Results/H7.md). „Früher“ bezeichnet hier den vorherigen **Horizon**-Monitor. Die Zahl der Übergaben mit offenem Aufruf ist keine Zahl realer Bildschirmbilder. Unter `labor.html#alarme` stehen alle 20 gezielt variierten Eingaben aus [H8](../Results/H8.md). Die Auswahl liest die tatsächlich angeforderte Kategorie und die unmittelbare Aufrufantwort getrennt aus dem Export. Die Seite erzeugt keine Benachrichtigung.

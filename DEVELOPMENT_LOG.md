@@ -166,3 +166,7 @@ Die frühe Ausführungsprüfung erfasste nur den Aufruf von `processError`. Der 
 ## 2026-12-25 · H8 · Anforderung von Alarmen bis zur Managergrenze
 
 [Prüfergebnis](Horizon/Results/H8.md) für originale Klassifikation, Fehlerempfänger, Wiederholungsschwelle und Inhalt. In 449 Eingaben je Fassung 227 identische Anfragen, 123 zurückgehalten, 99 erfolgreiche Durchläufe. Bei acht verschachtelten Gegenproben forderte Trio eine Warnung wegen ungewisser Abgabe an und Horizon meldete den äußeren allgemeinen Fehler mit offener Abgabe. Zwei Durchläufe des H8-Vergleichs, H6 und sechs Charakterisierungen bestanden. Keine echte Alarmzustellung, keine Aussage zur Wahrnehmung oder Häufigkeit.
+
+## 2026-12-25 · Alarmgrenze und weitere interaktive Prüfungen
+
+Hinweis bei allgemeinem Aufruffehler im Simulatorentwurf und der Webdemo. [Datenlabor](docs/labor.html) um die Warte-, Rückstau- und Alarmversuche ergänzt. Die Oberfläche bezieht die drei Abholrhythmen und 20 Fehlervarianten direkt aus den Ergebnissen. Beide Wartepunkte der Demonstration mit H6 verglichen. 36 Swift-Tests und elf Chromium-Tests einschließlich axe-core und der H8-Auswahl bestanden. Die neue Darstellung auf schmalem und breitem Bildschirm kontrolliert. Keine Aussage über VoiceOver, Verständlichkeit oder Entlastung.

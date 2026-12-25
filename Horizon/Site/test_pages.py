@@ -127,6 +127,8 @@ class Pages(unittest.TestCase):
         p.locator("#back").click()
         self.assertIn("Lücke", p.locator("#demo-takeaway").inner_text())
         self.assertFalse(p.locator("#caveat").is_visible())
+        p.select_option("#other-case", "error")
+        self.assertIn("keine Alarme", p.locator("#caveat").inner_text())
 
     def test_results_and_retention(self):
         p = self.start()
@@ -145,6 +147,37 @@ class Pages(unittest.TestCase):
             self.assertEqual(p.locator("#retained-count").inner_text(), "4 von 4" if step < 12 else "0 von 4")
         control.press("Home")
         self.assertEqual(p.locator("#retained-count").inner_text(), "4 von 4")
+
+    def test_waiting_and_delayed_delivery(self):
+        p = self.start("labor.html#rueckstau", width=320)
+        self.assertTrue(p.locator("#batch").is_visible())
+        for batch, peak, waiting in [("0", "6.848", 0), ("7", "7", 73), ("1", "1", 512)]:
+            p.select_option("#batch", batch)
+            self.assertEqual(p.locator("#peak").inner_text(), f"Früher {peak} · jetzt 1")
+            self.assertEqual(p.locator("#pending-count").inner_text(), f"Früher 512 · jetzt {waiting}")
+        p.locator("#warten summary").click()
+        p.locator('#warten a[href*="pending"]').click()
+        self.assertEqual(p.locator("#other-case").input_value(), "pending")
+        self.assertIn("Antwort offen", p.locator("#bolus strong").inner_text())
+
+    def test_all_typed_errors_and_alert_requests(self):
+        p = self.start("labor.html#alarme", width=320)
+        self.assertTrue(p.locator("#alert-call").is_visible())
+        observations = {"error": "Aufruffehler, Abgabe offen", "uncertainDelivery": "Abgabe laut Treiber ungewiss"}
+        alerts = {None: "Vorerst zurückgehalten", "deliveryUncertain": "Abgabe ungewiss · kritisch",
+                  "occlusion": "Verschluss · kritisch", "commsTransient": "Kommunikationsfehler · aktiv"}
+        measured = json.loads((DOCS.parent / "Horizon/Results/H8.json").read_text())["variants"]["details"]
+        self.assertEqual(len(measured), 20)
+        for row in measured:
+            stage, fault = row["condition"].split("-")
+            p.select_option("#alert-call", stage)
+            p.select_option("#alert-start", "person" if row["requested"] else "auto")
+            p.select_option("#alert-fault", fault)
+            response = row["replies"][0 if stage == "basal" else 1]
+            self.assertEqual(p.locator("#alert-observation").inner_text(), observations[response])
+            self.assertEqual(p.locator("#alert-request").inner_text(), alerts[row["request"]])
+            self.assertTrue(p.locator("#alert-context").inner_text())
+            self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
 
     def test_mobile_menu_and_local_anchors(self):
         p = self.start(width=360)

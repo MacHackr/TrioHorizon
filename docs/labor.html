@@ -59,7 +59,7 @@
   <main id="inhalt" tabindex="-1">
     <div class="wrap lab-heading">
       <a class="text-link" href="index.html#ergebnisse"><svg class="icon back" aria-hidden="true" focusable="false"><use href="#arrow"></use></svg> Zur Projektseite</a>
-      <div class="chapter"><span>H1–H5</span> Datenlabor</div>
+      <div class="chapter"><span>H1–H8</span> Datenlabor</div>
       <h1>Welcher Ablauf <em>passt dazu?</em></h1>
       <p>Was lässt sich aus einem Status wirklich ablesen? Im Labor kannst du den Informationsstand verändern und sehen, welche der 48 synthetischen Abläufe dann noch möglich sind.</p>
     </div>
@@ -154,6 +154,7 @@
           <a class="text-link" href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Research/PROTOCOL.md">Vorab festgelegter Plan <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a>
           <a class="text-link" href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Research/FOLLOW_UP.md">Explorative Folgeversuche <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a>
           <a class="text-link" href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Research/BASELINE.md">Analyse von Trio 1.1.0 <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a>
+          <a class="text-link" href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Research/INTERRUPTIONS.md">Wartezeiten und Alarme <svg class="icon" aria-hidden="true" focusable="false"><use href="#external"></use></svg></a>
         </div>
       </div>
     </section>
@@ -211,6 +212,83 @@
           <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H5.md">Verbundener Versuch <svg class="icon " aria-hidden="true" focusable="false"><use href="#external"></use></svg></a></div>
         </div>
       </details>
+      <details class="simple" id="warten">
+        <summary><span>H6 · Was geschieht vor der Antwort?</span></summary>
+        <div class="measure">
+          <strong>68 von 68</strong>
+          <div><p>An allen 68 Wartepunkten in 52 Läufen zeigte Horizon einen begonnenen Aufruf mit offener Antwort. In 22 Paaren waren die verglichenen Bestandsdaten vor dem ersten Aufruf und beim Warten auf dessen Antwort identisch. Das galt auch für die Information aus der Basal-Logzeile.</p>
+            <p>Wir haben außerdem in 16 Testläufen beim ersten Basalaufruf das Abbruchsignal der Swift-Aufgabe gesetzt. In sechs davon folgte noch der Bolusaufruf. Das Verhalten war in allen drei Programmen gleich. Ein Task-Abbruch betrifft Software und beweist keinen Abbruch an der Pumpe.</p>
+            <a href="index.html?fall=pending#demo">Wartepunkt ansehen <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
+            <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H6.md">Ablauf und Grenzen <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+          </div>
+        </div>
+      </details>
+      <details class="simple" id="rueckstau">
+        <summary><span>H7 · Wenn die Ansicht nicht nachkommt</span></summary>
+        <div class="measure">
+          <strong>6.848</strong>
+          <div><p>In einem Stresstest haben wir 256 Läufe und 4.096 separate Meldungen zu 6.848 Eingängen kombiniert. Die neue Horizon-Fassung verarbeitet jeden Eingang. Für die Ansicht merkt sie jeweils eine Aktualisierung vor. Der frühere Horizon-Entwurf plante für jeden Eingang eine eigene Übergabe.</p>
+            <div class="probe js-only">
+              <label>Wann holt die Ansicht die Daten ab?
+                <span class="select"><select id="batch">
+                  <option value="1">Nach jedem Eingang</option>
+                  <option value="7" selected>Nach je sieben Eingängen</option>
+                  <option value="0">Erst am Schluss</option>
+                </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+              </label>
+              <div role="status" aria-atomic="true">
+                <dl>
+                  <div><dt>Wartende Aufgaben, maximal</dt><dd id="peak"></dd></div>
+                  <div><dt>Übergebene Wartezustände</dt><dd id="pending-count"></dd></div>
+                </dl>
+                <p id="batch-context"></p>
+              </div>
+            </div>
+            <p>Bei vollständig angehaltener Ansicht wartete eine Aufgabe gegenüber zuvor 6.848. Nach der Freigabe stimmte der gespeicherte Verlauf überein. Alle 512 Zwischenstände mit ausstehender Antwort entfielen in diesem Extremfall. Die Zahl der Übergaben sagt nichts darüber, was jemand tatsächlich sieht.</p>
+            <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H7.md">Zählweise und Zeitmessung <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+          </div>
+        </div>
+      </details>
+      <details class="simple" id="alarme">
+        <summary><span>H8 · Was unterscheidet einen Aufruffehler von einer Warnung?</span></summary>
+        <div class="measure">
+          <strong>227</strong>
+          <div><p>Pro Fassung erreichten 227 Alarmanforderungen aus 449 synthetischen Läufen den simulierten Empfänger. Kennungen, Inhalte und angeforderte Dringlichkeit blieben gleich. Hier lassen sich die 20 gezielten Fehlervarianten vergleichen.</p>
+            <div class="probe js-only">
+              <div class="probe-inputs">
+                <label>Aufruf mit Fehler
+                  <span class="select"><select id="alert-call">
+                    <option value="basal">Basalrate</option><option value="bolus">Bolus</option>
+                  </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+                </label>
+                <label>Start des Loops
+                  <span class="select"><select id="alert-start">
+                    <option value="auto">Im Hintergrund</option><option value="person">Von der Person</option>
+                  </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+                </label>
+              </div>
+              <label>Fehler im Testtreiber
+                <span class="select"><select id="alert-fault">
+                  <option value="error">Kommunikationsfehler</option>
+                  <option value="uncertain">Abgabe ungewiss</option>
+                  <option value="nested" selected>Innerer Fehler ungewiss</option>
+                  <option value="unack">Empfang unbestätigt</option>
+                  <option value="occluded">Hinweis auf Verschluss</option>
+                </select><svg class="icon turn" aria-hidden="true"><use href="#chevron"></use></svg></span>
+              </label>
+              <div role="status" aria-atomic="true">
+                <dl>
+                  <div><dt>Horizon am Aufruf</dt><dd id="alert-observation"></dd></div>
+                  <div><dt>Alarmanforderung von Trio</dt><dd id="alert-request"></dd></div>
+                </dl>
+                <p id="alert-context"></p>
+              </div>
+            </div>
+            <p>Bei acht verschachtelten Fehlern erkannte Trio Hinweise auf ungewisse Abgabe im Fehlertext. Horizon beschrieb den äußeren Fehler. Die ursprüngliche Warnung bleibt eigenständig. Ob ein Alarm auf einem Gerät ankommt, wurde nicht geprüft.</p>
+            <a href="https://github.com/MacHackr/TrioHorizon/blob/custom/development/Horizon/Results/H8.md">Klassifikation und Wiederholungen <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+          </div>
+        </div>
+      </details>
     </section>
 
     <section id="grenzen" class="wrap section limit" aria-labelledby="limits-title" tabindex="-1">
@@ -218,7 +296,7 @@
       <h2 id="limits-title">Was wurde <em>nicht geprüft?</em></h2>
       <div class="finding">
         <div><h3>Ausgeführt unter Linux</h3>
-          <p>Swift-Kerntests, ausgewählte Release-Funktionen mit Testdoubles und die Szenarien H1 bis H5. Die simulierten Programme verwenden die festgeschriebene Basis <a href="https://github.com/MacHackr/TrioHorizon/tree/3491b2b12894cabc5701f9b036be00e25c685485">3491b2b</a>. Die ursprünglichen Dateien werden ohne Forschungsschalter auf Übereinstimmung geprüft.</p>
+          <p>Swift-Kerntests, ausgewählte Release-Funktionen mit Testdoubles und die Versuche H1 bis H8. Die Vergleiche mit Trio verwenden die festgeschriebene Basis <a href="https://github.com/MacHackr/TrioHorizon/tree/3491b2b12894cabc5701f9b036be00e25c685485">3491b2b</a>. Die ursprünglichen Dateien werden ohne Forschungsschalter auf Übereinstimmung geprüft.</p>
           <p>Im unveränderten Algorithmuspaket weicht ein parametrisierter Vergleich bei vier Szenarien von den hinterlegten Erwartungen ab. Die Rundung der Basalrate erklärt die Abweichungen im Codevergleich. Referenzwerte und Algorithmus blieben unangetastet.</p>
         </div>
         <div><h3>Ausstehend</h3>

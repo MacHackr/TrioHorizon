@@ -110,7 +110,7 @@ struct HorizonTextTests {
                 let summary = copy.summary(row)
                 #expect(summary.basal == copy.reply(row.basal))
                 #expect(summary.bolus == copy.reply(row.bolus))
-                #expect((summary.caveat != nil) == (row.hasLinkProblem || row.hasReportProblem))
+                #expect((summary.caveat != nil) == (row.hasLinkProblem || row.hasReportProblem || condition == .error))
                 #expect(!summary.headline.isEmpty && !summary.details.isEmpty)
             }
         }
@@ -127,6 +127,22 @@ struct HorizonTextTests {
         #expect(en.boundary.contains("cannot confirm or rule out insulin delivery"))
         let mismatch = de.summary(history([.copied]).records[0])
         #expect(mismatch.caveat != nil && mismatch.details.last?.contains("verschiedene Zeilen") == true)
+    }
+
+    @Test func genericErrorCanCoincideWithAlertAndMatchingProblem() throws {
+        let events: [HorizonEvent] = [
+            .began(Date()), .created, .calculationReady, .automatic, .selected(.different),
+            .calling(.basal), .failed(uncertain: false), .reported(.different, readToWrite: .same)
+        ]
+        var item = HorizonRecord(id: 1)
+        for (index, event) in events.enumerated() {
+            item.receive(.init(run: 1, index: index, event: event))
+        }
+        let message = try #require(HorizonText.german.summary(item).caveat)
+        #expect(message.contains("Datensatzkennungen") && message.contains("keine Alarme"))
+        let english = try #require(HorizonText.english.summary(item).caveat)
+        #expect(english.contains("identifiers") && english.contains("does not show alerts"))
+        #expect(!item.hasUncertainReply && item.basal == .error)
     }
 }
 

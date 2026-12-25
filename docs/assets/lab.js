@@ -124,4 +124,54 @@
     setTimeout(() => URL.revokeObjectURL(target.href), 5000);
   });
   change(active, false);
+
+  const number = n => n.toLocaleString("de-DE");
+  function showBacklog() {
+    const value = Number(byId("batch").value);
+    const row = data.backlog.find(r => r.batch === value);
+    const compare = key => "Früher " + number(row.initial[key]) + " · jetzt " + number(row.coalesced[key]);
+    write("peak", compare("peakQueued"));
+    write("pending-count", compare("pendingSnapshots"));
+    let message = "Die Ansicht kann alle Eingänge sofort verarbeiten. Es gibt keinen Rückstau.";
+    if (value === 0) message = "Es bleibt eine einzige Übergabe am Ende. Die offenen Antworten sind dann schon eingetroffen.";
+    if (value === 7) message = "Von " + number(row.initial.jobs) + " Übergaben bleiben " + number(row.coalesced.jobs) +
+      ". Ein kurzer Wartezustand kann zwischen zwei Abholungen liegen.";
+    write("batch-context", message);
+  }
+  byId("batch").addEventListener("change", showBacklog);
+  showBacklog();
+
+  const categories = {
+    deliveryUncertain: "Abgabe ungewiss", occlusion: "Verschluss", commsTransient: "Kommunikationsfehler"
+  };
+  const levels = { critical: "kritisch", active: "aktiv" };
+  function showAlert() {
+    const stage = byId("alert-call").value;
+    const initiated = byId("alert-start").value === "person";
+    const fault = byId("alert-fault").value;
+    const row = data.alerts.find(r => r.requested === initiated && r.condition === stage + "-" + fault);
+    const direct = row.replies[stage === "basal" ? 0 : 1];
+    write("alert-observation", data.demo.phrases[direct]);
+    write("alert-request", row.request
+      ? categories[row.request] + " · " + levels[row.level] : "Vorerst zurückgehalten");
+    const explanations = {
+      error: initiated
+        ? "Bei einem von der Person gestarteten Loop reicht Trio diesen Fehler sofort weiter."
+        : "Beim ersten Auftreten wartet die Automatik. Vergleiche denselben Fehler nach einem Start durch die Person.",
+      uncertain: "Der Treiber meldet ausdrücklich ungewisse Abgabe. Beide Softwarewege greifen diese Information auf.",
+      nested: "In einem Kommunikationsfehler steckt eine Meldung über ungewisse Abgabe. Trio erkennt sie im Fehlertext.",
+      unack: "Im Fehlertext steht, dass der Empfang unbestätigt ist. Trio ordnet das als ungewisse Abgabe ein.",
+      occluded: "Der Fehlertext nennt einen Verschluss. Die Aufrufantwort allein gibt darüber keine Auskunft."
+    };
+    write("alert-context", explanations[fault]);
+  }
+  for (const id of ["alert-call", "alert-start", "alert-fault"]) byId(id).addEventListener("change", showAlert);
+  showAlert();
+
+  function revealExperiment() {
+    const target = byId(location.hash.slice(1));
+    if (target?.matches(".experiments details")) target.open = true;
+  }
+  revealExperiment();
+  addEventListener("hashchange", revealExperiment);
 })();

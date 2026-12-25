@@ -97,22 +97,27 @@ enum HorizonText: CaseIterable, Sendable {
     }
 
     func summary(_ item: HorizonRecord) -> HorizonSummary {
-        let caveat: String?
+        let matching: String?
         if item.hasUnverifiedSignal {
-            caveat = text(
+            matching = text(
                 "Unbestätigter Hinweis auf ungewisse Abgabe in der lückenhaften Spur. Keine sichere Zuordnung.",
                 "Unverified mention of uncertain delivery in the incomplete record. No reliable attribution."
             )
         } else if item.link == .different || item.mark == .different || item.readToWrite == .different {
-            caveat = text("Die Datensatzkennungen passen nicht zusammen.", "The record identifiers do not match.")
+            matching = text("Die Datensatzkennungen passen nicht zusammen.", "The record identifiers do not match.")
         } else if item.hasLinkProblem || item.hasReportProblem {
-            caveat = text("Speicherung oder Zuordnung unklar.", "Storage or record matching is unclear.")
+            matching = text("Speicherung oder Zuordnung unklar.", "Storage or record matching is unclear.")
         } else {
-            caveat = nil
+            matching = nil
         }
+        let scope = item.basal == .error || item.bolus == .error ? text(
+            "Trio kann bei diesem Fehler auch vor ungewisser Abgabe warnen. Das Protokoll erfasst keine Alarme.",
+            "Trio may also warn of uncertain delivery for this error. This record does not show alerts."
+        ) : nil
+        let notices = [matching, scope].compactMap { $0 }
         return HorizonSummary(
             headline: headline(item), basal: reply(item.basal), bolus: reply(item.bolus),
-            caveat: caveat, details: provenance(item)
+            caveat: notices.isEmpty ? nil : notices.joined(separator: " "), details: provenance(item)
         )
     }
 

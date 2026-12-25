@@ -1,0 +1,2972 @@
+{
+  "H1": {
+    "cases": [
+      {
+        "groups": {
+          "extended": 1,
+          "status": 1
+        },
+        "markers": [],
+        "name": "closed/idle/ok/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 2,
+          "status": 2
+        },
+        "markers": [],
+        "name": "closed/idle/suspended/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 3,
+          "status": 3
+        },
+        "markers": [],
+        "name": "closed/idle/manual/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 4,
+          "status": 4
+        },
+        "markers": [],
+        "name": "open/idle/ok/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 5,
+          "status": 5
+        },
+        "markers": [
+          "basalReturned"
+        ],
+        "name": "closed/basal/ok/first/60",
+        "replies": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 6,
+          "status": 2
+        },
+        "markers": [],
+        "name": "closed/basal/suspended/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 7,
+          "status": 3
+        },
+        "markers": [],
+        "name": "closed/basal/manual/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 8,
+          "status": 4
+        },
+        "markers": [],
+        "name": "open/basal/ok/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 9,
+          "status": 6
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/basal/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 10,
+          "status": 7
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/basal/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 11,
+          "status": 8
+        },
+        "markers": [
+          "bolusReturned"
+        ],
+        "name": "closed/bolus/ok/first/60",
+        "replies": [
+          "notCalled",
+          "returned"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 12,
+          "status": 2
+        },
+        "markers": [],
+        "name": "closed/bolus/suspended/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 13,
+          "status": 3
+        },
+        "markers": [],
+        "name": "closed/bolus/manual/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 14,
+          "status": 4
+        },
+        "markers": [],
+        "name": "open/bolus/ok/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 15,
+          "status": 6
+        },
+        "markers": [
+          "bolusFailed"
+        ],
+        "name": "closed/bolus/bolus-error/first/60",
+        "replies": [
+          "notCalled",
+          "error"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 16,
+          "status": 7
+        },
+        "markers": [
+          "bolusFailed"
+        ],
+        "name": "closed/bolus/bolus-uncertain/first/60",
+        "replies": [
+          "notCalled",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 17,
+          "status": 9
+        },
+        "markers": [
+          "basalReturned",
+          "bolusReturned"
+        ],
+        "name": "closed/both/ok/first/60",
+        "replies": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 18,
+          "status": 2
+        },
+        "markers": [],
+        "name": "closed/both/suspended/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 19,
+          "status": 3
+        },
+        "markers": [],
+        "name": "closed/both/manual/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 20,
+          "status": 4
+        },
+        "markers": [],
+        "name": "open/both/ok/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 21,
+          "status": 6
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/both/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 22,
+          "status": 7
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/both/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 21,
+          "status": 6
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/both/bolus-error/first/60",
+        "replies": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 22,
+          "status": 7
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/both/bolus-uncertain/first/60",
+        "replies": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 23,
+          "status": 1
+        },
+        "markers": [],
+        "name": "closed/idle/ok/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 24,
+          "status": 10
+        },
+        "markers": [],
+        "name": "closed/idle/suspended/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 25,
+          "status": 11
+        },
+        "markers": [],
+        "name": "closed/idle/manual/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 26,
+          "status": 12
+        },
+        "markers": [],
+        "name": "open/idle/ok/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 27,
+          "status": 5
+        },
+        "markers": [
+          "basalReturned"
+        ],
+        "name": "closed/basal/ok/prior/60",
+        "replies": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 28,
+          "status": 10
+        },
+        "markers": [],
+        "name": "closed/basal/suspended/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 29,
+          "status": 11
+        },
+        "markers": [],
+        "name": "closed/basal/manual/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 30,
+          "status": 12
+        },
+        "markers": [],
+        "name": "open/basal/ok/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 31,
+          "status": 13
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/basal/basal-error/prior/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 32,
+          "status": 14
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/basal/basal-uncertain/prior/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 33,
+          "status": 8
+        },
+        "markers": [
+          "bolusReturned"
+        ],
+        "name": "closed/bolus/ok/prior/60",
+        "replies": [
+          "notCalled",
+          "returned"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 34,
+          "status": 10
+        },
+        "markers": [],
+        "name": "closed/bolus/suspended/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 35,
+          "status": 11
+        },
+        "markers": [],
+        "name": "closed/bolus/manual/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 36,
+          "status": 12
+        },
+        "markers": [],
+        "name": "open/bolus/ok/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 37,
+          "status": 13
+        },
+        "markers": [
+          "bolusFailed"
+        ],
+        "name": "closed/bolus/bolus-error/prior/60",
+        "replies": [
+          "notCalled",
+          "error"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 38,
+          "status": 14
+        },
+        "markers": [
+          "bolusFailed"
+        ],
+        "name": "closed/bolus/bolus-uncertain/prior/60",
+        "replies": [
+          "notCalled",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 39,
+          "status": 9
+        },
+        "markers": [
+          "basalReturned",
+          "bolusReturned"
+        ],
+        "name": "closed/both/ok/prior/60",
+        "replies": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 40,
+          "status": 10
+        },
+        "markers": [],
+        "name": "closed/both/suspended/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 41,
+          "status": 11
+        },
+        "markers": [],
+        "name": "closed/both/manual/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 42,
+          "status": 12
+        },
+        "markers": [],
+        "name": "open/both/ok/prior/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 43,
+          "status": 13
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/both/basal-error/prior/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 44,
+          "status": 14
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/both/basal-uncertain/prior/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 43,
+          "status": 13
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/both/bolus-error/prior/60",
+        "replies": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 44,
+          "status": 14
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/both/bolus-uncertain/prior/60",
+        "replies": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      }
+    ],
+    "questions": 96,
+    "scores": {
+      "extended": {
+        "anyLoss": {
+          "allMarkersWitness": {
+            "first": 21,
+            "received": [],
+            "second": 23
+          },
+          "complete": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "guaranteed": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80
+          ],
+          "smallestFullMasks": [],
+          "unchanged": [
+            80,
+            88,
+            80,
+            88,
+            88,
+            96,
+            88,
+            96,
+            88,
+            88,
+            88,
+            88,
+            96,
+            96,
+            96,
+            96
+          ]
+        },
+        "either": {
+          "allMarkersWitness": null,
+          "complete": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            48,
+            40,
+            48
+          ],
+          "guaranteed": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            96,
+            80,
+            96
+          ],
+          "smallestFullMasks": [
+            13
+          ],
+          "unchanged": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            96,
+            80,
+            96,
+            80,
+            96,
+            80,
+            96,
+            96,
+            96,
+            96,
+            96
+          ]
+        },
+        "exact": {
+          "allMarkersWitness": null,
+          "complete": [
+            40,
+            48,
+            40,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48
+          ],
+          "guaranteed": [
+            80,
+            96,
+            80,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96
+          ],
+          "smallestFullMasks": [
+            1,
+            4,
+            8
+          ],
+          "unchanged": [
+            80,
+            96,
+            80,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96
+          ]
+        },
+        "insert": {
+          "allMarkersWitness": null,
+          "complete": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            48,
+            40,
+            48,
+            40,
+            48,
+            40,
+            48
+          ],
+          "guaranteed": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            96,
+            80,
+            96,
+            80,
+            96,
+            80,
+            96
+          ],
+          "smallestFullMasks": [
+            9
+          ],
+          "unchanged": [
+            80,
+            88,
+            80,
+            88,
+            88,
+            96,
+            88,
+            96,
+            88,
+            96,
+            88,
+            96,
+            96,
+            96,
+            96,
+            96
+          ]
+        },
+        "omit": {
+          "allMarkersWitness": null,
+          "complete": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            48,
+            40,
+            48,
+            40,
+            48,
+            40,
+            48
+          ],
+          "guaranteed": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            96,
+            80,
+            96,
+            80,
+            96,
+            80,
+            96
+          ],
+          "smallestFullMasks": [
+            9
+          ],
+          "unchanged": [
+            80,
+            88,
+            80,
+            88,
+            88,
+            96,
+            88,
+            96,
+            88,
+            96,
+            88,
+            96,
+            96,
+            96,
+            96,
+            96
+          ]
+        },
+        "oneEach": {
+          "allMarkersWitness": {
+            "first": 21,
+            "received": [
+              "basalReturned"
+            ],
+            "second": 23
+          },
+          "complete": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "guaranteed": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80
+          ],
+          "smallestFullMasks": [],
+          "unchanged": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            96,
+            80,
+            96,
+            80,
+            96,
+            80,
+            96
+          ]
+        }
+      },
+      "status": {
+        "anyLoss": {
+          "allMarkersWitness": {
+            "first": 9,
+            "received": [],
+            "second": 15
+          },
+          "complete": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "guaranteed": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "smallestFullMasks": [],
+          "unchanged": [
+            64,
+            72,
+            64,
+            72,
+            80,
+            88,
+            80,
+            88,
+            72,
+            76,
+            72,
+            76,
+            88,
+            92,
+            88,
+            92
+          ]
+        },
+        "either": {
+          "allMarkersWitness": {
+            "first": 9,
+            "received": [],
+            "second": 15
+          },
+          "complete": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "guaranteed": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            68,
+            64,
+            68
+          ],
+          "smallestFullMasks": [],
+          "unchanged": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            68,
+            64,
+            68,
+            64,
+            68,
+            64,
+            68,
+            88,
+            88,
+            88,
+            88
+          ]
+        },
+        "exact": {
+          "allMarkersWitness": null,
+          "complete": [
+            32,
+            36,
+            32,
+            36,
+            40,
+            48,
+            40,
+            48,
+            40,
+            48,
+            40,
+            48,
+            40,
+            48,
+            40,
+            48
+          ],
+          "guaranteed": [
+            64,
+            72,
+            64,
+            72,
+            88,
+            96,
+            88,
+            96,
+            88,
+            96,
+            88,
+            96,
+            88,
+            96,
+            88,
+            96
+          ],
+          "smallestFullMasks": [
+            5,
+            9
+          ],
+          "unchanged": [
+            64,
+            72,
+            64,
+            72,
+            88,
+            96,
+            88,
+            96,
+            88,
+            96,
+            88,
+            96,
+            88,
+            96,
+            88,
+            96
+          ]
+        },
+        "insert": {
+          "allMarkersWitness": {
+            "first": 9,
+            "received": [
+              "basalFailed",
+              "bolusFailed"
+            ],
+            "second": 15
+          },
+          "complete": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "guaranteed": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            68,
+            64,
+            68,
+            64,
+            68,
+            64,
+            68
+          ],
+          "smallestFullMasks": [],
+          "unchanged": [
+            64,
+            64,
+            64,
+            64,
+            72,
+            76,
+            72,
+            76,
+            80,
+            84,
+            80,
+            84,
+            88,
+            92,
+            88,
+            92
+          ]
+        },
+        "omit": {
+          "allMarkersWitness": {
+            "first": 9,
+            "received": [],
+            "second": 15
+          },
+          "complete": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "guaranteed": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            68,
+            64,
+            68,
+            64,
+            68,
+            64,
+            68
+          ],
+          "smallestFullMasks": [],
+          "unchanged": [
+            64,
+            72,
+            64,
+            72,
+            80,
+            88,
+            80,
+            88,
+            72,
+            76,
+            72,
+            76,
+            88,
+            92,
+            88,
+            92
+          ]
+        },
+        "oneEach": {
+          "allMarkersWitness": {
+            "first": 9,
+            "received": [],
+            "second": 15
+          },
+          "complete": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "guaranteed": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "smallestFullMasks": [],
+          "unchanged": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            68,
+            64,
+            68,
+            64,
+            68,
+            64,
+            68
+          ]
+        }
+      }
+    },
+    "twoCallCheck": {
+      "either": {
+        "correctPairs": 68,
+        "withheldPairs": 0,
+        "wrongPairs": 0
+      },
+      "eligible": 8,
+      "oneEach": {
+        "correctPairs": 56,
+        "withheldPairs": 48,
+        "wrongPairs": 0
+      }
+    }
+  },
+  "H5": {
+    "cases": [
+      {
+        "groups": {
+          "extended": 1,
+          "status": 1
+        },
+        "markers": [
+          "basalReturned"
+        ],
+        "name": "closed/low-bg-falling/ok/first/60",
+        "replies": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 2,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/low-bg-falling/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 3,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/low-bg-falling/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 4,
+          "status": 4
+        },
+        "markers": [
+          "basalReturned",
+          "bolusReturned"
+        ],
+        "name": "closed/high-bg-rising-smb/ok/first/60",
+        "replies": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 5,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/high-bg-rising-smb/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 6,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/high-bg-rising-smb/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 5,
+          "status": 2
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/high-bg-rising-smb/bolus-error/first/60",
+        "replies": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 6,
+          "status": 3
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/high-bg-rising-smb/bolus-uncertain/first/60",
+        "replies": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 7,
+          "status": 5
+        },
+        "markers": [
+          "basalReturned",
+          "bolusReturned"
+        ],
+        "name": "closed/post-meal-cob-active/ok/first/60",
+        "replies": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 8,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/post-meal-cob-active/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 9,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/post-meal-cob-active/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 8,
+          "status": 2
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/post-meal-cob-active/bolus-error/first/60",
+        "replies": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 9,
+          "status": 3
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/post-meal-cob-active/bolus-uncertain/first/60",
+        "replies": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 10,
+          "status": 6
+        },
+        "markers": [
+          "basalReturned"
+        ],
+        "name": "closed/temp-target-active/ok/first/60",
+        "replies": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 11,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/temp-target-active/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 12,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/temp-target-active/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 13,
+          "status": 7
+        },
+        "markers": [
+          "basalReturned",
+          "bolusReturned"
+        ],
+        "name": "closed/override-active/ok/first/60",
+        "replies": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 14,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/override-active/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 15,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/override-active/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 14,
+          "status": 2
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/override-active/bolus-error/first/60",
+        "replies": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 15,
+          "status": 3
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/override-active/bolus-uncertain/first/60",
+        "replies": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 16,
+          "status": 8
+        },
+        "markers": [
+          "basalReturned",
+          "bolusReturned"
+        ],
+        "name": "closed/dynamic-isf-logarithmic/ok/first/60",
+        "replies": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 17,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/dynamic-isf-logarithmic/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 18,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/dynamic-isf-logarithmic/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 17,
+          "status": 2
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/dynamic-isf-logarithmic/bolus-error/first/60",
+        "replies": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 18,
+          "status": 3
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/dynamic-isf-logarithmic/bolus-uncertain/first/60",
+        "replies": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 19,
+          "status": 9
+        },
+        "markers": [
+          "basalReturned",
+          "bolusReturned"
+        ],
+        "name": "closed/dynamic-isf-sigmoid/ok/first/60",
+        "replies": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 20,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/dynamic-isf-sigmoid/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 21,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/dynamic-isf-sigmoid/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 20,
+          "status": 2
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/dynamic-isf-sigmoid/bolus-error/first/60",
+        "replies": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 21,
+          "status": 3
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/dynamic-isf-sigmoid/bolus-uncertain/first/60",
+        "replies": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 22,
+          "status": 10
+        },
+        "markers": [
+          "basalReturned",
+          "bolusReturned"
+        ],
+        "name": "closed/autosens-resistance/ok/first/60",
+        "replies": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 23,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/autosens-resistance/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 24,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/autosens-resistance/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 23,
+          "status": 2
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/autosens-resistance/bolus-error/first/60",
+        "replies": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 24,
+          "status": 3
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/autosens-resistance/bolus-uncertain/first/60",
+        "replies": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 25,
+          "status": 11
+        },
+        "markers": [
+          "basalReturned"
+        ],
+        "name": "closed/autosens-sensitivity/ok/first/60",
+        "replies": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 26,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/autosens-sensitivity/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 27,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/autosens-sensitivity/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 28,
+          "status": 12
+        },
+        "markers": [
+          "basalReturned"
+        ],
+        "name": "closed/smb-disabled-temp-only/ok/first/60",
+        "replies": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 29,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/smb-disabled-temp-only/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 30,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/smb-disabled-temp-only/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 31,
+          "status": 13
+        },
+        "markers": [
+          "basalReturned",
+          "bolusReturned"
+        ],
+        "name": "closed/suspend-resume/ok/first/60",
+        "replies": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 32,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/suspend-resume/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 33,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/suspend-resume/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 32,
+          "status": 2
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/suspend-resume/bolus-error/first/60",
+        "replies": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 33,
+          "status": 3
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/suspend-resume/bolus-uncertain/first/60",
+        "replies": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 34,
+          "status": 14
+        },
+        "markers": [
+          "basalReturned"
+        ],
+        "name": "closed/dense-pump-history-24h/ok/first/60",
+        "replies": [
+          "returned",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 35,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/dense-pump-history-24h/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 36,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/dense-pump-history-24h/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 37,
+          "status": 15
+        },
+        "markers": [],
+        "name": "closed/stale-bg-error/ok/first/60",
+        "replies": [
+          "notCalled",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 4,
+          "status": 4
+        },
+        "markers": [
+          "basalReturned",
+          "bolusReturned"
+        ],
+        "name": "closed/winter-standard-time/ok/first/60",
+        "replies": [
+          "returned",
+          "returned"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 5,
+          "status": 2
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/winter-standard-time/basal-error/first/60",
+        "replies": [
+          "error",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 6,
+          "status": 3
+        },
+        "markers": [
+          "basalFailed"
+        ],
+        "name": "closed/winter-standard-time/basal-uncertain/first/60",
+        "replies": [
+          "uncertainDelivery",
+          "notCalled"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 5,
+          "status": 2
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/winter-standard-time/bolus-error/first/60",
+        "replies": [
+          "returned",
+          "error"
+        ]
+      },
+      {
+        "groups": {
+          "extended": 6,
+          "status": 3
+        },
+        "markers": [
+          "basalReturned",
+          "bolusFailed"
+        ],
+        "name": "closed/winter-standard-time/bolus-uncertain/first/60",
+        "replies": [
+          "returned",
+          "uncertainDelivery"
+        ]
+      }
+    ],
+    "questions": 112,
+    "scores": {
+      "extended": {
+        "anyLoss": {
+          "allMarkersWitness": {
+            "first": 5,
+            "received": [],
+            "second": 7
+          },
+          "complete": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "guaranteed": [
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48
+          ],
+          "smallestFullMasks": [],
+          "unchanged": [
+            48,
+            80,
+            48,
+            80,
+            80,
+            112,
+            80,
+            112,
+            80,
+            80,
+            80,
+            80,
+            112,
+            112,
+            112,
+            112
+          ]
+        },
+        "either": {
+          "allMarkersWitness": null,
+          "complete": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            56,
+            24,
+            56
+          ],
+          "guaranteed": [
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            112,
+            48,
+            112
+          ],
+          "smallestFullMasks": [
+            13
+          ],
+          "unchanged": [
+            48,
+            48,
+            48,
+            48,
+            48,
+            112,
+            48,
+            112,
+            48,
+            112,
+            48,
+            112,
+            112,
+            112,
+            112,
+            112
+          ]
+        },
+        "exact": {
+          "allMarkersWitness": null,
+          "complete": [
+            24,
+            56,
+            24,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56
+          ],
+          "guaranteed": [
+            48,
+            112,
+            48,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112
+          ],
+          "smallestFullMasks": [
+            1,
+            4,
+            8
+          ],
+          "unchanged": [
+            48,
+            112,
+            48,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112
+          ]
+        },
+        "insert": {
+          "allMarkersWitness": null,
+          "complete": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            56,
+            24,
+            56,
+            24,
+            56,
+            24,
+            56
+          ],
+          "guaranteed": [
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            112,
+            48,
+            112,
+            48,
+            112,
+            48,
+            112
+          ],
+          "smallestFullMasks": [
+            9
+          ],
+          "unchanged": [
+            48,
+            80,
+            48,
+            80,
+            80,
+            112,
+            80,
+            112,
+            80,
+            112,
+            80,
+            112,
+            112,
+            112,
+            112,
+            112
+          ]
+        },
+        "omit": {
+          "allMarkersWitness": null,
+          "complete": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            56,
+            24,
+            56,
+            24,
+            56,
+            24,
+            56
+          ],
+          "guaranteed": [
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            112,
+            48,
+            112,
+            48,
+            112,
+            48,
+            112
+          ],
+          "smallestFullMasks": [
+            9
+          ],
+          "unchanged": [
+            48,
+            80,
+            48,
+            80,
+            80,
+            112,
+            80,
+            112,
+            80,
+            112,
+            80,
+            112,
+            112,
+            112,
+            112,
+            112
+          ]
+        },
+        "oneEach": {
+          "allMarkersWitness": {
+            "first": 5,
+            "received": [
+              "basalReturned"
+            ],
+            "second": 7
+          },
+          "complete": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "guaranteed": [
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48
+          ],
+          "smallestFullMasks": [],
+          "unchanged": [
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            112,
+            48,
+            112,
+            48,
+            112,
+            48,
+            112
+          ]
+        }
+      },
+      "status": {
+        "anyLoss": {
+          "allMarkersWitness": {
+            "first": 2,
+            "received": [],
+            "second": 7
+          },
+          "complete": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "guaranteed": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28
+          ],
+          "smallestFullMasks": [],
+          "unchanged": [
+            28,
+            60,
+            28,
+            60,
+            80,
+            112,
+            80,
+            112,
+            60,
+            60,
+            60,
+            60,
+            112,
+            112,
+            112,
+            112
+          ]
+        },
+        "either": {
+          "allMarkersWitness": null,
+          "complete": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            56,
+            14,
+            56
+          ],
+          "guaranteed": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            112,
+            28,
+            112
+          ],
+          "smallestFullMasks": [
+            13
+          ],
+          "unchanged": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            112,
+            28,
+            112,
+            28,
+            112,
+            28,
+            112,
+            112,
+            112,
+            112,
+            112
+          ]
+        },
+        "exact": {
+          "allMarkersWitness": null,
+          "complete": [
+            14,
+            56,
+            14,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56
+          ],
+          "guaranteed": [
+            28,
+            112,
+            28,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112
+          ],
+          "smallestFullMasks": [
+            1,
+            4,
+            8
+          ],
+          "unchanged": [
+            28,
+            112,
+            28,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112,
+            112
+          ]
+        },
+        "insert": {
+          "allMarkersWitness": null,
+          "complete": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            56,
+            14,
+            56,
+            14,
+            56,
+            14,
+            56
+          ],
+          "guaranteed": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            112,
+            28,
+            112,
+            28,
+            112,
+            28,
+            112
+          ],
+          "smallestFullMasks": [
+            9
+          ],
+          "unchanged": [
+            28,
+            80,
+            28,
+            80,
+            60,
+            112,
+            60,
+            112,
+            80,
+            112,
+            80,
+            112,
+            112,
+            112,
+            112,
+            112
+          ]
+        },
+        "omit": {
+          "allMarkersWitness": null,
+          "complete": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            56,
+            14,
+            56,
+            14,
+            56,
+            14,
+            56
+          ],
+          "guaranteed": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            112,
+            28,
+            112,
+            28,
+            112,
+            28,
+            112
+          ],
+          "smallestFullMasks": [
+            9
+          ],
+          "unchanged": [
+            28,
+            60,
+            28,
+            60,
+            80,
+            112,
+            80,
+            112,
+            60,
+            112,
+            60,
+            112,
+            112,
+            112,
+            112,
+            112
+          ]
+        },
+        "oneEach": {
+          "allMarkersWitness": {
+            "first": 2,
+            "received": [
+              "basalReturned"
+            ],
+            "second": 7
+          },
+          "complete": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "guaranteed": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28
+          ],
+          "smallestFullMasks": [],
+          "unchanged": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            112,
+            28,
+            112,
+            28,
+            112,
+            28,
+            112
+          ]
+        }
+      }
+    },
+    "twoCallCheck": {
+      "either": {
+        "correctPairs": 272,
+        "withheldPairs": 0,
+        "wrongPairs": 0
+      },
+      "eligible": 32,
+      "oneEach": {
+        "correctPairs": 224,
+        "withheldPairs": 192,
+        "wrongPairs": 0
+      }
+    }
+  },
+  "executionDifferences": 0,
+  "markerOrder": [
+    "basalReturned",
+    "bolusReturned",
+    "basalFailed",
+    "bolusFailed"
+  ],
+  "pairedRuns": {
+    "H1": 48,
+    "H5": 70
+  },
+  "reference": "3491b2b12894cabc5701f9b036be00e25c685485"
+}

@@ -17,7 +17,7 @@ python3 Horizon/verify.py
 python3 Horizon/verify.py --release --web
 ```
 
-- `--quick` prüft die Trennung von App und Forschungscode, den Swift-Kern, die Aufgabenzuordnung und den Webexport einschließlich der 48 Vergleichsfälle. Der vollständige Lauf prüft zusätzlich die Release-Szenarien, die Charakterisierung und H1 bis H8. Die Zeitwerte in H7 werden aus den hinterlegten Blöcken nachgerechnet.
+- `--quick` prüft die Trennung von App und Forschungscode, den Swift-Kern, die Aufgabenzuordnung und den Webexport einschließlich der 48 Vergleichsfälle. Der vollständige Lauf prüft zusätzlich die Release-Szenarien, die Charakterisierung und H1 bis H9. Die Zeitwerte in H7 werden aus den hinterlegten Blöcken nachgerechnet.
 - `--release` aktiviert die Optimierung für die Swift-Pakettests. `--web` ergänzt die [Browsertests](../Site/README.md). Die Prüfung für das Apple-SDK ist bei fehlendem Xcode ausdrücklich als übersprungen markiert. Details stehen in `build/horizon/verify/`.
 - `--reference` startet zusätzlich die **beiden ursprünglichen Testsuiten**. Der [separate Läufer](legacy.py) entpackt hierzu die benötigten Pfade aus dem exakt fixierten Git-Objekt mit `git archive` und `tar` in ein temporäres Verzeichnis unter `build/horizon/`. Er setzt die Testoptionen aus dem [Referenzprotokoll](../../DEVELOPMENT_LOG.md#referenztests-unter-linux), deaktiviert die Aufzeichnung neuer Referenzwerte und stellt unter Linux den lokalen Kompatibilitätsadapter bereit. Ein fehlgeschlagener Test bleibt ein Fehler mit Exitcode 1, auch bei den vier bekannten Abweichungen. Die Zusammenfassung liegt in `build/horizon/reference-status.json`.
 
@@ -141,6 +141,15 @@ python3 Horizon/Lab/alerts.py
 ```
 
 [H8](../Results/H8.md) benötigt das fixierte LoopKit-Submodul wie H4. Der Laborschalter `HORIZON_ALERTS` verknüpft die Ausführung mit der Fehlerverarbeitung und dem [stillen Empfängerdouble](AlertOutput.swift.in). Drei Builds mit je 449 Eingaben. [H8.json](../Results/H8.json) enthält Zähler und die gezielten Fehler- und Zeitvarianten, keine App-Protokolle oder Meldungsinhalte. Kein Alarm wird ausgelöst.
+
+## Aussagekraft vorhandener Diagnosemeldungen
+
+```bash
+python3 Horizon/Lab/test_diagnostics.py
+python3 Horizon/Lab/diagnostics.py
+```
+
+[H9](../Results/H9.md) führt die 48 Hauptfälle und 70 verbundenen Läufe je Programm erneut aus. Das Logger-Double beobachtet ausschließlich die vier Meldungsarten. [H9.json](../Results/H9.json) enthält die dadurch gemessenen Folgen und den Vergleich bei jeder Auswahl. Die Positionsnummer in den Ergebnislisten ist eine Bitmaske ab 0. Die Werte 1, 2, 4 und 8 stehen in der Reihenfolge von `markerOrder` für Basalrückkehr, Bolusrückkehr, Basalfehler und Bolusfehler. `guaranteed` zählt Fragen mit eindeutiger Antwort bei jeder zugelassenen Störung, `complete` die Läufe mit zwei solchen Antworten. `unchanged` beschränkt den Empfang auf die Originalfolge, während die Auswertung weiterhin Störungen für möglich hält. Gruppenkennungen und einbasierte Fallnummern sind jeweils lokal für einen Datensatz und Informationsstand.
 
 ## Trennung von App und Experiment
 

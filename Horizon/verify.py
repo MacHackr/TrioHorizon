@@ -14,6 +14,7 @@ EXPERIMENTS = [
     ("plans", "frosty"), ("characterization", "test_frosty"), ("H1", "replay"), ("H2", "identity"),
     ("H3a", "alternatives"), ("H3b", "stress"), ("H4", "signals"), ("H5", "connected"),
     ("H6", "interruptions"), ("H7", "pressure"), ("H7-recorded", "timing"), ("H8", "alerts"),
+    ("H9-controls", "test_diagnostics"), ("H9", "diagnostics"),
 ]
 
 
@@ -53,7 +54,7 @@ def run(label, command, env):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--quick", action="store_true", help="omit H1–H8, the release plan probe and characterization")
+    parser.add_argument("--quick", action="store_true", help="omit H1–H9, the release plan probe and characterization")
     parser.add_argument("--release", action="store_true", help="run the Horizon Swift tests with -c release")
     parser.add_argument("--web", action="store_true", help="also run browser tests (Playwright, Chromium, optional axe-core)")
     parser.add_argument("--reference", action="store_true", help="also run original suites, retaining known failures")

@@ -196,3 +196,9 @@ Die erste Logalternative aus H3a war auf eine Infozeile beschränkt. Die Release
 Das Logger-Double in [Boundary.swift.in](Horizon/Lab/Boundary.swift.in) hält zusätzlich die geordnete Art der beiden möglichen Erfolgs- und Fehlermeldungen fest. Die Inhalte der Zeilen werden verworfen. Unveränderte App-Quellen. Der bisherige Vergleich der übrigen Beobachtungen prüft die neuen Unterschiede explizit.
 
 Alle sieben Charakterisierungstests bestanden. In den 102 H1-Eingaben stimmt die Reihenfolge der Marker mit den Rückmeldungen des unabhängigen Treiberdoubles überein. H3a und H6 reproduziert. Die Robustheitsanalyse folgt separat.
+
+## 2026-12-25 · H9 · Die vorhandenen Diagnosemeldungen sind eine starke Alternative
+
+[Auswertung mit Gegenbeispiel](Horizon/Results/H9.md) für alle 16 Teilmengen und sechs Störannahmen. Je 48 + 70 Ausführungen pro Programm stimmen einschließlich der beobachteten Logger-Aufrufe überein. Mit den erweiterten Feldern von B genügen drei Meldungsarten im Raster selbst bei einer Auslassung oder einer Einfügung für 96 von 96 bzw. 112 von 112 eindeutige Fragen. Dürfen beide Störungen zusammen vorkommen, sinkt die in allen Varianten belegbare Zahl auf 80 bzw. 48. Fälle 21 und 23 zeigen den Grund. Die einfachen Logdaten verdienen mehr Gewicht als nach dem Ein-Zeilen-Versuch.
+
+Sechs Kontrolltests bestanden, direkte Enumeration und getrennte Abstandskontrolle stimmen überein. Messung nach Ergänzung der konkreten Entscheidungsregel wiederholt und [H9.json](Horizon/Results/H9.json) reproduziert. Aufnahme in den vollständigen Prüflauf. Keine Auswertung realer Logs und keine Aussage zu deren Zuverlässigkeit, zum Therapieverlauf oder zu menschlichem Verständnis.

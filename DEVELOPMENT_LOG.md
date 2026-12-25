@@ -134,3 +134,7 @@ Neue Horizont-Illustration als WebP, eigene SVG-Marke, zwei lokal eingebettete W
 ## 2026-12-25 · Datenlabor · Gleiche Beobachtungen selbst untersuchen
 
 [Zweite Seite](docs/labor.html) mit 48 wählbaren Fällen und drei Informationsständen, Darstellung der jeweils passenden Fälle und Prüfung gegen den Testtreiber. Der Export ermittelt die Gruppen durch erneutes Ausführen der Release-Ausschnitte. Bei Fall 48 verkleinert sich die Gruppe von vier über zwei auf einen Fall. Ein Test entdeckte eine doppelte HTML-ID beim JSON-Download. Behoben und für beide Seiten eine Prüfung aller IDs ergänzt. Neun Browsertests bestanden, darunter alle 144 Kombinationen, Pfeiltasten, JSON-Inhalt, 17 Breiten, axe-core und Menü. Gemessene Einschränkungen und nicht durchgeführte Prüfungen erläutert.
+
+## 2026-12-25 · Studienentwurf zu Verständnis und Fehlinterpretationen
+
+[Formative Untersuchung](Horizon/Research/HUMAN_FACTORS.md) mit bestehender Ansicht, gleich informierter Kurzform und Horizon entworfen. Zwölf synthetische Aufgaben aus H1, Lösungsschlüssel und 144 mögliche Anordnungen. `python3 Horizon/Study/design.py` reproduziert alle Zuordnungen einschließlich Position und direkter Vorgänger. Methodische Quellen für Crossover- und Machbarkeitsstudien ergänzend geprüft. Die 144 Anordnungen sind keine Fallzahlplanung. Keine Rekrutierung, Zuteilung, Datenerhebung oder ethische Freigabe. Die tatsächliche Prüfung des Verständnisses ist offen.

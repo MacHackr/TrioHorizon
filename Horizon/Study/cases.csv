@@ -1,0 +1,13 @@
+set,task,case,fixture,basal,bolus
+A,1,46,closed/both/basal-uncertain/prior/60,uncertainDelivery,notCalled
+A,2,15,closed/bolus/bolus-error/first/60,notCalled,error
+A,3,42,closed/both/suspended/prior/60,notCalled,notCalled
+A,4,17,closed/both/ok/first/60,returned,returned
+B,1,48,closed/both/bolus-uncertain/prior/60,returned,uncertainDelivery
+B,2,9,closed/basal/basal-error/first/60,error,notCalled
+B,3,25,closed/idle/ok/prior/60,notCalled,notCalled
+B,4,11,closed/bolus/ok/first/60,notCalled,returned
+C,1,40,closed/bolus/bolus-uncertain/prior/60,notCalled,uncertainDelivery
+C,2,21,closed/both/basal-error/first/60,error,notCalled
+C,3,44,open/both/ok/prior/60,notCalled,notCalled
+C,4,5,closed/basal/ok/first/60,returned,notCalled

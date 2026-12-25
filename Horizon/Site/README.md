@@ -11,3 +11,14 @@ Der Befehl erzeugt den Inhalt im Speicher und vergleicht ihn mit `docs/assets/da
 [Exhibit.swift](Exhibit.swift) beschreibt zehn **Lehrbeispiele**. Der Swift-Code des Prototyps bildet die Meldungen und deutschen Texte. Der Export vergleicht sieben fertige Beispiele mit H1 und H2. Hinzu kommen ein offener Aufruf, ein gezielter Verlust und ein unverbundener Hinweis nach einer regulären Rückkehr. Schritte und ihre Abstände dienen der Erklärung und sind keine aufgezeichneten App-Zeiten.
 
 Für die Vergleichsgrafik werden die Antworten des H1-Gesamtrasters auch beim Filtern beibehalten. Die Logvariante beantwortet in H3a alle Fragen korrekt. Das Exportskript fordert diese Eigenschaft, bevor Teilgruppen mit vollständiger Logzuordnung angezeigt werden dürfen. Der verbundene Vergleich aus H5 umfasst 56 Läufe ohne Vorlauf. Die übrigen 14 mit Vorlauf bleiben für die Kontrolle der Ausführung erhalten.
+
+## Gestaltung und Lizenzen
+
+Die eigens für Trio Horizon generierte Landschaft ist eine symbolische Illustration. Sie stellt keine reale Person, Messung oder Fallgeschichte dar. [WebP-Datei](../../docs/assets/horizon.webp) in 1536 × 1024 Pixeln, ohne weitere Bilddienste. Die [Bildmarke](../../docs/assets/mark.svg) und die Diagramme sind für dieses Projekt gezeichnet.
+
+Beide Schriftfamilien werden lokal von der Website ausgeliefert. Die WOFF2-Dateien stammen aus dem lateinischen Zeichensatz von Google Fonts. Bei den Lizenzdateien wurden Zeilenenden und Leerzeichen am Zeilenende normalisiert.
+
+- [DM Sans](https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2), variable Gewichte 400–800. [SIL Open Font License 1.1](../../docs/assets/fonts/dm-sans-OFL.txt).
+- [Newsreader Italic](https://fonts.gstatic.com/s/newsreader/v26/cY9kfjOCX1hbuyalUrK439vogqC9yFZCYg7oRWaIP4obnf7fTXglsMwaT9ZHFjQ.woff2), optische Größe 60, Gewicht 500. [SIL Open Font License 1.1](../../docs/assets/fonts/newsreader-OFL.txt).
+
+Für Trio gelten [Lizenz](../../LICENSE.txt) und [Urheberhinweise](../../NOTICE.md).

@@ -122,3 +122,7 @@ Neuer Sitzungsbereich für den letzten ausdrücklich ungewissen Treiberfehler un
 ## 2026-12-25 · Reproduzierbare Daten für die Abschlusswebsite
 
 [Zehn synthetische Abläufe](Horizon/Site/README.md) mit denselben Swift-Typen und deutschen Texten wie im Simulator erzeugt. Sieben Endzustände gegen H1 und H2 einschließlich der Zuordnung geprüft. Drei weitere Lehrbeispiele für fehlende Antwort, Lücke und separates Signal. Die lokale Webdatei enthält alle 48 primären Fälle sowie Vergleichszähler ohne Dosierungswerte. Zweimal identischer Export unter Swift 6, JavaScript-Syntaxprüfung bestanden. Gestaltung und Interaktion folgen.
+
+## 2026-12-25 · Lokale Gestaltungsmittel für GitHub Pages
+
+Neue Horizont-Illustration als WebP, eigene SVG-Marke, zwei lokal eingebettete WOFF2-Schriften mit Lizenztexten und [Quellennachweis](Horizon/Site/README.md). Dateiformate und Lizenzen geprüft. Leere `.nojekyll` für die statische Ausgabe unter `docs`. Keine Veröffentlichung oder externe Laufzeitabfrage.
